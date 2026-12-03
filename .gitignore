@@ -15,7 +15,6 @@ Morph.zip
 # Generated EDA outputs, databases, reports, images, logs
 deliverables/
 reports/
-pictures/
 log/
 pnr/
 syn/libpatch/
