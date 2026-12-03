@@ -1,0 +1,45 @@
+# Proprietary PDK and technology collateral
+src/scl_cp8d/
+src/*.lef
+src/*.gds
+doc/Readme_0.8u_digital.txt
+doc/Reference Document for SCL*
+doc/*.pdf
+
+# Mentor handoff bundle and original archive
+morph_top_mentor_package/
+morph_top_mentor_package.zip
+Morph.zip
+*.zip
+
+# Generated EDA outputs, databases, reports, images, logs
+deliverables/
+reports/
+pictures/
+log/
+pnr/
+syn/libpatch/
+padframe/db/
+padframe/*.gds
+padframe/*.cdl
+padframe/*.cir
+
+# Generated/sensitive file types
+*.gds
+*.cdl
+*.lef
+*.cir
+*.odb
+*.def
+*.spef
+*.sdf
+*.lvsdb
+*.lyrdb
+*.vvp
+*.pdf
+
+# Python / OS junk
+__pycache__/
+*.pyc
+*:Zone.Identifier
+.DS_Store

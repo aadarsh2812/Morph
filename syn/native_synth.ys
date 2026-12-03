@@ -1,0 +1,33 @@
+# =============================================================================
+# syn/native_synth.ys — Yosys synthesis for morph_top (SCL CP8D)
+# Run from the project root:
+#     yosys -s syn/native_synth.ys
+# =============================================================================
+
+read_liberty -lib syn/libpatch/cp8d_core_typ_patched.lib
+
+read_verilog rtl/morph_top.v
+
+hierarchy -top morph_top
+proc
+opt
+flatten
+share -aggressive
+techmap
+opt
+
+# Sequential mapping uses the full patched Liberty.
+dfflibmap -liberty syn/libpatch/cp8d_core_typ_patched.lib
+
+# Combinational mapping uses the ABC-safe Liberty, which excludes cells that
+# do not route cleanly on this 2-metal process (XOR300 et al.).
+abc -liberty syn/libpatch/cp8d_core_abc.lib
+
+opt
+clean
+setundef -zero
+hilomap -hicell VDDCON TIEHI -locell VSSCON TIELO
+opt_clean
+
+stat -liberty syn/libpatch/cp8d_core_typ_patched.lib
+write_verilog -noattr syn/morph_top_native.v

@@ -1,0 +1,109 @@
+#!/usr/bin/env python3
+"""verify_chip.py — check scripts/morph_top_chip.gds against scripts/padmap.py.
+
+Run through KLayout's embedded Python:
+
+    klayout -b -r scripts/verify_chip.py
+
+Exit status is non-zero if any slot has the wrong cell, a used slot is
+missing, or the instance count is unexpected. This is a structural check,
+not DRC/LVS.
+"""
+
+from __future__ import annotations
+
+import os
+import sys
+from pathlib import Path
+
+import pya
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+sys.path.insert(0, str(HERE))
+
+import padmap  # noqa: E402
+
+CHIP_GDS = Path(os.environ.get("MORPH_OUT_GDS", str(ROOT / "padframe" / "morph_top_chip.gds")))
+LOGO_CELLS = {"OS_SCL_logo", "OS_SCL_logo$1"}
+
+
+def fail(msg: str) -> None:
+    print(f"ERROR: {msg}", file=sys.stderr)
+    raise SystemExit(1)
+
+
+def main() -> int:
+    if not CHIP_GDS.exists():
+        fail(f"chip GDS not found: {CHIP_GDS}")
+
+    ly = pya.Layout()
+    ly.read(str(CHIP_GDS))
+    top = ly.top_cell()
+    dbu = ly.dbu
+
+    print(f"chip GDS : {CHIP_GDS}")
+    print(f"top cell : {top.name}  bbox={top.bbox()}  dbu={dbu}")
+
+    insts = list(top.each_inst())
+    pad_cells = set(padmap.CDL_PINS)
+    pads = [i for i in insts if i.cell.name in pad_cells]
+    logos = [i for i in insts if i.cell.name in LOGO_CELLS]
+    others = [i for i in insts if i.cell.name not in pad_cells and i.cell.name not in LOGO_CELLS]
+
+    print(f"instances: {len(insts)} total, {len(pads)} pads, {len(logos)} logo, "
+          f"{len(others)} other")
+    for i in others:
+        print(f"  other instance: {i.cell.name}")
+
+    errors = 0
+
+    # Every slot must exist at its origin with the expected cell.
+    for s in padmap.all_slots():
+        ex = round(s["x_um"] / dbu)
+        ey = round(s["y_um"] / dbu)
+        match = None
+        for inst in pads:
+            t = inst.trans
+            if abs(t.disp.x - ex) <= 2 and abs(t.disp.y - ey) <= 2:
+                match = inst
+                break
+        if match is None:
+            print(f"FAIL {s['slot']:>3}: no instance at ({s['x_um']}, {s['y_um']}) um")
+            errors += 1
+            continue
+        if match.cell.name != s["cell"]:
+            print(
+                f"FAIL {s['slot']:>3}: expected {s['cell']}, "
+                f"found {match.cell.name}"
+            )
+            errors += 1
+
+    # Used pads should be unique cell/orientation-correct instances.
+    used_cells = {s["cell"] for s in padmap.used_slots()}
+    for name in sorted(used_cells):
+        n = sum(1 for i in pads if i.cell.name == name)
+        print(f"cell {name:8}: {n} instance(s)")
+
+    # Cell inventory of the output layout.
+    print("cells in output layout:")
+    for c in sorted(ly.each_cell(), key=lambda c: c.name):
+        if c.child_instances() == 0 and c.name not in LOGO_CELLS:
+            continue
+        print(f"  {c.name:12} insts={c.child_instances()}")
+
+    expected_pads = len(padmap.all_slots())
+    if len(pads) != expected_pads:
+        print(f"FAIL: expected {expected_pads} pad instances, found {len(pads)}")
+        errors += 1
+
+    if errors:
+        print(f"FAIL: {errors} structural error(s)")
+        return 1
+
+    print("PASS: pad frame structure matches tools/padmap.py")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
