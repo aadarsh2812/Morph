@@ -2,6 +2,58 @@
 
 `morph_top` is a two-lane, two-stage pipelined 8-bit MAC with a shared-clock SPI register interface.
 
+## Design description
+
+`morph_top` (final top cell `OS0001`) is a compact signed multiply-accumulate
+accelerator implemented in the SCL CP8D 0.8 µm, 5 V CMOS process. It combines a
+two-lane MAC datapath with a register-based SPI slave; both are clocked from the
+same `SCLK` input, so there is a single functional clock domain.
+
+### Datapath
+
+- Two signed lanes: `a0[7:0] × w0[3:0]` and `a1[7:0] × w1[3:0]`.
+- Each 12-bit product is sign-extended to 13 bits and summed by a 13-bit
+  ripple-carry adder.
+- A two-stage pipeline (`IDLE → STAGE1 → STAGE2`) captures the lane sum, then
+  adds it to a 32-bit signed accumulator.
+- `START` and `CLEAR` are explicit CONTROL-register commands; `busy` and `done`
+  are exposed through STATUS.
+- The accumulator is read back one byte at a time through `RESULT0..RESULT3`.
+
+### Host interface
+
+- 3-byte SPI transactions, Mode 0, MSB first: opcode, address, data/dummy byte.
+- Opcodes: `0x02` = write, `0x03` = read. No burst mode or auto-increment.
+- `CS_N` selects the SPI slave and asynchronously resets only the SPI parser; it
+  does **not** gate `SCLK`.
+- `MOSI` is sampled on the rising `SCLK` edge; `MISO` is launched on the falling
+  edge.
+- Registers: CONTROL, STATUS, A0/W0, A1/W1 and RESULT0..RESULT3. Operand
+  registers persist across transactions until `RESET_N`.
+
+### Implementation
+
+- Single clock domain (`SCLK`), one asynchronous global reset (`RESET_N`) and one
+  compound asynchronous SPI reset (`RESET_N & ~CS_N`).
+- Synthesises to **110 `DFCL11` async-reset flip-flops**. The only negative-edge
+  register is the MISO output register, clocked through a structurally
+  discovered `SCLK_N`.
+- Default target clock is **10 MHz (100 ns)**, overridable through the SDC.
+- Pad-limited 3×3 mm die with five used pads: `SCLK` and `RESET_N` use `IPSH00`
+  Schmitt inputs, `CS_N` and `MOSI` use `SPAD00`, and `MISO` uses `OTPD01`.
+  The other 19 signal pads are tied to GROUND.
+- Final GDS: top cell `OS0001`, 3000×3000 µm, 0 DRC violations, STA
+  setup@max WNS 35.05 ns and hold@min WNS 0.57 ns.
+
+### Typical operation
+
+1. Write `A0`, `W0`, `A1` and `W1`.
+2. Write `0x01` to CONTROL to start one MAC operation.
+3. Poll STATUS until `done = 1`.
+4. Read `RESULT0..RESULT3` for the 32-bit accumulator.
+
+A MAC operation requires **two extra SCLK edges after START**.
+
 ## Directory layout
 
 ```
