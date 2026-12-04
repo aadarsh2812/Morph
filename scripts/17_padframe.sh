@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env bash
+#!/usr/bin/env bash
 # 16: Padframe chip build (standalone, no core GDS)
 #   Use this to run frame-only DRC/LVS before P&R is complete.
 source "$(dirname "${BASH_SOURCE[0]}")/../env.sh"
@@ -11,7 +11,7 @@ morph_require_file "$TOOLS_DIR/gen_cdl.py"
 morph_require_file "$TOOLS_DIR/build_chip.sh"
 morph_require_file "$TOOLS_DIR/verify_chip.py"
 
-echo "== Step 16: Padframe build (frame only) =="
+echo "== Step 17: Padframe build (frame only) =="
 
 # 1. Generate chip CDL with placeholder core
 LOG16a="$LOG_DIR/17_padframe_gen_cdl.log"

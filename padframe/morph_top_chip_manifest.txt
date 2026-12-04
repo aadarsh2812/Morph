@@ -2,7 +2,7 @@ morph_top_chip.gds assembly manifest
 frame: /home/gold/project morph/padframe/db/Padframe_database/pad_frame_gds/frame3mmx3mm.gds
 pad library: /home/gold/project morph/padframe/db/Padframe_database/klayout/gds/io_pad_cp8d.gds
 output: /home/gold/project morph/padframe/morph_top_chip.gds
-core: /home/gold/project morph/pnr/morph_top_core.gds
+core: (none)
 
 Signal pad replacements:
    B1: ASPAD00 -> SPAD00

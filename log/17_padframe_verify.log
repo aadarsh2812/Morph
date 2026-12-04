@@ -1,0 +1,12 @@
+chip GDS : /home/gold/project morph/padframe/morph_top_chip.gds
+top cell : OS0001  bbox=(0,0;3000000,3000000)  dbu=0.001
+instances: 30 total, 28 pads, 1 logo, 1 other
+  other instance: SILICON_BLOCK_OS0001
+cell IPSH00  : 2 instance(s)
+cell OTPD01  : 1 instance(s)
+cell SPAD00  : 2 instance(s)
+cells in output layout:
+  OS0001       insts=30
+  OS_SCL_logo$1 insts=0
+  SILICON_BLOCK_OS0001 insts=4
+PASS: pad frame structure matches tools/padmap.py
