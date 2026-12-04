@@ -159,8 +159,10 @@ def main() -> int:
 
     core_ports = parse_subckt_ports(core_inc, "morph_top")
 
-    # Unused signal pads are tied to GROUND in the chip netlist.  The frame
-    # labels are kept in the GDS; the CDL ties the unused pad nets to GROUND.
+    # Unused signal pads: PADIN tied to GROUND for electrical safety; OUT1
+    # (if present) left unconnected to avoid shorting the pad output driver.
+    # They are NOT exposed as top-level subckt ports and their frame labels are
+    # removed in GDS to avoid floating-port LVS mismatches.
     unused_slots = padmap.unused_signal_slots()
     unused_ports: list[str] = []
     unused_pad_nets: dict[str, tuple[str, str | None]] = {}
@@ -168,9 +170,6 @@ def main() -> int:
         pad_n = padmap.frame_signal_number(s["side"], s["n"])
         pad_net = f"PAD{pad_n}"
         out_net = f"PAD{pad_n}_OUT" if "OUT1" in padmap.CDL_PINS[s["cell"]] else None
-        unused_ports.append(pad_net)
-        if out_net:
-            unused_ports.append(out_net)
         unused_pad_nets[s["slot"]] = (pad_net, out_net)
 
     lines: list[str] = []
@@ -178,7 +177,7 @@ def main() -> int:
     lines.append(f"* Generated: {datetime.now(timezone.utc).isoformat()}")
     lines.append("* Pad frame: SCL CP8D frame3mmx3mm.gds, 28 slots")
     lines.append("* Signal pads: SCLK(B5,IPSH00), RESET_N(B3,IPSH00), CS_N(B1,SPAD00), MOSI(R1,SPAD00), MISO(R4,OTPD01)")
-    lines.append("* Unused signal pads: tied to GROUND (pad/core nets grounded)")
+    lines.append("* Unused signal pads: PADIN->GROUND, OUT1 left NC (no driver short)")
     lines.append("")
     subckt_ports = [
         "SCLK", "RESET_N", "CS_N", "MOSI", "MISO", *unused_ports, "VDD", "GROUND"
@@ -212,16 +211,28 @@ def main() -> int:
     lines.append("")
 
     lines.append("* ------------------------------------------------------------------")
-    lines.append("* Unused signal pads, tied to GROUND (pad/core nets grounded)")
+    lines.append("* Unused signal pads: PADIN tied to GROUND via TIEGND variant cell;")
+    lines.append("* OUT1 (if present) left unconnected to avoid shorting driver.")
     lines.append("* ------------------------------------------------------------------")
+    tie_pins = {
+        "SPAD00_TIEGND": ["GROUND", "OUT1", "VDD"],
+        "ASPAD00_TIEGND": ["GROUND", "VDD"],
+    }
     for s in unused_slots:
-        pins = padmap.CDL_PINS[s["cell"]]
+        src = s["cell"]
+        dst = f"{src}_TIEGND" if src in ("SPAD00", "ASPAD00") else src
+        pins = tie_pins.get(dst, padmap.CDL_PINS[src])
+        pad_n = padmap.frame_signal_number(s["side"], s["n"])
         nets = {"GROUND": "GROUND", "VDD": "VDD"}
         for p in pins:
-            # Unused pads are tied to GROUND (both pad-side and core-side).
-            nets[p] = "VDD" if p == "VDD" else "GROUND"
+            if p in nets:
+                continue
+            if p == "OUT1":
+                nets[p] = f"NC_PAD{pad_n}_OUT1"
+            else:
+                nets[p] = "GROUND"
         ordered = [nets[p] for p in pins]
-        lines.append(f"X{s['slot']:<4} {' '.join(ordered):<45} {s['cell']}")
+        lines.append(f"X{s['slot']:<4} {' '.join(ordered):<45} {dst}")
     lines.append("")
 
     lines.append("* ------------------------------------------------------------------")

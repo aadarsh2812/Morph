@@ -1,0 +1,66 @@
+Startpoint: MOSI (input port clocked by SCLK)
+Endpoint: _2566_ (rising edge-triggered flip-flop clocked by SCLK)
+Path Group: SCLK
+Path Type: min
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock SCLK (rise edge)
+   0.00    0.00   clock network delay (propagated)
+  10.00   10.00 ^ input external delay
+   0.00   10.00 ^ MOSI (in)
+   0.00   10.00 ^ _2566_/D (DFCL11)
+          10.00   data arrival time
+
+   0.00    0.00   clock SCLK (rise edge)
+   0.00    0.00   clock source latency
+   0.00    0.00 ^ SCLK (in)
+   2.45    2.45 ^ clkbuf_0_SCLK/OUT1 (BUFF00)
+   5.54    7.99 ^ clkbuf_3_3__f_SCLK/OUT1 (BUFF00)
+   0.00    7.99 ^ _2566_/C (DFCL11)
+   0.30    8.29   clock uncertainty
+   0.00    8.29   clock reconvergence pessimism
+   1.45    9.74   library hold time
+           9.74   data required time
+---------------------------------------------------------
+           9.74   data required time
+         -10.00   data arrival time
+---------------------------------------------------------
+           0.27   slack (MET)
+
+
+Startpoint: _2646_ (rising edge-triggered flip-flop clocked by SCLK_N)
+Endpoint: MISO (output port clocked by SCLK_N)
+Path Group: SCLK_N
+Path Type: min
+
+  Delay    Time   Description
+---------------------------------------------------------
+  50.00   50.00   clock SCLK_N (rise edge)
+   0.00   50.00   clock source latency
+   0.00   50.00 v SCLK (in)
+   2.25   52.25 v clkbuf_0_SCLK/OUT1 (BUFF00)
+   4.99   57.24 v clkbuf_3_3__f_SCLK/OUT1 (BUFF00)
+   1.98   59.22 ^ _1332_/OUT1 (INVR00)
+   0.00   59.22 ^ _2646_/C (DFCL11)
+   5.09   64.31 v _2646_/Q (DFCL11)
+   0.00   64.31 v MISO (out)
+          64.31   data arrival time
+
+  50.00   50.00   clock SCLK_N (rise edge)
+   0.00   50.00   clock source latency
+   0.00   50.00 v SCLK (in)
+   2.25   52.25 v clkbuf_0_SCLK/OUT1 (BUFF00)
+   4.99   57.24 v clkbuf_3_3__f_SCLK/OUT1 (BUFF00)
+   1.98   59.22 ^ _1332_/OUT1 (INVR00)
+   0.30   59.52   clock uncertainty
+   0.00   59.52   clock reconvergence pessimism
+  -1.00   58.52   output external delay
+          58.52   data required time
+---------------------------------------------------------
+          58.52   data required time
+         -64.31   data arrival time
+---------------------------------------------------------
+           5.79   slack (MET)
+
+

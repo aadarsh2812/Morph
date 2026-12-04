@@ -1,0 +1,12 @@
+Warning: Line ignor  ok: LVS: PASS
+  ok: report: /home/gold/project morph/reports/morph_top_lvs.lvsdb
+  ok: status: /home/gold/project morph/reports/morph_top_lvs_status.txt
+  ok: log: /home/gold/project morph/log/13_lvs.log
+: deep mode is enabled.
+2026-12-04 05:32:27 +0000: Netlist file: morph_top_chip.cdl
+2026-12-04 05:32:27 +0000: Extracted netlist file: OS0001_extracted.cir
+2026-12-04 05:32:27 +0000: Final report: /home/gold/project morph/reports/morph_top_lvs.lvsdb
+2026-12-04 05:32:29 +0000: LVS Total Run time 2.180122 seconds
+2026-12-04 05:32:29 +0000: ==========================================
+2026-12-04 05:32:29 +0000: INFO : Congratulations! Netlists match.
+2026-12-04 05:32:29 +0000: ==========================================

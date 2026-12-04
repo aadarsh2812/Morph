@@ -46,7 +46,7 @@ def main() -> int:
     print(f"top cell : {top.name}  bbox={top.bbox()}  dbu={dbu}")
 
     insts = list(top.each_inst())
-    pad_cells = set(padmap.CDL_PINS)
+    pad_cells = set(padmap.CDL_PINS) | {"SPAD00_TIEGND", "ASPAD00_TIEGND"}
     pads = [i for i in insts if i.cell.name in pad_cells]
     logos = [i for i in insts if i.cell.name in LOGO_CELLS]
     others = [i for i in insts if i.cell.name not in pad_cells and i.cell.name not in LOGO_CELLS]
@@ -72,9 +72,12 @@ def main() -> int:
             print(f"FAIL {s['slot']:>3}: no instance at ({s['x_um']}, {s['y_um']}) um")
             errors += 1
             continue
-        if match.cell.name != s["cell"]:
+        expected = s["cell"] if s["used"] else f"{s['cell']}_TIEGND"
+        if not s["used"] and s["cell"] not in ("SPAD00", "ASPAD00"):
+            expected = s["cell"]
+        if match.cell.name != expected:
             print(
-                f"FAIL {s['slot']:>3}: expected {s['cell']}, "
+                f"FAIL {s['slot']:>3}: expected {expected}, "
                 f"found {match.cell.name}"
             )
             errors += 1

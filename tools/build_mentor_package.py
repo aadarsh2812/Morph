@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """build_mentor_package.py - refresh the mentor/review handoff package.
 
 Copies the final Silicon-named GDS, CDL, reports, docs, pictures, padframe
@@ -157,13 +157,13 @@ def main() -> int:
     gds_md5 = md5(final_gds)
     now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     (PKG / "README.md").write_text(
-        f"""# morph_top — Mentor Review Package
+        f"""# morph_top â€” Mentor Review Package
 
 `morph_top` is a two-lane, two-stage pipelined 8-bit MAC with a shared-clock
 SPI register interface.
 
-- **Process:** SCL CP8D, 0.8 µm, 5 V, 2 metal layers
-- **Die:** 3000 × 3000 µm (3×3 mm), PDK pad frame, core 2000 × 2000 µm
+- **Process:** SCL CP8D, 0.8 Âµm, 5 V, 2 metal layers
+- **Die:** 3000 Ã— 3000 Âµm (3Ã—3 mm), PDK pad frame, core 2000 Ã— 2000 Âµm
 - **Top cell:** `OS0001` (issued Silicon number)
 - **Final GDS:** `01_gds/OS0001_morph_top_30112026_v0.gds`
 - **GDS MD5:** `{gds_md5}` (the GDS embeds generation timestamps, so regenerate `MD5SUMS.txt` after any re-stream)
@@ -175,12 +175,12 @@ SPI register interface.
 |---|---|
 | OpenROAD DRT | 0 violations |
 | KLayout DRC | 0 violations |
-| KLayout LVS | `WAIVED:IPSH00` — only PDK IPSH00 cell fails; documented PDK issue |
+| KLayout LVS | `WAIVED:IPSH00` â€” only PDK IPSH00 cell fails; documented PDK issue |
 | Antenna (OpenROAD built-in limits) | 0 net / 0 pin (not a foundry signoff check) |
 | STA setup@max / hold@min WNS | 35.05 / 0.57 ns |
 | STA TNS setup / hold | 0.00 / 0.00 ns |
 | Placement utilization | 49.12 % (target 0.50) |
-| Routed area / utilization | 1,974,136 µm² / 51 % |
+| Routed area / utilization | 1,974,136 ÂµmÂ² / 51 % |
 | Post-layout gate sim | PASS (zero-delay + SDF min/max) |
 | Tapeout guideline audit | PASS on checked items + 1 documented PDK waiver |
 
@@ -209,7 +209,7 @@ SPI register interface.
 - The PDK itself is not bundled. The flow expects the CP8D PDK under
   `src/scl_cp8d` (see `08_source/env.sh`).
 - To reproduce: source `08_source/env.sh` from the project root, then run
-  `scripts/00..15` and `scripts/17`. Do **not** run `16_padframe.sh` after
+  `scripts/00..15` and `scripts/17`. Do **not** run `17_padframe.sh` after
   `11_gds.sh`, because it overwrites the final assembled chip.
 - Used pads: `SCLK`, `RESET_N` = `IPSH00`; `CS_N`, `MOSI` = `SPAD00`;
   `MISO` = `OTPD01`. The 19 unused signal pads are tied to `GROUND` in the chip

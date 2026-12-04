@@ -65,18 +65,36 @@ report_worst_slack -min > "$report_dir/sta_wns_hold_${corner}.rpt"
 report_tns -max > "$report_dir/sta_tns_setup_${corner}.rpt"
 report_tns -min > "$report_dir/sta_tns_hold_${corner}.rpt"
 
-# Recovery/removal checks for async reset paths (RESET_N, spi_reset_n)
-catch {report_checks -recovery -format full_clock_expanded > "$report_dir/sta_recovery_${corner}.rpt"}
-catch {report_checks -removal -format full_clock_expanded > "$report_dir/sta_removal_${corner}.rpt"}
-catch {report_checks -recovery -format summary > "$report_dir/sta_recovery_summary_${corner}.rpt"}
-catch {report_checks -removal -format summary > "$report_dir/sta_removal_summary_${corner}.rpt"}
+# Recovery/removal checks for async reset paths (RESET_N, spi_reset_n).
+# If the OpenSTA build does not support -recovery/-removal, record an explicit
+# error in the report (non-silent) and continue.
+if {[catch {report_checks -recovery -format full_clock_expanded > "$report_dir/sta_recovery_${corner}.rpt"} err]} {
+    set fp [open "$report_dir/sta_recovery_${corner}.rpt" w]
+    puts $fp "ERROR: report_checks -recovery not supported or failed: $err"
+    close $fp
+    puts "STAGE_WARN recovery check unavailable: $err"
+}
+if {[catch {report_checks -removal -format full_clock_expanded > "$report_dir/sta_removal_${corner}.rpt"} err]} {
+    set fp [open "$report_dir/sta_removal_${corner}.rpt" w]
+    puts $fp "ERROR: report_checks -removal not supported or failed: $err"
+    close $fp
+    puts "STAGE_WARN removal check unavailable: $err"
+}
+if {[catch {report_checks -recovery -format summary > "$report_dir/sta_recovery_summary_${corner}.rpt"} err]} {
+    set fp [open "$report_dir/sta_recovery_summary_${corner}.rpt" w]
+    puts $fp "ERROR: report_checks -recovery summary not supported or failed: $err"
+    close $fp
+}
+if {[catch {report_checks -removal -format summary > "$report_dir/sta_removal_summary_${corner}.rpt"} err]} {
+    set fp [open "$report_dir/sta_removal_summary_${corner}.rpt" w]
+    puts $fp "ERROR: report_checks -removal summary not supported or failed: $err"
+    close $fp
+}
 
 # Write SDF for post-layout simulation at this corner
-catch {
-    file mkdir pnr
-    write_sdf -divider . -include_typ "pnr/morph_top_${corner}.sdf"
-    puts "STAGE_INFO sdf: pnr/morph_top_${corner}.sdf"
-}
+file mkdir pnr
+write_sdf -divider . -include_typ "pnr/morph_top_${corner}.sdf"
+puts "STAGE_INFO sdf: pnr/morph_top_${corner}.sdf"
 
 # Also print the headline numbers to the step log.
 report_worst_slack -max
@@ -84,8 +102,8 @@ report_worst_slack -min
 report_tns -max
 report_tns -min
 puts "--- recovery/removal ---"
-catch {report_checks -recovery -format summary}
-catch {report_checks -removal -format summary}
+if {[catch {report_checks -recovery -format summary} err]} { puts "STAGE_WARN recovery summary unavailable: $err" }
+if {[catch {report_checks -removal -format summary} err]} { puts "STAGE_WARN removal summary unavailable: $err" }
 
 puts "STAGE_OK sta"
 exit

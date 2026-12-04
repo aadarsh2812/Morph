@@ -1,0 +1,95 @@
+
+== 11a def2gds ==
+Warning: FOREIGN name SPAD00 differs from MACRO ASPAD00 (line=5434, cell=ASPAD00, file=pads_cp8d.lef)
+Warning: No mapping for purpose 'OUTLINE' - layer is ignored
+======================================================================
+DEF -> GDS conversion
+======================================================================
+  DEF file      : /tmp/morph_proj/pnr/morph_top_routed_drcfix.def
+  Tech LEF      : /tmp/morph_proj/src/tech_cp8d.lef
+  Cell LEFs     : ['/tmp/morph_proj/src/scl_cp8d/libs.ref/digital_cp8d/lef/core_cp8d.lef', '/tmp/morph_proj/src/scl_cp8d/libs.ref/digital_cp8d/lef/corner_cp8d.lef', '/tmp/morph_proj/src/scl_cp8d/libs.ref/digital_cp8d/lef/pads_cp8d.lef']
+  Cell GDS libs : ['/tmp/morph_proj/src/scl_cp8d/libs.ref/digital_cp8d/gds/std_cells_cp8d.gds', '/tmp/morph_proj/src/scl_cp8d/libs.ref/digital_cp8d/gds/pads_cp8d.gds', '/tmp/morph_proj/src/scl_cp8d/libs.ref/digital_cp8d/gds/CORNER.gds']
+  Layer map     : /tmp/morph_proj/src/scl_cp8d/libs.tech/klayout/tech/scl_cp8d.map
+  Output GDS    : /tmp/morph_proj/pnr/morph_top_core.gds
+======================================================================
+Top cell(s) after import: ['morph_top']
+Done. Wrote /tmp/morph_proj/pnr/morph_top_core.gds
+
+== 11b gds_cdl ==
+OpenROAD 41a51eaf4ca2171c92ff38afb91eb37bbd3f36da 
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[WARNING ODB-0284] Master RNW not found.
+[WARNING ODB-0284] Master RPP not found.
+[WARNING ODB-0284] Master RPN not found.
+[WARNING ODB-0284] Master RDIFFN not found.
+[WARNING ODB-0284] Master RDIFFP not found.
+STAGE_OK gds_cdl
+patched 9 BUFF00 power-pin groups -> /home/gold/project morph/pnr/morph_top_core.cdl
+
+== 11c assemble ==
+frame      : /home/gold/project morph/padframe/db/Padframe_database/pad_frame_gds/frame3mmx3mm.gds
+top cell   : morph_top_chip  bbox=(0,0;3000000,3000000)  dbu=0.001
+copied cell: IPSH00
+copied cell: OTPD01
+replace  B1: ASPAD00 -> SPAD00  (CS_N)
+replace  B3: ASPAD00 -> IPSH00  (RESET_N)
+replace  B5: ASPAD00 -> IPSH00  (SCLK)
+keep    R1: default SPAD00 already correct
+replace  R4: SPAD00 -> OTPD01  (MISO)
+created tie variant: SPAD00_TIEGND
+replace  L1: SPAD00 -> SPAD00_TIEGND  (unused, PADIN->GROUND)
+created tie variant: ASPAD00_TIEGND
+replace  L2: ASPAD00 -> ASPAD00_TIEGND  (unused, PADIN->GROUND)
+replace  L4: SPAD00 -> SPAD00_TIEGND  (unused, PADIN->GROUND)
+replace  L6: ASPAD00 -> ASPAD00_TIEGND  (unused, PADIN->GROUND)
+replace  L7: SPAD00 -> SPAD00_TIEGND  (unused, PADIN->GROUND)
+replace  B2: SPAD00 -> SPAD00_TIEGND  (unused, PADIN->GROUND)
+replace  B4: SPAD00 -> SPAD00_TIEGND  (unused, PADIN->GROUND)
+replace  B6: SPAD00 -> SPAD00_TIEGND  (unused, PADIN->GROUND)
+replace  B7: ASPAD00 -> ASPAD00_TIEGND  (unused, PADIN->GROUND)
+replace  R2: ASPAD00 -> ASPAD00_TIEGND  (unused, PADIN->GROUND)
+replace  R6: ASPAD00 -> ASPAD00_TIEGND  (unused, PADIN->GROUND)
+replace  R7: SPAD00 -> SPAD00_TIEGND  (unused, PADIN->GROUND)
+replace  T1: ASPAD00 -> ASPAD00_TIEGND  (unused, PADIN->GROUND)
+replace  T2: SPAD00 -> SPAD00_TIEGND  (unused, PADIN->GROUND)
+replace  T3: ASPAD00 -> ASPAD00_TIEGND  (unused, PADIN->GROUND)
+replace  T4: SPAD00 -> SPAD00_TIEGND  (unused, PADIN->GROUND)
+replace  T5: ASPAD00 -> ASPAD00_TIEGND  (unused, PADIN->GROUND)
+replace  T6: SPAD00 -> SPAD00_TIEGND  (unused, PADIN->GROUND)
+replace  T7: ASPAD00 -> ASPAD00_TIEGND  (unused, PADIN->GROUND)
+inserted core: morph_top from /home/gold/project morph/pnr/morph_top_core.gds at (0,0)
+renamed 5 pad labels, deleted 31 stray/unused labels
+wired pad pins and core VDD rail to frame
+moved logo OS_SCL_logo$1 -> r0 743000,2621000
+placed marks at (518.0, 2561.0) um (translation only)
+inserted silicon number block: /home/gold/project morph/src/OS0001.gds (cell OS0001)
+renamed final top cell to: OS0001
+wrote      : /home/gold/project morph/padframe/morph_top_chip.gds
+used signal pads  : 5
+unused signal pads: 19 (tied to GROUND)
+power pads        : 4
+Unused pad ports  : see padframe/unused_pad_ties.txt
+manifest  : /home/gold/project morph/padframe/morph_top_chip_manifest.txt
+
+== 11d gen_cdl ==
+patched 3 item(s): /home/gold/project morph/padframe/io_pad_cp8d.cdl
+wrote /home/gold/project morph/padframe/morph_top_chip.cdl
+wrote /home/gold/project morph/padframe/morph_top_padmap.csv
+wrote /home/gold/project morph/padframe/unused_pad_ties.txt
+
+== 11e verify ==
+chip GDS : /home/gold/project morph/padframe/morph_top_chip.gds
+top cell : OS0001  bbox=(0,0;3000000,3000000)  dbu=0.001
+instances: 31 total, 28 pads, 1 logo, 2 other
+  other instance: morph_top
+  other instance: SILICON_BLOCK_OS0001
+cell IPSH00  : 2 instance(s)
+cell OTPD01  : 1 instance(s)
+cell SPAD00  : 2 instance(s)
+cells in output layout:
+  OS0001       insts=31
+  OS_SCL_logo$1 insts=0
+  SILICON_BLOCK_OS0001 insts=4
+  morph_top    insts=12626
+PASS: pad frame structure matches tools/padmap.py

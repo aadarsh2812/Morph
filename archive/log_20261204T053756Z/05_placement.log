@@ -1,0 +1,135 @@
+OpenROAD 41a51eaf4ca2171c92ff38afb91eb37bbd3f36da 
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[  ok: log: /home/gold/project morph/log/05_placement.log
+  ok: odb: /home/gold/project morph/pnr/morph_top_placed.odb
+  ok: def: /home/gold/project morph/pnr/morph_top_placed.def
+INFO ODB-0226] Finished LEF file:  /home/gold/project morph/src/tech_cp8d_patched.lef
+[INFO ODB-0222] Reading LEF file: /home/gold/project morph/src/core_cp8d_patched.lef
+[INFO ODB-0225]     Created 65 library cells
+[INFO ODB-0226] Finished LEF file:  /home/gold/project morph/src/core_cp8d_patched.lef
+[INFO ODB-0222] Reading LEF file: /home/gold/project morph/src/scl_cp8d/libs.ref/digital_cp8d/lef/pads_cp8d.lef
+[INFO ODB-0225]     Created 22 library cells
+[INFO ODB-0226] Finished LEF file:  /home/gold/project morph/src/scl_cp8d/libs.ref/digital_cp8d/lef/pads_cp8d.lef
+[INFO ODB-0222] Reading LEF file: /home/gold/project morph/src/scl_cp8d/libs.ref/digital_cp8d/lef/corner_cp8d.lef
+[INFO ODB-0225]     Created 1 library cells
+[INFO ODB-0226] Finished LEF file:  /home/gold/project morph/src/scl_cp8d/libs.ref/digital_cp8d/lef/corner_cp8d.lef
+[INFO ODB-0127] Reading DEF file: pnr/morph_top_pdn_blocked.def
+[INFO ODB-0128] Design: morph_top
+[INFO ODB-0130]     Created 7 pins.
+[INFO ODB-0131]     Created 1520 components and 7630 component-terminals.
+[INFO ODB-0132]     Created 2 special nets and 3040 connections.
+[INFO ODB-0133]     Created 1508 nets and 4590 connections.
+[INFO ODB-0134] Finished DEF file: pnr/morph_top_pdn_blocked.def
+SDC_INFO: SCLK_N <- inverted SCLK on net _0017_
+STAGE_INFO read_sdc: /home/gold/project morph/sdc/morph_top.sdc
+[INFO GPL-0002] DBU: 1000
+[INFO GPL-0003] SiteSize: 3900 25350
+[INFO GPL-0004] CoreAreaLxLy: 503100 507000
+[INFO GPL-0005] CoreAreaUxUy: 2499900 2458950
+[INFO GPL-0006] NumInstances: 1558
+[INFO GPL-0007] NumPlaceInstances: 1325
+[INFO GPL-0008] NumFixedInstances: 195
+[INFO GPL-0009] NumDummyInstances: 38
+[INFO GPL-0010] NumNets: 1508
+[INFO GPL-0011] NumPins: 4595
+[INFO GPL-0012] DieAreaLxLy: 0 0
+[INFO GPL-0013] DieAreaUxUy: 3000000 3000000
+[INFO GPL-0014] CoreAreaLxLy: 503100 507000
+[INFO GPL-0015] CoreAreaUxUy: 2499900 2458950
+[INFO GPL-0016] CoreArea: 3897653760000
+[INFO GPL-0017] NonPlaceInstsArea: 2000632140000
+[INFO GPL-0018] PlaceInstsArea: 931802625000
+[INFO GPL-0019] Util(%): 49.12
+[INFO GPL-0020] StdInstsArea: 931802625000
+[INFO GPL-0021] MacroInstsArea: 0
+[InitialPlace]  Iter: 1 CG residual: 0.00101247 HPWL: 109342250
+[InitialPlace]  Iter: 2 CG residual: 0.00166829 HPWL: 110310541
+[InitialPlace]  Iter: 3 CG residual: 0.00016831 HPWL: 112497187
+[InitialPlace]  Iter: 4 CG residual: 0.00067146 HPWL: 112692624
+[InitialPlace]  Iter: 5 CG residual: 0.00013009 HPWL: 112708728
+[InitialPlace]  Iter: 6 CG residual: 0.00014270 HPWL: 112370867
+[InitialPlace]  Iter: 7 CG residual: 0.00020312 HPWL: 112377167
+[InitialPlace]  Iter: 8 CG residual: 0.00016158 HPWL: 112479793
+[InitialPlace]  Iter: 9 CG residual: 0.00012060 HPWL: 112598638
+[InitialPlace]  Iter: 10 CG residual: 0.00012138 HPWL: 112596328
+[InitialPlace]  Iter: 11 CG residual: 0.00017804 HPWL: 112701596
+[InitialPlace]  Iter: 12 CG residual: 0.00011535 HPWL: 112635378
+[InitialPlace]  Iter: 13 CG residual: 0.00014298 HPWL: 112747198
+[InitialPlace]  Iter: 14 CG residual: 0.00015480 HPWL: 112665888
+[InitialPlace]  Iter: 15 CG residual: 0.00019869 HPWL: 112803574
+[InitialPlace]  Iter: 16 CG residual: 0.00012899 HPWL: 112738260
+[InitialPlace]  Iter: 17 CG residual: 0.00007947 HPWL: 112845163
+[InitialPlace]  Iter: 18 CG residual: 0.00024781 HPWL: 112771687
+[InitialPlace]  Iter: 19 CG residual: 0.00013925 HPWL: 112847289
+[InitialPlace]  Iter: 20 CG residual: 0.00011811 HPWL: 112771163
+[INFO GPL-0031] FillerInit: NumGCells: 1350
+[INFO GPL-0032] FillerInit: NumGNets: 1508
+[INFO GPL-0033] FillerInit: NumGPins: 4595
+[INFO GPL-0023] TargetDensity: 0.50
+[INFO GPL-0024] AveragePlaceInstArea: 703247264
+[INFO GPL-0025] IdealBinArea: 1406494464
+[INFO GPL-0026] IdealBinCnt: 2771
+[INFO GPL-0027] TotalBinArea: 3897653760000
+[INFO GPL-0028] BinCnt: 32 32
+[INFO GPL-0029] BinSize: 62400 60999
+[INFO GPL-0030] NumBins: 1024
+[NesterovSolve] Iter: 1 overflow: 0.990581 HPWL: 28591189
+[NesterovSolve] Iter: 10 overflow: 0.978872 HPWL: 34571682
+[NesterovSolve] Iter: 20 overflow: 0.976489 HPWL: 35012416
+[NesterovSolve] Iter: 30 overflow: 0.975097 HPWL: 35390677
+[NesterovSolve] Iter: 40 overflow: 0.975022 HPWL: 35653725
+[NesterovSolve] Iter: 50 overflow: 0.974759 HPWL: 35761867
+[NesterovSolve] Iter: 60 overflow: 0.97446 HPWL: 35765794
+[NesterovSolve] Iter: 70 overflow: 0.974171 HPWL: 35754053
+[NesterovSolve] Iter: 80 overflow: 0.973656 HPWL: 35768445
+[NesterovSolve] Iter: 90 overflow: 0.973353 HPWL: 35771443
+[NesterovSolve] Iter: 100 overflow: 0.976674 HPWL: 35737433
+[NesterovSolve] Iter: 110 overflow: 0.976418 HPWL: 35700010
+[NesterovSolve] Iter: 120 overflow: 0.976101 HPWL: 35696462
+[NesterovSolve] Iter: 130 overflow: 0.975589 HPWL: 35755551
+[NesterovSolve] Iter: 140 overflow: 0.978463 HPWL: 35900160
+[NesterovSolve] Iter: 150 overflow: 0.97671 HPWL: 36184754
+[NesterovSolve] Iter: 160 overflow: 0.974818 HPWL: 36800111
+[NesterovSolve] Iter: 170 overflow: 0.975609 HPWL: 38135754
+[NesterovSolve] Iter: 180 overflow: 0.968753 HPWL: 40929745
+[NesterovSolve] Iter: 190 overflow: 0.960487 HPWL: 45569932
+[NesterovSolve] Iter: 200 overflow: 0.952257 HPWL: 51713046
+[NesterovSolve] Iter: 210 overflow: 0.941026 HPWL: 58446352
+[NesterovSolve] Iter: 220 overflow: 0.926809 HPWL: 66065922
+[NesterovSolve] Iter: 230 overflow: 0.905669 HPWL: 75303520
+[NesterovSolve] Iter: 240 overflow: 0.880933 HPWL: 86675212
+[NesterovSolve] Iter: 250 overflow: 0.854149 HPWL: 97588426
+[NesterovSolve] Iter: 260 overflow: 0.827852 HPWL: 106824155
+[NesterovSolve] Iter: 270 overflow: 0.788637 HPWL: 116483675
+[NesterovSolve] Iter: 280 overflow: 0.746447 HPWL: 127637866
+[NesterovSolve] Iter: 290 overflow: 0.703971 HPWL: 138634545
+[NesterovSolve] Iter: 300 overflow: 0.662619 HPWL: 147834311
+[NesterovSolve] Iter: 310 overflow: 0.611878 HPWL: 158835563
+[NesterovSolve] Iter: 320 overflow: 0.572358 HPWL: 168650195
+[NesterovSolve] Iter: 330 overflow: 0.522236 HPWL: 177778649
+[NesterovSolve] Iter: 340 overflow: 0.472365 HPWL: 186421337
+[NesterovSolve] Iter: 350 overflow: 0.428028 HPWL: 194608365
+[NesterovSolve] Iter: 360 overflow: 0.376879 HPWL: 199851493
+[NesterovSolve] Iter: 370 overflow: 0.337936 HPWL: 202680838
+[NesterovSolve] Iter: 380 overflow: 0.302304 HPWL: 203968165
+[NesterovSolve] Iter: 390 overflow: 0.275052 HPWL: 206105808
+[NesterovSolve] Iter: 400 overflow: 0.250001 HPWL: 208742063
+[NesterovSolve] Iter: 410 overflow: 0.223044 HPWL: 210793659
+[NesterovSolve] Iter: 420 overflow: 0.200085 HPWL: 211833693
+[NesterovSolve] Iter: 430 overflow: 0.178778 HPWL: 213184800
+[NesterovSolve] Iter: 440 overflow: 0.158311 HPWL: 214188025
+[NesterovSolve] Iter: 450 overflow: 0.140532 HPWL: 215659865
+[NesterovSolve] Iter: 460 overflow: 0.124903 HPWL: 217258523
+[NesterovSolve] Iter: 470 overflow: 0.102039 HPWL: 218504071
+[NesterovSolve] Finished with Overflow: 0.098361
+Placement Analysis
+---------------------------------
+total displacement      74711.9 u
+average displacement       49.2 u
+max displacement          839.3 u
+original HPWL          218648.0 u
+legalized HPWL         316500.4 u
+delta HPWL                   45 %
+
+STAGE_OK placement

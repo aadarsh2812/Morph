@@ -1,0 +1,8 @@
+  using post-route netlist: /home/gold/project morph/pnr/morph_top_routed_sim.v
+== Step 10: Post-layout gate simulation (zero-delay) ==
+  ok: PASS: MORPH gate-level test (14 arithmetic vectors, 6 edge cases)
+  ok: log: /home/gold/project morph/log/10_postlayout_sim.log
+== Step 10: SDF-annotated simulation (min) ==
+  ok: SDF min: PASS: MORPH gate-level test (14 arithmetic vectors, 6 edge cases)
+== Step 10: SDF-annotated simulation (max) ==
+  ok: SDF max: PASS: MORPH gate-level test (14 arithmetic vectors, 6 edge cases)

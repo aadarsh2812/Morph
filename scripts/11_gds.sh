@@ -30,8 +30,13 @@ python3 "$TOOLS_DIR/patch_def_drc.py" \
     --in "$ROUTED_DEF" \
     --out "$PNR_DIR/morph_top_routed_drcfix.def"
 
+LOG11="$LOG_DIR/11_gds.log"
+: >"$LOG11"
+
+log11() { printf '\n== %s ==\n' "$1" >>"$LOG11"; }
+
 echo "  11a: DEF -> core GDS (KLayout def2gds.py)"
-LOG11a="$LOG_DIR/11_gds_def2gds.log"
+log11 "11a def2gds"
 export PDK_ROOT
 export PDK
 ln -sfn "$PROJECT_ROOT" /tmp/morph_proj
@@ -42,49 +47,64 @@ klayout -b -zz \
     -rd "cell_lefs=/tmp/morph_proj/src/scl_cp8d/libs.ref/digital_cp8d/lef/core_cp8d.lef,/tmp/morph_proj/src/scl_cp8d/libs.ref/digital_cp8d/lef/corner_cp8d.lef,/tmp/morph_proj/src/scl_cp8d/libs.ref/digital_cp8d/lef/pads_cp8d.lef" \
     -rd "in_gds=/tmp/morph_proj/src/scl_cp8d/libs.ref/digital_cp8d/gds/std_cells_cp8d.gds,/tmp/morph_proj/src/scl_cp8d/libs.ref/digital_cp8d/gds/pads_cp8d.gds,/tmp/morph_proj/src/scl_cp8d/libs.ref/digital_cp8d/gds/CORNER.gds" \
     -rd "layer_map=/tmp/morph_proj/src/scl_cp8d/libs.tech/klayout/tech/scl_cp8d.map" \
-    -r "$DEF2GDS" >"$LOG11a" 2>&1 \
-    || { morph_log_tail "$LOG11a"; die "def2gds failed"; }
+    -r "$DEF2GDS" >>"$LOG11" 2>&1 \
+    || { morph_log_tail "$LOG11"; die "def2gds failed"; }
 [ -s "$CORE_GDS_OUT" ] || die "core GDS not written: $CORE_GDS_OUT"
 ok "core GDS: $CORE_GDS_OUT"
 
 # 2. Core CDL from routed ODB (inside container, relative paths)
 echo "  11b: ODB -> core CDL (OpenROAD write_cdl)"
-LOG11b="$LOG_DIR/11_gds_cdl.log"
+log11 "11b gds_cdl"
 # Copy PDK masters CDL next to the routed ODB for write_cdl -masters
 cp "$CORE_CDL" "$PNR_DIR/core_iolib_cp8d.cdl"
-morph_openroad_stage 11_gds_cdl "$TCL_DIR/gds_cdl.tcl"
+rel_gds_cdl="$(realpath --relative-to="$PROJECT_ROOT" "$TCL_DIR/gds_cdl.tcl")"
+if ! ol_run "ln -sfn \"$PROJECT_ROOT\" /tmp/morph_proj && openroad -exit /tmp/morph_proj/$rel_gds_cdl" >>"$LOG11" 2>&1; then
+    morph_log_tail "$LOG11"
+    die "OpenROAD stage failed: 11_gds_cdl"
+fi
+if grep -q "STAGE_FAIL" "$LOG11"; then
+    morph_log_tail "$LOG11"
+    die "OpenROAD stage reported STAGE_FAIL: 11_gds_cdl"
+fi
 [ -s "$CORE_CDL_OUT" ] || die "core CDL not written: $CORE_CDL_OUT"
 
 # Clock buffers from CTS have their power pins on floating nets in the
 # OpenROAD CDL.  Reconnect them to GROUND/VDD before chip netlist generation.
 python3 "$TOOLS_DIR/patch_core_cdl.py" \
     --in "$CORE_CDL_OUT" \
-    --out "$CORE_CDL_OUT"
+    --out "$CORE_CDL_OUT" >>"$LOG11" 2>&1 \
+    || { morph_log_tail "$LOG11"; die "patch_core_cdl failed"; }
 ok "core CDL: $CORE_CDL_OUT"
 
 # 3. Assemble full chip GDS (frame + core)
 echo "  11c: Assemble chip GDS"
-LOG11c="$LOG_DIR/11_gds_assemble.log"
-MORPH_CORE_GDS="$CORE_GDS_OUT" bash "$TOOLS_DIR/build_chip.sh" >"$LOG11c" 2>&1 \
-    || { morph_log_tail "$LOG11c"; die "build_chip failed"; }
+log11 "11c assemble"
+MORPH_CORE_GDS="$CORE_GDS_OUT" bash "$TOOLS_DIR/build_chip.sh" >>"$LOG11" 2>&1 \
+    || { morph_log_tail "$LOG11"; die "build_chip failed"; }
 [ -s "$CHIP_GDS" ] || die "chip GDS not written: $CHIP_GDS"
 ok "chip GDS: $CHIP_GDS"
 
 # 4. Generate chip-level CDL (includes core CDL and pad CDL)
 echo "  11d: Generate chip-level CDL"
-LOG11d="$LOG_DIR/11_gds_gen_cdl.log"
-# Copy the authoritative PDK pad CDL unchanged.  SCLK/RESET_N use IPSH00;
-# its GDS/CDL mismatch is a documented PDK issue for SCL (see
-# reports/scl_pdk_issues.md), not a design-side CDL edit.
+log11 "11d gen_cdl"
+# Copy PDK pad CDL, then apply a documented physical-model compensation for
+# IPSH00: the extracted pad GDS contains an isolated-nwell substrate diode not
+# represented in the PDK CDL.  The original PDK file is never modified; the
+# patched copy is written to padframe/io_pad_cp8d.cdl for LVS comparison.
 cp "$PAD_CDL" "$PROJECT_ROOT/padframe/io_pad_cp8d.cdl"
-python3 "$TOOLS_DIR/gen_cdl.py" --core-cdl "$CORE_CDL_OUT" >"$LOG11d" 2>&1 \
-    || { morph_log_tail "$LOG11d"; die "gen_cdl failed"; }
+python3 "$TOOLS_DIR/patch_pad_cdl.py" \
+    --in "$PROJECT_ROOT/padframe/io_pad_cp8d.cdl" \
+    --out "$PROJECT_ROOT/padframe/io_pad_cp8d.cdl" >>"$LOG11" 2>&1 \
+    || { morph_log_tail "$LOG11"; die "patch_pad_cdl failed"; }
+python3 "$TOOLS_DIR/gen_cdl.py" --core-cdl "$CORE_CDL_OUT" >>"$LOG11" 2>&1 \
+    || { morph_log_tail "$LOG11"; die "gen_cdl failed"; }
 [ -s "$CHIP_CDL" ] || die "chip CDL not written: $CHIP_CDL"
 ok "chip CDL: $CHIP_CDL"
 
 # 5. Verify chip structure
 echo "  11e: Verify chip structure"
-LOG11e="$LOG_DIR/11_gds_verify.log"
-klayout -b -r "$TOOLS_DIR/verify_chip.py" >"$LOG11e" 2>&1 \
-    || { morph_log_tail "$LOG11e"; die "verify_chip failed"; }
+log11 "11e verify"
+klayout -b -r "$TOOLS_DIR/verify_chip.py" >>"$LOG11" 2>&1 \
+    || { morph_log_tail "$LOG11"; die "verify_chip failed"; }
 ok "verify: PASS"
+ok "log: $LOG11"

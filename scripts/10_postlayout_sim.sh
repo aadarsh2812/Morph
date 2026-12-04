@@ -52,13 +52,14 @@ for corner in min max; do
                 -o "$LOG_DIR/10_postlayout_sdf_${corner}.vvp" \
                 "$TB_DIR/tb_morph_gate.v" "$NETLIST" "$CORE_VERILOG"
             vvp "$LOG_DIR/10_postlayout_sdf_${corner}.vvp"
-        } >"$SDF_LOG" 2>&1 || { echo "WARN: SDF $corner sim failed (see $SDF_LOG)"; morph_log_tail "$SDF_LOG"; continue; }
-        grep -q "^PASS:" "$SDF_LOG" || { echo "WARN: SDF $corner sim did not PASS (see $SDF_LOG)"; continue; }
+        } >"$SDF_LOG" 2>&1 || { morph_log_tail "$SDF_LOG"; die "SDF $corner simulation failed (see $SDF_LOG)"; }
+        grep -q "^PASS:" "$SDF_LOG" || { morph_log_tail "$SDF_LOG"; die "SDF $corner simulation did not PASS (see $SDF_LOG)"; }
         ok "SDF $corner: $(grep '^PASS:' "$SDF_LOG" | tail -1)"
         sdf_ran=1
+    else
+        die "Required SDF file missing for $corner corner: $sdf_cand"
     fi
 done
 if [ "$sdf_ran" -eq 0 ]; then
-    echo "NOTE: No SDF files found for min/max. Generate corner SDFs (morph_top_min.sdf, morph_top_max.sdf) from STA and re-run."
-    echo "      The TB supports SDF annotation via -DSDF_ANNOTATE -DSDF_FILE=\"path\"."
+    die "No SDF-annotated simulations ran. Generate corner SDFs and re-run."
 fi

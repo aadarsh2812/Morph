@@ -1,0 +1,22 @@
+Unused signal pads: pad/core pins are tied to GROUND.
+Unused pad nets are tied to GROUND; frame labels are kept.
+
+ B2  SPAD00    PAD2,PAD2_OUT         origin=(700.95,304.90) um
+ B4  SPAD00    PAD4,PAD4_OUT         origin=(1400.95,304.90) um
+ B6  SPAD00    PAD6,PAD6_OUT         origin=(2100.95,304.90) um
+ B7  ASPAD00   PAD7                  origin=(2450.95,304.90) um
+ R2  ASPAD00   PAD9                  origin=(2695.10,700.95) um
+ R6  ASPAD00   PAD11                 origin=(2695.10,2305.80) um
+ R7  SPAD00    PAD12,PAD12_OUT       origin=(2695.10,2655.80) um
+ T1  ASPAD00   PAD19                 origin=(350.95,2695.10) um
+ T2  SPAD00    PAD18,PAD18_OUT       origin=(700.95,2695.10) um
+ T3  ASPAD00   PAD17                 origin=(1050.95,2695.10) um
+ T4  SPAD00    PAD16,PAD16_OUT       origin=(1400.95,2695.10) um
+ T5  ASPAD00   PAD15                 origin=(1750.95,2695.10) um
+ T6  SPAD00    PAD14,PAD14_OUT       origin=(2100.95,2695.10) um
+ T7  ASPAD00   PAD13                 origin=(2450.95,2695.10) um
+ L1  SPAD00    PAD24,PAD24_OUT       origin=(304.90,350.95) um
+ L2  ASPAD00   PAD23                 origin=(304.90,700.95) um
+ L4  SPAD00    PAD22,PAD22_OUT       origin=(304.90,1400.95) um
+ L6  ASPAD00   PAD21                 origin=(304.90,2305.80) um
+ L7  SPAD00    PAD20,PAD20_OUT       origin=(304.90,2655.80) um

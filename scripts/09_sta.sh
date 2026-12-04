@@ -11,7 +11,10 @@ morph_require_file "$LIB_MIN"
 morph_require_file "$LIB_TYP"
 morph_require_file "$LIB_MAX"
 
-echo "== Step 09: STA at min/typ/max corners =="
+LOG_ALL="$LOG_DIR/09_sta.log"
+: > "$LOG_ALL"
+
+echo "== Step 09: STA at min/typ/max corners ==" | tee -a "$LOG_ALL"
 
 # SDC scenario selection: default = sdc/morph_top.sdc (base), or override with
 # SDC_FILE=sdc/morph_top_worst.sdc / SDC_FILE=sdc/morph_top_best.sdc.
@@ -26,9 +29,18 @@ run_sta() {
     export REPORT_DIR
     export STA_LIB="$lib"
     export STA_CORNER="$corner"
-    echo "  Running STA at $corner corner..."
+    echo "  Running STA at $corner corner..." | tee -a "$LOG_ALL"
+    {
+        echo ""
+        echo "###############################################################################"
+        echo "# STA corner: $corner"
+        echo "# Liberty: $lib"
+        echo "# SDC: $SDC_IN_USE"
+        echo "###############################################################################"
+    } >> "$LOG_ALL"
     (cd "$PROJECT_ROOT" && sta -no_init -no_splash -exit "tcl/sta.tcl") >"$LOG" 2>&1 \
-        || { morph_log_tail "$LOG"; die "STA $corner failed"; }
+        || { cat "$LOG" >> "$LOG_ALL"; morph_log_tail "$LOG"; die "STA $corner failed"; }
+    cat "$LOG" >> "$LOG_ALL"
 }
 
 for corner in min typ max; do
@@ -50,22 +62,31 @@ wns_hold_min=$(awk '{print $NF}' "$REPORT_DIR/sta_wns_hold_min.rpt")
 tns_setup_max=$(awk '{print $NF}' "$REPORT_DIR/sta_tns_setup_max.rpt")
 tns_hold_min=$(awk '{print $NF}' "$REPORT_DIR/sta_tns_hold_min.rpt")
 
-echo "  Signoff: setup@max WNS=$wns_setup_max  hold@min WNS=$wns_hold_min"
+summary_lines=()
+summary_lines+=("  Signoff: setup@max WNS=$wns_setup_max  hold@min WNS=$wns_hold_min")
 
 awk -v s="$wns_setup_max" -v h="$wns_hold_min" -v ts="$tns_setup_max" -v th="$tns_hold_min" \
     'BEGIN { if ((s+0) < 0 || (h+0) < 0 || (ts+0) < 0 || (th+0) < 0) exit 1 }' \
-    || die "STA signoff failed: setup@max WNS=$wns_setup_max hold@min WNS=$wns_hold_min"
+    || { printf '%s\n' "${summary_lines[@]}" >> "$LOG_ALL"; die "STA signoff failed: setup@max WNS=$wns_setup_max hold@min WNS=$wns_hold_min"; }
 
-echo
-ok "STA passed at signoff corners (hold=min, setup=max)"
+summary_lines+=("")
+summary_lines+=("STA passed at signoff corners (hold=min, setup=max)")
 
 for corner in min typ max; do
     wns_setup=$(awk '{print $NF}' "$REPORT_DIR/sta_wns_setup_${corner}.rpt")
     wns_hold=$(awk '{print $NF}' "$REPORT_DIR/sta_wns_hold_${corner}.rpt")
     tns_setup=$(awk '{print $NF}' "$REPORT_DIR/sta_tns_setup_${corner}.rpt")
     tns_hold=$(awk '{print $NF}' "$REPORT_DIR/sta_tns_hold_${corner}.rpt")
-    echo "  $corner: setup WNS=$wns_setup  hold WNS=$wns_hold"
+    summary_lines+=("  $corner: setup WNS=$wns_setup  hold WNS=$wns_hold")
 done
+
+{
+    echo ""
+    echo "###############################################################################"
+    echo "# STA summary"
+    echo "###############################################################################"
+    printf '%s\n' "${summary_lines[@]}"
+} | tee -a "$LOG_ALL"
 
 # Legacy compatibility copies (use max for setup, min for hold)
 cp "$REPORT_DIR/sta_wns_setup_max.rpt" "$REPORT_DIR/sta_wns_setup.rpt" 2>/dev/null || true
@@ -79,4 +100,5 @@ cp "$REPORT_DIR/sta_hold_min.rpt"      "$REPORT_DIR/sta_hold.rpt"      2>/dev/nu
 # invoking this script (env.sh honours a pre-set SDC_FILE):
 #   SDC_FILE=sdc/morph_top_worst.sdc bash scripts/09_sta.sh
 #   SDC_FILE=sdc/morph_top_best.sdc  bash scripts/09_sta.sh
+echo "current SDC scenario: $SDC_IN_USE" >> "$LOG_ALL"
 ok "current SDC scenario: $SDC_IN_USE"

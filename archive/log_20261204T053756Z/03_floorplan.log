@@ -1,0 +1,31 @@
+OpenROAD 41a51eaf4ca2171c92ff38afb91eb37bbd3f36da 
+This program is licensed under the BSD-3 li  ok: log: /home/gold/project morph/log/03_floorplan.log
+  STAGE_INFO read_sdc: /home/gold/project morph/sdc/morph_top.sdc
+  STAGE_INFO rows after odd-row deletion: 39
+  STAGE_INFO rows: 39
+  STAGE_INFO die: 0 0 3000 3000  core: 500 500 2500 2500  site: CORE
+  ok: odb: /home/gold/project morph/pnr/morph_top_floorplan.odb
+  ok: def: /home/gold/project morph/pnr/morph_top_floorplan.def
+_cp8d_patched.lef
+[INFO ODB-0222] Reading LEF file: /home/gold/project morph/src/core_cp8d_patched.lef
+[INFO ODB-0225]     Created 65 library cells
+[INFO ODB-0226] Finished LEF file:  /home/gold/project morph/src/core_cp8d_patched.lef
+[INFO ODB-0222] Reading LEF file: /home/gold/project morph/src/scl_cp8d/libs.ref/digital_cp8d/lef/pads_cp8d.lef
+[INFO ODB-0225]     Created 22 library cells
+[INFO ODB-0226] Finished LEF file:  /home/gold/project morph/src/scl_cp8d/libs.ref/digital_cp8d/lef/pads_cp8d.lef
+[INFO ODB-0222] Reading LEF file: /home/gold/project morph/src/scl_cp8d/libs.ref/digital_cp8d/lef/corner_cp8d.lef
+[INFO ODB-0225]     Created 1 library cells
+[INFO ODB-0226] Finished LEF file:  /home/gold/project morph/src/scl_cp8d/libs.ref/digital_cp8d/lef/corner_cp8d.lef
+SDC_INFO: SCLK_N <- inverted SCLK on net _0017_
+STAGE_INFO read_sdc: /home/gold/project morph/sdc/morph_top.sdc
+[WARNING IFP-0028] Core area lower left (500.000, 500.000) snapped to (503.100, 507.000).
+[INFO IFP-0001] Added 78 rows of 512 site CORE with height 1.
+STAGE_INFO rows after odd-row deletion: 39
+[INFO PPL-0070] Pin CS_N placed at (575um, 500um).
+[INFO PPL-0070] Pin RESET_N placed at (1275um, 500um).
+[INFO PPL-0070] Pin SCLK placed at (1920um, 500um).
+[INFO PPL-0070] Pin MOSI placed at (2500um, 575um).
+[INFO PPL-0070] Pin MISO placed at (2500um, 1572um).
+STAGE_INFO rows: 39
+STAGE_INFO die: 0 0 3000 3000  core: 500 500 2500 2500  site: CORE
+STAGE_OK floorplan

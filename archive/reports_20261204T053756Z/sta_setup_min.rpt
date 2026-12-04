@@ -1,0 +1,101 @@
+Startpoint: _2590_ (rising edge-triggered flip-flop clocked by SCLK)
+Endpoint: _2556_ (rising edge-triggered flip-flop clocked by SCLK)
+Path Group: SCLK
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock SCLK (rise edge)
+   0.00    0.00   clock source latency
+   0.00    0.00 ^ SCLK (in)
+   0.86    0.86 ^ clkbuf_0_SCLK/OUT1 (BUFF00)
+   1.76    2.62 ^ clkbuf_3_0__f_SCLK/OUT1 (BUFF00)
+   0.00    2.62 ^ _2590_/C (DFCL11)
+   4.49    7.11 v _2590_/Q (DFCL11)
+   1.09    8.20 ^ _1623_/OUT1 (AOI400)
+   0.85    9.05 v _1624_/OUT1 (NOR200)
+   1.13   10.18 v _1625_/OUT1 (AND300)
+   0.33   10.51 ^ _1627_/OUT1 (NOR200)
+   0.62   11.13 ^ _1629_/OUT1 (OR3100)
+   0.57   11.70 ^ _1630_/OUT1 (AND200)
+   0.50   12.20 v _1638_/OUT1 (NND200)
+   0.27   12.47 ^ _1743_/OUT1 (NND200)
+   0.48   12.95 v _1744_/OUT1 (INVR00)
+   0.54   13.50 v _1765_/OUT1 (AND200)
+   0.39   13.89 ^ _1766_/OUT1 (NOR200)
+   1.25   15.15 v _1771_/OUT1 (XNR200)
+   0.49   15.64 ^ _1772_/OUT1 (NOR200)
+   0.71   16.35 v _1774_/OUT1 (NOR200)
+   0.95   17.31 v _1775_/OUT1 (AND200)
+   0.92   18.23 v _1777_/OUT1 (OR2100)
+   0.40   18.63 ^ _1778_/OUT1 (NOR200)
+   0.65   19.28 v _1780_/OUT1 (NOR200)
+   1.29   20.57 ^ _1781_/OUT1 (XNR200)
+   0.39   20.95 v _1782_/OUT1 (INVR00)
+   0.64   21.59 ^ _1793_/OUT1 (AOI400)
+   0.81   22.40 v _1930_/OUT1 (ORND00)
+   0.24   22.64 ^ _1931_/OUT1 (INVR00)
+   0.72   23.36 v _1972_/OUT1 (NOR200)
+   0.52   23.88 ^ _2017_/OUT1 (ORND00)
+   0.42   24.29 v _2086_/OUT1 (ORND00)
+   1.44   25.73 ^ _2087_/OUT1 (XNR200)
+   1.33   27.06 v _2113_/OUT1 (XNR200)
+   0.71   27.76 v _2115_/OUT1 (AND300)
+   0.32   28.09 ^ _2117_/OUT1 (ORND00)
+   0.67   28.75 v _2119_/OUT1 (NND200)
+   0.00   28.75 v _2556_/D (DFCL11)
+          28.75   data arrival time
+
+ 100.00  100.00   clock SCLK (rise edge)
+   0.00  100.00   clock source latency
+   0.00  100.00 ^ SCLK (in)
+   0.86  100.86 ^ clkbuf_0_SCLK/OUT1 (BUFF00)
+   1.76  102.62 ^ clkbuf_3_7__f_SCLK/OUT1 (BUFF00)
+   0.00  102.62 ^ _2556_/C (DFCL11)
+  -0.30  102.32   clock uncertainty
+   0.00  102.32   clock reconvergence pessimism
+   0.28  102.60   library setup time
+         102.60   data required time
+---------------------------------------------------------
+         102.60   data required time
+         -28.75   data arrival time
+---------------------------------------------------------
+          73.85   slack (MET)
+
+
+Startpoint: _2544_ (rising edge-triggered flip-flop clocked by SCLK)
+Endpoint: _2646_ (rising edge-triggered flip-flop clocked by SCLK_N)
+Path Group: SCLK_N
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock SCLK (rise edge)
+   0.00    0.00   clock source latency
+   0.00    0.00 ^ SCLK (in)
+   0.86    0.86 ^ clkbuf_0_SCLK/OUT1 (BUFF00)
+   1.90    2.76 ^ clkbuf_3_3__f_SCLK/OUT1 (BUFF00)
+   0.00    2.76 ^ _2544_/C (DFCL11)
+   2.79    5.55 ^ _2544_/Q (DFCL11)
+   0.67    6.22 ^ _2534_/OUT1 (AND200)
+   0.00    6.22 ^ _2646_/D (DFCL11)
+           6.22   data arrival time
+
+  50.00   50.00   clock SCLK_N (rise edge)
+   0.00   50.00   clock source latency
+   0.00   50.00 v SCLK (in)
+   1.24   51.24 v clkbuf_0_SCLK/OUT1 (BUFF00)
+   2.61   53.85 v clkbuf_3_3__f_SCLK/OUT1 (BUFF00)
+   0.09   53.94 ^ _1332_/OUT1 (INVR00)
+   0.00   53.94 ^ _2646_/C (DFCL11)
+  -0.30   53.64   clock uncertainty
+   0.00   53.64   clock reconvergence pessimism
+  -0.25   53.38   library setup time
+          53.38   data required time
+---------------------------------------------------------
+          53.38   data required time
+          -6.22   data arrival time
+---------------------------------------------------------
+          47.16   slack (MET)
+
+

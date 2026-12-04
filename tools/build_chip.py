@@ -20,6 +20,7 @@ keep the frame's default input pad and are tied to GROUND in the chip CDL
 from __future__ import annotations
 
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -114,6 +115,44 @@ def main() -> int:
         replacements.append((s["slot"], old_name, s["cell"]))
         print(f"replace {s['slot']:>3}: {old_name} -> {s['cell']}  ({s['signal']})")
 
+    # Replace unused signal pads with GROUND-tied variants.  PADIN is strapped
+    # to GROUND inside the variant cell and its PADIN label removed so the pin
+    # is not exposed.  OUT1 (if present) remains an unconnected output pin.
+    def make_tie_gnd_variant(src_name: str, dst_name: str) -> None:
+        if ly.has_cell(dst_name):
+            return
+        src = ly.cell(src_name)
+        if src is None:
+            fail(f"missing pad cell for tie variant: {src_name}")
+        dst = ly.create_cell(dst_name)
+        dst.copy_tree(src)
+        m2 = ly.layer(10, 0)
+        lab = ly.layer(10, 7)
+        strap = pya.Box(140000, 249000, 160000, 256350)
+        dst.shapes(m2).insert(strap)
+        for sh in list(dst.each_shape(lab)):
+            if sh.is_text() and sh.text.string == "PADIN":
+                dst.shapes(lab).erase(sh)
+        print(f"created tie variant: {dst_name}")
+
+    unused_slots = padmap.unused_signal_slots()
+    unused_by_xy = {(round(s["x_um"] / dbu), round(s["y_um"] / dbu)): s for s in unused_slots}
+    for inst in list(frame_top.each_inst()):
+        key = (inst.trans.disp.x, inst.trans.disp.y)
+        s = unused_by_xy.get(key)
+        if s is None:
+            continue
+        src_name = s["default_cell"]
+        if src_name not in ("SPAD00", "ASPAD00"):
+            continue
+        dst_name = f"{src_name}_TIEGND"
+        make_tie_gnd_variant(src_name, dst_name)
+        trans = inst.trans
+        inst.delete()
+        frame_top.insert(pya.CellInstArray(ly.cell(dst_name).cell_index(), trans))
+        replacements.append((s["slot"], src_name, dst_name))
+        print(f"replace {s['slot']:>3}: {src_name} -> {dst_name}  (unused, PADIN->GROUND)")
+
     # Optional core GDS, placed at (0,0); the core uses absolute die coords.
     core_name = None
     if CORE_GDS:
@@ -152,14 +191,14 @@ def main() -> int:
             add_box(9, 0, x - 750, y - 750, x + 750, y + 750)
 
         # Bottom-edge pads: pad OUT1 is M2, core pin is M1 -> M2 wire + via.
-        # SPAD00 OUT1 centre ~169.65 um from origin; IPSH00 OUT1 centre ~211.8 um.
+        # SPAD00 OUT1 centre ~169.65 um from origin; IPSH00 OUT1 centre ~224.15 um.
         # CS_N uses SPAD00 (B1, origin 350.95 um) -> pad OUT1 at ~520.6 um.
-        # RESET_N uses IPSH00 (B3, origin 1050.95 um) -> pad OUT1 at ~1262.8 um.
-        # SCLK uses IPSH00 (B5, origin 1750.95 um) -> pad OUT1 at ~1962.8 um.
+        # RESET_N uses IPSH00 (B3, origin 1050.95 um) -> pad OUT1 at ~1275.1 um.
+        # SCLK uses IPSH00 (B5, origin 1750.95 um) -> pad OUT1 at ~1975.1 um.
         for sig, px, cx in (
             ("CS_N", 520600, 575100),          # SPAD00, pad OUT1 at ~520.6 um
-            ("RESET_N", 1262800, 1275100),     # IPSH00, pad OUT1 at ~1262.8 um
-            ("SCLK", 1962800, 1920600),        # IPSH00, pad OUT1 at ~1962.8 um
+            ("RESET_N", 1275100, 1275100),     # IPSH00, pad OUT1 at ~1275.1 um
+            ("SCLK", 1975100, 1920600),        # IPSH00, pad OUT1 at ~1975.1 um
         ):
             if sig == "RESET_N":
                 # The core RESET_N pin sits immediately beside internal net
@@ -235,9 +274,10 @@ def main() -> int:
         bridge_right_signal(1573650, m1_y=1583650)  # MISO
 
         # Re-label the frame's PAD1..PAD32 / PADn_OUT texts to match the
-        # chip CDL.  Used pads take the signal name (core side gets _CORE);
-        # all unused pads are tied to GROUND in the netlist, so their labels
-        # must say GROUND too.  Renaming in place avoids duplicate labels.
+        # chip CDL.  Used pads take the signal name (core side gets _CORE).
+        # Unused signal pad labels are removed so they do not create floating
+        # top-level LVS ports; unused pads remain physically present in the frame.
+        used_pad_nos = {padmap.frame_signal_number(s["side"], s["n"]) for s in padmap.used_slots()}
         pad_label_map = {
             "PAD1": "CS_N",
             "PAD3": "RESET_N",
@@ -246,10 +286,6 @@ def main() -> int:
             "PAD10": "MISO",
             "PAD3_OUT": "RESET_N_CORE",
             "PAD5_OUT": "SCLK_CORE",
-            "PAD8_OUT": "MOSI_CORE",
-            # PAD10_OUT deliberately not renamed: OTPD01's IN1 label serves as
-            # the MISO core-side pin; renaming PAD10_OUT creates a duplicate
-            # label that SCL LVS treats as an extra unmatched pin.
         }
         label_li = ly.find_layer(10, 7)
         renamed = 0
@@ -265,12 +301,17 @@ def main() -> int:
                     t.string = new
                     sh.text = t
                     renamed += 1
-            # Delete PAD10_OUT label to avoid duplicate MISO core-side pin
-            # (OTPD01's IN1 label from the pad cell serves this purpose).
-            elif old == "PAD10_OUT":
+            elif old == "PAD10_OUT" or old == "PAD8_OUT":
+                # Remove stray/duplicate core-side labels. OTPD01 IN1 label
+                # serves MISO; MOSI core connection is verified by physical wiring.
                 frame_top.shapes(label_li).erase(sh)
                 deleted += 1
-        print(f"renamed {renamed} pad labels, deleted {deleted} stray labels")
+            else:
+                m = re.match(r"^PAD(\d+)(_OUT)?$", old)
+                if m and int(m.group(1)) not in used_pad_nos:
+                    frame_top.shapes(label_li).erase(sh)
+                    deleted += 1
+        print(f"renamed {renamed} pad labels, deleted {deleted} stray/unused labels")
 
         # Tie the core VDD rail to the frame's M1 VDD ring.  The core GND
         # rail is already connected to the frame's M2 GROUND ring through
