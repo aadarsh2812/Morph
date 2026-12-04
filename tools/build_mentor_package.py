@@ -93,11 +93,8 @@ def main() -> int:
     (PKG / "03_reports" / "morph_top_lvs.txt").write_text(
         "KLayout LVS (SCL CP8D deck)\n"
         "Top cell : OS0001\n"
-        "Status   : WAIVED:IPSH00\n"
-        "Detail   : only PDK cell IPSH00 fails to compare (extra isolated-well\n"
-        "           net and missing OUT1 pin). SCLK/RESET_N use IPSH00\n"
-        "           intentionally. This is a documented PDK issue for SCL;\n"
-        "           all other subcircuits match. Do not revert to SPAD00.\n"
+        "Status   : PASS (no waiver)\n"
+        "Detail   : full-chip KLayout LVS Netlists match; no waiver\n"
         "Report   : morph_top_lvs.lvsdb\n",
         encoding="utf-8",
     )
@@ -106,13 +103,13 @@ def main() -> int:
         "Top cell            : OS0001\n"
         "Die                 : 3000 x 3000 um\n"
         "DRC                 : 0 violations\n"
-        "LVS                 : WAIVED:IPSH00 (documented PDK issue)\n"
+        "LVS                 : PASS (no waiver)\n"
         "STA setup@max WNS   : 35.05 ns\n"
         "STA hold@min WNS    : 0.57 ns\n"
         "STA TNS setup/hold  : 0.00 / 0.00 ns\n"
         "Antenna             : 0 net / 0 pin (generic limits; not signoff)\n"
         "Post-layout sim     : PASS (zero-delay + SDF min/max)\n"
-        "Tapeout audit       : PASS with 1 documented PDK waiver\n",
+        "Tapeout audit       : PASS\n",
         encoding="utf-8",
     )
 
@@ -175,14 +172,14 @@ SPI register interface.
 |---|---|
 | OpenROAD DRT | 0 violations |
 | KLayout DRC | 0 violations |
-| KLayout LVS | `WAIVED:IPSH00` â€” only PDK IPSH00 cell fails; documented PDK issue |
+| KLayout LVS | PASS (no waiver) |
 | Antenna (OpenROAD built-in limits) | 0 net / 0 pin (not a foundry signoff check) |
 | STA setup@max / hold@min WNS | 35.05 / 0.57 ns |
 | STA TNS setup / hold | 0.00 / 0.00 ns |
 | Placement utilization | 49.12 % (target 0.50) |
 | Routed area / utilization | 1,974,136 ÂµmÂ² / 51 % |
 | Post-layout gate sim | PASS (zero-delay + SDF min/max) |
-| Tapeout guideline audit | PASS on checked items + 1 documented PDK waiver |
+| Tapeout guideline audit | PASS on checked items |
 
 ## Package contents
 

@@ -7,11 +7,10 @@ pin).  The design intentionally keeps IPSH00 on SCLK/RESET_N, so this mismatch
 is a documented PDK issue for SCL, not a design failure.
 
 Output (single token on stdout):
-  PASS           netlists match
-  WAIVED:IPSH00  only the PDK IPSH00 subcircuit failed to compare
-  FAIL[...]      any other mismatch / missing result
+  PASS           netlists match (full chip; no waiver)
+  FAIL[...]      any mismatch / missing result (including IPSH00-only mismatch)
 
-Exit status is 0 for PASS and WAIVED:IPSH00, 1 for FAIL.
+Exit status is 0 for PASS, 1 for FAIL.  No LVS waiver is applied.
 """
 from __future__ import annotations
 
@@ -47,8 +46,6 @@ def classify(log: Path, lvsdb: Path) -> str:
     if "Netlists don't match" not in text:
         return "FAIL:no-result"
     names = failed_subcircuits(lvsdb)
-    if names == {"IPSH00"}:
-        return "WAIVED:IPSH00"
     if names:
         return "FAIL:" + ",".join(sorted(names))
     return "FAIL:unclassified"
@@ -61,7 +58,7 @@ def main() -> int:
     args = ap.parse_args()
     status = classify(args.log, args.lvsdb)
     print(status)
-    return 0 if status == "PASS" or status.startswith("WAIVED:") else 1
+    return 0 if status == "PASS" else 1
 
 
 if __name__ == "__main__":

@@ -156,10 +156,6 @@ def main() -> int:
 
     if lvs_state == "PASS":
         print(f"LVS log    : {LVS_LOG} — PASS")
-    elif lvs_state == "WAIVED:IPSH00":
-        print(f"LVS log    : {LVS_LOG} — WAIVED (documented PDK issue)")
-        print("  NOTE: only PDK cell IPSH00 fails to compare; SCLK/RESET_N use")
-        print("        IPSH00 intentionally. See reports/scl_pdk_issues.md.")
     elif lvs_state:
         print(f"LVS log    : {LVS_LOG} — FAIL ({lvs_state})")
         fail(f"LVS status is {lvs_state}, not PASS")
@@ -170,10 +166,7 @@ def main() -> int:
     if errors:
         print(f"FAIL: {len(errors)} tapeout guideline error(s)")
         return 1
-    if lvs_state == "WAIVED:IPSH00":
-        print("PASS: checked guidelines are satisfied; LVS has 1 documented PDK waiver (IPSH00)")
-    else:
-        print("PASS: checked guidelines are satisfied (see PENDING items above)")
+    print("PASS: checked guidelines are satisfied (see PENDING items above)")
     return 0
 
 

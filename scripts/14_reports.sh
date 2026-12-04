@@ -51,7 +51,6 @@ LVS_STATUS="$REPORT_DIR/morph_top_lvs_status.txt"
 if [ -f "$LVS_STATUS" ]; then
     case "$(cat "$LVS_STATUS")" in
         PASS)          echo "  status: PASS" ;;
-        WAIVED:IPSH00) echo "  status: WAIVED (documented IPSH00 PDK issue; see reports/scl_pdk_issues.md)" ;;
         *)             echo "  status: FAIL ($(cat "$LVS_STATUS"))" ;;
     esac
 elif [ -f "$LOG_DIR/13_lvs.log" ]; then

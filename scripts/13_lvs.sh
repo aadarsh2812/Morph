@@ -33,13 +33,6 @@ case "$STATUS" in
     PASS)
         ok "LVS: PASS"
         ;;
-    WAIVED:IPSH00)
-        echo "  WARN: LVS mismatch is limited to PDK cell IPSH00."
-        echo "        SCLK/RESET_N intentionally use IPSH00 (Schmitt input)."
-        echo "        Reported to SCL as a PDK cell-view issue (reports/scl_pdk_issues.md)."
-        echo "        Do not revert to SPAD00."
-        ok "LVS: WAIVED (documented IPSH00 PDK issue)"
-        ;;
     *)
         echo "  LVS log: $LOG"
         die "LVS failed: $STATUS"
