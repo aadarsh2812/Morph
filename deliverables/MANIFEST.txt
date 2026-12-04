@@ -1,80 +1,60 @@
 morph_top SCL CP8D deliverables
-Generated: 2026-12-04 16:39:50 UTC
+Generated: 2026-12-04 16:45:11 UTC
 
 Files:
-total 15896
-drwxr-xr-x  7 gold gold    4096 Dec  4 16:23 .
-drwxr-xr-x 21 gold gold    4096 Dec  4 16:37 ..
--rw-r--r--  1 gold gold      75 Dec  4 16:39 MANIFEST.txt
--rw-r--r--  1 gold gold    3692 Dec  4 16:23 MD5SUMS.txt
--rw-r--r--  1 gold gold 1957738 Dec  4 16:23 OS0001_morph_30112026_v0.gds
--rw-r--r--  1 gold gold 1957738 Dec  4 16:39 OS0001_morph_top_04122026_v0.gds
--rw-r--r--  1 gold gold   10965 Dec  4 16:39 OS0001_morph_top_04122026_v0_drc.txt
--rw-r--r--  1 gold gold      95 Dec  4 16:22 SHA256SUMS
-drwxr-xr-x  2 gold gold    4096 Dec  4 16:22 cdl
--rw-r--r--  1 gold gold   82528 Dec  4 16:39 core_iolib_cp8d.cdl
-drwxr-xr-x  2 gold gold    4096 Dec  4 16:22 gds
--rwxr-xr-x  1 gold gold   44215 Dec  4 16:39 io_pad_cp8d.cdl
--rw-r--r--  1 gold gold    3093 Dec  4 16:23 morph_chip.cdl
--rw-r--r--  1 gold gold 1957738 Dec  4 16:23 morph_chip.gds
--rw-r--r--  1 gold gold 1753796 Dec  4 16:23 morph_core.gds
--rw-r--r--  1 gold gold  499746 Dec  4 16:39 morph_top.sdf
--rw-r--r--  1 gold gold 1018096 Dec  4 16:39 morph_top.spef
--rw-r--r--  1 gold gold     882 Dec  4 16:39 morph_top_antenna.rpt
--rw-r--r--  1 gold gold    3093 Dec  4 16:39 morph_top_chip.cdl
--rw-r--r--  1 gold gold 1957738 Dec  4 16:39 morph_top_chip.gds
--rw-r--r--  1 gold gold    1916 Dec  4 16:39 morph_top_chip_manifest.txt
--rw-r--r--  1 gold gold  219749 Dec  4 16:39 morph_top_core.cdl
--rw-r--r--  1 gold gold 1753796 Dec  4 16:39 morph_top_core.gds
--rw-r--r--  1 gold gold   10965 Dec  4 16:39 morph_top_drc.lyrdb
--rw-r--r--  1 gold gold 2457043 Dec  4 16:39 morph_top_lvs.lvsdb
--rw-r--r--  1 gold gold       5 Dec  4 16:39 morph_top_lvs_status.txt
--rw-r--r--  1 gold gold    1609 Dec  4 16:39 morph_top_padmap.csv
--rw-r--r--  1 gold gold  197348 Dec  4 16:39 morph_top_routed.v
--rw-r--r--  1 gold gold  127366 Dec  4 16:39 morph_top_routed_sim.v
-drwxr-xr-x  2 gold gold    4096 Dec  4 16:22 reports
-drwxr-xr-x  2 gold gold    4096 Dec  4 16:22 scripts
--rw-r--r--  1 gold gold    2572 Dec  4 16:39 sta_hold.rpt
--rw-r--r--  1 gold gold    2338 Dec  4 16:39 sta_hold_max.rpt
--rw-r--r--  1 gold gold    2572 Dec  4 16:39 sta_hold_min.rpt
--rw-r--r--  1 gold gold     328 Dec  4 16:39 sta_hold_summary_max.rpt
--rw-r--r--  1 gold gold     328 Dec  4 16:39 sta_hold_summary_min.rpt
--rw-r--r--  1 gold gold     328 Dec  4 16:39 sta_hold_summary_typ.rpt
--rw-r--r--  1 gold gold    2572 Dec  4 16:39 sta_hold_typ.rpt
--rw-r--r--  1 gold gold     127 Dec  4 16:39 sta_recovery_max.rpt
--rw-r--r--  1 gold gold     127 Dec  4 16:39 sta_recovery_min.rpt
--rw-r--r--  1 gold gold     135 Dec  4 16:39 sta_recovery_summary_max.rpt
--rw-r--r--  1 gold gold     135 Dec  4 16:39 sta_recovery_summary_min.rpt
--rw-r--r--  1 gold gold     135 Dec  4 16:39 sta_recovery_summary_typ.rpt
--rw-r--r--  1 gold gold     127 Dec  4 16:39 sta_recovery_typ.rpt
--rw-r--r--  1 gold gold     125 Dec  4 16:39 sta_removal_max.rpt
--rw-r--r--  1 gold gold     125 Dec  4 16:39 sta_removal_min.rpt
--rw-r--r--  1 gold gold     133 Dec  4 16:39 sta_removal_summary_max.rpt
--rw-r--r--  1 gold gold     133 Dec  4 16:39 sta_removal_summary_min.rpt
--rw-r--r--  1 gold gold     133 Dec  4 16:39 sta_removal_summary_typ.rpt
--rw-r--r--  1 gold gold     125 Dec  4 16:39 sta_removal_typ.rpt
--rw-r--r--  1 gold gold    3669 Dec  4 16:39 sta_setup.rpt
--rw-r--r--  1 gold gold    3669 Dec  4 16:39 sta_setup_max.rpt
--rw-r--r--  1 gold gold    3747 Dec  4 16:39 sta_setup_min.rpt
--rw-r--r--  1 gold gold     328 Dec  4 16:39 sta_setup_summary_max.rpt
--rw-r--r--  1 gold gold     328 Dec  4 16:39 sta_setup_summary_min.rpt
--rw-r--r--  1 gold gold     328 Dec  4 16:39 sta_setup_summary_typ.rpt
--rw-r--r--  1 gold gold    3669 Dec  4 16:39 sta_setup_typ.rpt
--rw-r--r--  1 gold gold      13 Dec  4 16:39 sta_tns_hold.rpt
--rw-r--r--  1 gold gold      13 Dec  4 16:39 sta_tns_hold_max.rpt
--rw-r--r--  1 gold gold      13 Dec  4 16:39 sta_tns_hold_min.rpt
--rw-r--r--  1 gold gold      13 Dec  4 16:39 sta_tns_hold_typ.rpt
--rw-r--r--  1 gold gold      13 Dec  4 16:39 sta_tns_setup.rpt
--rw-r--r--  1 gold gold      13 Dec  4 16:39 sta_tns_setup_max.rpt
--rw-r--r--  1 gold gold      13 Dec  4 16:39 sta_tns_setup_min.rpt
--rw-r--r--  1 gold gold      13 Dec  4 16:39 sta_tns_setup_typ.rpt
--rw-r--r--  1 gold gold      21 Dec  4 16:39 sta_wns_hold.rpt
--rw-r--r--  1 gold gold      21 Dec  4 16:39 sta_wns_hold_max.rpt
--rw-r--r--  1 gold gold      21 Dec  4 16:39 sta_wns_hold_min.rpt
--rw-r--r--  1 gold gold      21 Dec  4 16:39 sta_wns_hold_typ.rpt
--rw-r--r--  1 gold gold      22 Dec  4 16:39 sta_wns_setup.rpt
--rw-r--r--  1 gold gold      22 Dec  4 16:39 sta_wns_setup_max.rpt
--rw-r--r--  1 gold gold      22 Dec  4 16:39 sta_wns_setup_min.rpt
--rw-r--r--  1 gold gold      22 Dec  4 16:39 sta_wns_setup_typ.rpt
--rw-r--r--  1 gold gold    1334 Dec  4 16:39 unused_pad_ties.txt
-drwxr-xr-x  2 gold gold    4096 Dec  4 16:22 upload
+SHA256SUMS
+cdl/core_iolib_cp8d.cdl
+cdl/io_pad_cp8d.cdl
+cdl/morph_top_chip.cdl
+cdl/morph_top_core.cdl
+gds/OS0001_morph_top_04122026_v0.gds
+reports/OS0001_morph_top_04122026_v0.md5
+reports/OS0001_morph_top_04122026_v0_drc.txt
+reports/morph_top_antenna.rpt
+reports/morph_top_lvs.lvsdb
+reports/morph_top_lvs_status.txt
+reports/sta_hold.rpt
+reports/sta_hold_max.rpt
+reports/sta_hold_min.rpt
+reports/sta_hold_summary_max.rpt
+reports/sta_hold_summary_min.rpt
+reports/sta_hold_summary_typ.rpt
+reports/sta_hold_typ.rpt
+reports/sta_recovery_max.rpt
+reports/sta_recovery_min.rpt
+reports/sta_recovery_summary_max.rpt
+reports/sta_recovery_summary_min.rpt
+reports/sta_recovery_summary_typ.rpt
+reports/sta_recovery_typ.rpt
+reports/sta_removal_max.rpt
+reports/sta_removal_min.rpt
+reports/sta_removal_summary_max.rpt
+reports/sta_removal_summary_min.rpt
+reports/sta_removal_summary_typ.rpt
+reports/sta_removal_typ.rpt
+reports/sta_setup.rpt
+reports/sta_setup_max.rpt
+reports/sta_setup_min.rpt
+reports/sta_setup_summary_max.rpt
+reports/sta_setup_summary_min.rpt
+reports/sta_setup_summary_typ.rpt
+reports/sta_setup_typ.rpt
+reports/sta_tns_hold.rpt
+reports/sta_tns_hold_max.rpt
+reports/sta_tns_hold_min.rpt
+reports/sta_tns_hold_typ.rpt
+reports/sta_tns_setup.rpt
+reports/sta_tns_setup_max.rpt
+reports/sta_tns_setup_min.rpt
+reports/sta_tns_setup_typ.rpt
+reports/sta_wns_hold.rpt
+reports/sta_wns_hold_max.rpt
+reports/sta_wns_hold_min.rpt
+reports/sta_wns_hold_typ.rpt
+reports/sta_wns_setup.rpt
+reports/sta_wns_setup_max.rpt
+reports/sta_wns_setup_min.rpt
+reports/sta_wns_setup_typ.rpt
+upload/OS0001_morph_top_04122026_v0.gds
+upload/OS0001_morph_top_04122026_v0.md5
+upload/OS0001_morph_top_04122026_v0_drc.txt

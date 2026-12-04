@@ -15,9 +15,14 @@ echo "== Step 18: Tapeout guideline audit =="
 # until the final copy exists).
 AUDIT_GDS="$CHIP_GDS"
 if [ -n "${SILICON_NO:-}" ]; then
-    FINAL_GDS="$DELIV_DIR/${SILICON_NO}_${DESIGN_NAME:-morph_top}_${DATE:-04122026}_${VERSION:-v0}.gds"
+    FINAL_GDS="$DELIV_DIR/gds/${SILICON_NO}_${DESIGN_NAME:-morph_top}_${DATE:-04122026}_${VERSION:-v0}.gds"
     if [ -f "$FINAL_GDS" ]; then
         AUDIT_GDS="$FINAL_GDS"
+    else
+        FINAL_GDS_FLAT="$DELIV_DIR/${SILICON_NO}_${DESIGN_NAME:-morph_top}_${DATE:-04122026}_${VERSION:-v0}.gds"
+        if [ -f "$FINAL_GDS_FLAT" ]; then
+            AUDIT_GDS="$FINAL_GDS_FLAT"
+        fi
     fi
 fi
 

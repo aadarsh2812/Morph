@@ -1,98 +1,60 @@
 #!/usr/bin/env bash
-# 15_submit: Archive deliverables for tapeout submission
+# 15_submit: Archive deliverables for tapeout submission (clean tree)
 source "$(dirname "${BASH_SOURCE[0]}")/../env.sh"
 set -euo pipefail
-
-mkdir -p "$DELIV_DIR"
 
 echo "== Step 15: Archive deliverables =="
 
 DESIGN="${DESIGN_NAME:-morph_top}"
 DATE_STR="${DATE:-04122026}"
 VER="${VERSION:-v0}"
+SILICON="${SILICON_NO:-OS0001}"
+FINAL_BASE="${SILICON}_${DESIGN}_${DATE_STR}_${VER}"
 
-# Core GDS (post-P&R)
-if [ -f "$CORE_GDS_OUT" ]; then
-    cp "$CORE_GDS_OUT" "$DELIV_DIR/morph_top_core.gds"
-    ok "core GDS: $DELIV_DIR/morph_top_core.gds"
-fi
+# Clean deliverables tree
+rm -rf "$DELIV_DIR"
+mkdir -p "$DELIV_DIR"/{cdl,gds,reports,scripts,upload}
 
-# Full chip GDS
-if [ -f "$CHIP_GDS" ]; then
-    cp "$CHIP_GDS" "$DELIV_DIR/morph_top_chip.gds"
-    ok "chip GDS: $DELIV_DIR/morph_top_chip.gds"
-fi
+# Final GDS
+cp "$CHIP_GDS" "$DELIV_DIR/gds/${FINAL_BASE}.gds"
+ok "final GDS: $DELIV_DIR/gds/${FINAL_BASE}.gds"
 
-# Chip CDL (LVS netlist) and its self-contained includes
-if [ -f "$CHIP_CDL" ]; then
-    cp "$CHIP_CDL" "$DELIV_DIR/morph_top_chip.cdl"
-    ok "chip CDL: $DELIV_DIR/morph_top_chip.cdl"
-fi
-for f in io_pad_cp8d.cdl core_iolib_cp8d.cdl morph_top_core.cdl \
-         morph_top_padmap.csv unused_pad_ties.txt morph_top_chip_manifest.txt; do
-    if [ -f "$PROJECT_ROOT/padframe/$f" ]; then
-        cp "$PROJECT_ROOT/padframe/$f" "$DELIV_DIR/$f"
-    elif [ -f "$PROJECT_ROOT/pnr/$f" ]; then
-        cp "$PROJECT_ROOT/pnr/$f" "$DELIV_DIR/$f"
-    fi
+# CDL
+cp "$CHIP_CDL" "$DELIV_DIR/cdl/morph_top_chip.cdl"
+cp "$PNR_DIR/morph_top_core.cdl" "$DELIV_DIR/cdl/morph_top_core.cdl"
+cp "$PROJECT_ROOT/padframe/io_pad_cp8d.cdl" "$DELIV_DIR/cdl/io_pad_cp8d.cdl"
+cp "$PROJECT_ROOT/padframe/core_iolib_cp8d.cdl" "$DELIV_DIR/cdl/core_iolib_cp8d.cdl"
+
+# Reports
+cp "$REPORT_DIR/morph_top_drc.lyrdb" "$DELIV_DIR/reports/${FINAL_BASE}_drc.txt"
+cp "$REPORT_DIR/morph_top_lvs_status.txt" "$DELIV_DIR/reports/morph_top_lvs_status.txt"
+cp "$REPORT_DIR/morph_top_lvs.lvsdb" "$DELIV_DIR/reports/morph_top_lvs.lvsdb"
+cp "$REPORT_DIR/morph_top_antenna.rpt" "$DELIV_DIR/reports/morph_top_antenna.rpt"
+cp "$REPORT_DIR"/sta_*.rpt "$DELIV_DIR/reports/" 2>/dev/null || true
+
+# Scripts/helpers (if present)
+for f in assemble_chip.py lvs_morph.lvs; do
+  [ -f "$PROJECT_ROOT/scripts/$f" ] && cp "$PROJECT_ROOT/scripts/$f" "$DELIV_DIR/scripts/$f"
 done
 
-# Post-route netlists and parasitic/timing data
-for f in morph_top_routed.v morph_top_routed_sim.v morph_top.spef morph_top.sdf; do
-    if [ -f "$PNR_DIR/$f" ]; then
-        cp "$PNR_DIR/$f" "$DELIV_DIR/$f"
-    fi
-done
+# Upload package
+cp "$DELIV_DIR/gds/${FINAL_BASE}.gds" "$DELIV_DIR/upload/"
+cp "$DELIV_DIR/reports/${FINAL_BASE}_drc.txt" "$DELIV_DIR/upload/"
 
-# Timing reports (all corners)
-for f in "$REPORT_DIR"/sta_*.rpt; do
-    [ -f "$f" ] && cp "$f" "$DELIV_DIR/"
-done
-
-# DRC / LVS reports
-for f in morph_top_drc.lyrdb morph_top_lvs.lvsdb morph_top_antenna.rpt; do
-    if [ -f "$REPORT_DIR/$f" ]; then
-        cp "$REPORT_DIR/$f" "$DELIV_DIR/$f"
-    fi
-done
-
-# Final naming with the issued Silicon number block (per SCL tapeout audit):
-#   final GDS      : <SILICON>_<DESIGN>_<DDMMYYYY>_<VERSION>.gds
-#   final DRC rep  : <SILICON>_<DESIGN>_<DDMMYYYY>_<VERSION>_drc.txt
-if [ -n "${SILICON_NO:-}" ]; then
-    FINAL_GDS="${SILICON_NO}_${DESIGN}_${DATE_STR}_${VER}.gds"
-    FINAL_DRC="${SILICON_NO}_${DESIGN}_${DATE_STR}_${VER}_drc.txt"
-    if [ -f "$CHIP_GDS" ]; then
-        cp "$CHIP_GDS" "$DELIV_DIR/$FINAL_GDS"
-        ok "final GDS (Silicon naming): $DELIV_DIR/$FINAL_GDS"
-    fi
-    if [ -f "$REPORT_DIR/morph_top_drc.lyrdb" ]; then
-        cp "$REPORT_DIR/morph_top_drc.lyrdb" "$DELIV_DIR/$FINAL_DRC"
-        ok "final DRC report (Silicon naming): $DELIV_DIR/$FINAL_DRC"
-    fi
-fi
-
-# LVS status (must be PASS; no waiver)
-if [ -f "$REPORT_DIR/morph_top_lvs_status.txt" ]; then
-    cp "$REPORT_DIR/morph_top_lvs_status.txt" "$DELIV_DIR/morph_top_lvs_status.txt"
-    ok "LVS status: $DELIV_DIR/morph_top_lvs_status.txt"
-fi
+# Checksums
+(cd "$DELIV_DIR" && md5sum "gds/${FINAL_BASE}.gds" > "reports/${FINAL_BASE}.md5")
+cp "$DELIV_DIR/reports/${FINAL_BASE}.md5" "$DELIV_DIR/upload/"
+(cd "$DELIV_DIR" && sha256sum "gds/${FINAL_BASE}.gds" > SHA256SUMS)
 
 # Manifest
 {
-    echo "morph_top SCL CP8D deliverables"
-    echo "Generated: $(date -u +"%Y-%m-%d %H:%M:%S UTC")"
-    echo
-    echo "Files:"
-    ls -la "$DELIV_DIR"
+  echo "morph_top SCL CP8D deliverables"
+  echo "Generated: $(date -u +"%Y-%m-%d %H:%M:%S UTC")"
+  echo
+  echo "Files:"
+  (cd "$DELIV_DIR" && find . -type f | sort)
 } > "$DELIV_DIR/MANIFEST.txt"
 
-# Checksums for the deliverables (relative to the deliverables directory).
-(
-    cd "$DELIV_DIR"
-    md5sum $(find . -maxdepth 1 -type f ! -name 'MD5SUMS.txt' -printf '%f\n' | sort)
-) > "$DELIV_DIR/MD5SUMS.txt"
-
 ok "manifest: $DELIV_DIR/MANIFEST.txt"
-ok "checksums: $DELIV_DIR/MD5SUMS.txt"
+ok "checksums: $DELIV_DIR/SHA256SUMS"
 ls -la "$DELIV_DIR"
