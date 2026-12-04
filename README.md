@@ -1,10 +1,10 @@
-﻿# morph_top â€” SCL CP8D (0.8 Âµm, 5 V) Tapeout Workspace
+﻿# morph â€” SCL CP8D (0.8 Âµm, 5 V) Tapeout Workspace
 
-`morph_top` is a two-lane, two-stage pipelined 8-bit MAC with a shared-clock SPI register interface.
+`morph` is a two-lane, two-stage pipelined 8-bit MAC with a shared-clock SPI register interface.
 
 ## Design description
 
-`morph_top` (final top cell `OS0001`) is a compact signed multiply-accumulate
+`morph` (final top cell `OS0001`) is a compact signed multiply-accumulate
 accelerator implemented in the SCL CP8D 0.8 Âµm, 5 V CMOS process. It combines a
 two-lane MAC datapath with a register-based SPI slave; both are clocked from the
 same `SCLK` input, so there is a single functional clock domain.
@@ -62,9 +62,9 @@ project morph/
   WORKLOG.md         Chronological run/change record
   env.sh             Shared PDK + tool environment (source this first)
   Morph.zip          Original workspace snapshot archive (kept, see below)
-  rtl/               RTL source (morph_top.v)
+  rtl/               RTL source (morph.v)
   tb/                Testbenches: tb_morph_stress.v (RTL), tb_morph_gate.v (gate-level)
-  sdc/               Hand-written timing constraints (morph_top.sdc)
+  sdc/               Hand-written timing constraints (morph.sdc)
   syn/               Synthesis netlist + patched/ABC-safe Liberty (libpatch/)
   tcl/               OpenROAD stage scripts (floorplan..sta, gds_cdl)
   tools/             Python/shell helpers (lib patching, chip assembly, verification, audit)
@@ -117,11 +117,11 @@ The previous working 4Ã—4 mm flow is preserved at
 
 ## Viewing the final layout and ID marks
 
-The deliverable GDS is `deliverables/OS0001_morph_top_30112026_v0.gds`
+The deliverable GDS is `deliverables/OS0001_morph_30112026_v0.gds`
 (top cell `OS0001`, 3000Ã—3000 Âµm). Open it with:
 
 ```bash
-klayout deliverables/OS0001_morph_top_30112026_v0.gds
+klayout deliverables/OS0001_morph_30112026_v0.gds
 ```
 
 The SCL logo and Silicon number sit in the clear top-left area of the die. They
@@ -137,8 +137,8 @@ the top-pad metal and to the core metal above-edge.
 In KLayout, select `OS_SCL_logo$1` or `SILICON_BLOCK_OS0001` in the cell tree
 and use **Show As New Top** for an isolated view, or zoom to the coordinates
 above. Pre-rendered high-resolution zooms are in `pictures/`:
-`morph_top_logo_zoom.png`, `morph_top_silicon_zoom.png`, `morph_top_id_zoom.png`.
-`morph_top_marks_placement.png` shows the marks in context relative to the top
+`morph_logo_zoom.png`, `morph_silicon_zoom.png`, `morph_id_zoom.png`.
+`morph_marks_placement.png` shows the marks in context relative to the top
 pads and core.
 
 The pad library repeats each mark on layers 1..11 and also draws full-cell
@@ -149,7 +149,7 @@ merges them to one colour for the zoom images.
 ## SDC policy
 
 The CP8D PDK **does not ship a design `.sdc`**. PDK OpenLane config uses `CLOCK_PERIOD`/`CLOCK_PORT` and sample scripts optionally read `<design>/4A_synthesis_netlist/<design>.sdc`.  
-This workspace uses a **hand-written, robust** design SDC at `sdc/morph_top.sdc`:
+This workspace uses a **hand-written, robust** design SDC at `sdc/morph.sdc`:
 
 - honors `CLOCK_PERIOD` (default 100 ns / 10 MHz) from the environment;
 - defines `SCLK` and a structurally-discovered inverted `SCLK_N` generated clock (no hard-coded synthesis net names);
@@ -217,7 +217,7 @@ Docker-based OpenROAD stages mount the project and PDK at the same absolute path
 
 ## Key implementation notes
 
-- **XOR300 excluded** from ABC mapping (`tools/make_abc_lib.py`) to avoid the known CP8D 2-metal DRT pin-access issue. Verify with `grep -c '^ *XOR300 ' syn/morph_top_native.v` (expected 0).
+- **XOR300 excluded** from ABC mapping (`tools/make_abc_lib.py`) to avoid the known CP8D 2-metal DRT pin-access issue. Verify with `grep -c '^ *XOR300 ' syn/morph_native.v` (expected 0).
 - **OpenROAD GDS**: this OpenROAD build lacks `write_gds`; use PDK `def2gds.py` via KLayout.
 - **OpenROAD CDL**: `write_cdl -masters ...` requires relative paths from the project root (absolute paths with spaces break argument parsing). Masters: `pnr/core_iolib_cp8d.cdl` (copied from PDK).
 - **STA**: OpenSTA 3.1.0 runs natively; pass `STA_NETLIST=...` to override the default netlist selection. `report_*` commands print to stdout, so `tcl/sta.tcl` uses `> reports/...` redirection; `09_sta.sh` fails on negative slack/TNS.
@@ -226,7 +226,7 @@ Docker-based OpenROAD stages mount the project and PDK at the same absolute path
 - **Antenna check**: `07_antenna.sh` runs OpenROAD `check_antennas` on an in-memory **global route** with **generic limits**. The CP8D tech LEF has **no foundry ANTENNA rules**. This is **NOT a foundry signoff check**. Reported as "not checked" pending SCL confirmation/rule deck. See `reports/scl_pdk_issues.md`.
 - **3 mm chip wiring**: Bottom pads wired by `tools/build_chip.py` with pad-specific OUT1 x positions (SPAD00 ~169.65 Âµm, IPSH00 ~224.15 Âµm from origin). MISO bridge crosses M1 PDN rail at y=1583.65 Âµm.
 - **Unused pads**: 19 unused signal pads use physical `SPAD00_TIEGND`/`ASPAD00_TIEGND` GDS variants with PADIN strapped to GROUND by M2; PADIN labels removed. CDL instantiates matching TIEGND subckts; SPAD00 OUT1 left NC to avoid shorting output driver. Unused pads are not exposed as OS0001 top-level ports.
-- **Padframe script order**: `17_padframe.sh` produces a frame-only GDS/CDL and overwrites `padframe/morph_top_chip.{gds,cdl}`. Use it only for pre-P&R sanity; run `11_gds.sh` afterwards for the final chip.
+- **Padframe script order**: `17_padframe.sh` produces a frame-only GDS/CDL and overwrites `padframe/morph_chip.{gds,cdl}`. Use it only for pre-P&R sanity; run `11_gds.sh` afterwards for the final chip.
 
 ## Board-level notes
 

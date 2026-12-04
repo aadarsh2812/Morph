@@ -347,19 +347,17 @@ def main() -> int:
         sil_sub_name = f"SILICON_BLOCK_{silicon_no}"
 
         # ------------------------------------------------------------------
-        # Relocate the SCL logo + Silicon-number block from the bottom-left
-        # corner to the clear area near the top-left of the die (the box the
-        # user marked in red).  TRANSLATION ONLY: both marks keep their exact
-        # 1:1 designed geometry and relative arrangement.
+        # Place the SCL logo + Silicon-number block at the bottom-left corner
+        # of the die (SCL tapeout rule: silicon number at bottom-left).
+        # TRANSLATION ONLY: both marks keep their exact 1:1 designed geometry
+        # and relative arrangement.
         #   silicon 270x60 um at rel (0,0), SCL logo 50x65 um at rel (225,60)
         #   => combined footprint 275x125 um
-        # At (518,2561) the footprint is clear on every drawn layer, with
-        # ~9 um to the top-pad metal (bottom edge y=2695) and ~9 um to the
-        # core metal above-edge (y=2552).  Override with MORPH_MARK_X_UM /
-        # MORPH_MARK_Y_UM if the die floorplan changes.
+        # At (10,10) with 10 um margin from die origin (0,0).  Override with
+        # MORPH_MARK_X_UM / MORPH_MARK_Y_UM if the die floorplan changes.
         # ------------------------------------------------------------------
-        mark_tx = float(os.environ.get("MORPH_MARK_X_UM", "518"))
-        mark_ty = float(os.environ.get("MORPH_MARK_Y_UM", "2561"))
+        mark_tx = float(os.environ.get("MORPH_MARK_X_UM", "10"))
+        mark_ty = float(os.environ.get("MORPH_MARK_Y_UM", "10"))
         mark_vec = pya.Vector(round(mark_tx / dbu), round(mark_ty / dbu))
 
         # The SCL logo is shipped inside the frame GDS; translate its instance

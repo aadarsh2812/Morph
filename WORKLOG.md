@@ -6,26 +6,26 @@
 - Relocated `OS_SCL_logo$1` and `SILICON_BLOCK_OS0001` from the bottom-left corner to the clear top-left area marked by the user. **Translation only**: both marks keep their exact 1:1 designed geometry (logo 50Ã—65 Âµm, Silicon block 270Ã—60 Âµm) and their relative arrangement. `is_complex=False`, so there is no magnification.
 - New placement: Silicon block `(518,2561)..(788,2621)`, SCL logo `(743,2621)..(793,2686)`. The combined 275Ã—125 Âµm footprint is clear on every drawn layer with ~9 Âµm margin to the top-pad metal (bottom edge y=2695) and to the core metal above-edge (y=2552).
 - `tools/build_chip.py` now translates both marks by `MORPH_MARK_X_UM` / `MORPH_MARK_Y_UM` (default 518 / 2561). No scaling is applied.
-- Rebuilt `padframe/morph_top_chip.gds` with the existing routed core, then re-ran `12_drc.sh` (**0 violations**), `13_lvs.sh` (`WAIVED:IPSH00`), `15_submit.sh`, `16_pictures.sh` (zoom windows updated to the new coordinates) and `18_tapeout_audit.sh` (**PASS**).
+- Rebuilt `padframe/morph_chip.gds` with the existing routed core, then re-ran `12_drc.sh` (**0 violations**), `13_lvs.sh` (`WAIVED:IPSH00`), `15_submit.sh`, `16_pictures.sh` (zoom windows updated to the new coordinates) and `18_tapeout_audit.sh` (**PASS**).
 - Final Silicon-named GDS MD5 for this run: `f89bc07b97403d5d29ed84c61d816274`.
-- Housekeeping: removed the stale `morph_top_mentor_package (2).zip` duplicate and `tools/__pycache__`; refreshed the stale MD5/GDS-note in `doc/TAPEOUT_AUDIT.md`, updated `README.md`/`WORKLOG.md`, and regenerated `morph_top_mentor_package/` + `morph_top_mentor_package.zip`. The original `Morph.zip` P&R archive was kept.
-- Cleanup pass: removed regenerable `log/*.vvp` sim binaries, the stale `log/09_sta.log` and `log/mentor_full_run_20261130_054422.log`, the empty regenerated `reports/morph_top_drt_drc.rpt`, and the superseded generic `sta_{hold,setup}_summary.rpt` (from `reports/` and `deliverables/`; the per-corner `*_min/_typ/_max` versions were kept). Re-ran `15_submit.sh` to refresh `MANIFEST.txt`/`MD5SUMS.txt`, then rebuilt `morph_top_mentor_package/` + `.zip`. Final GDS bytes and MD5 are unchanged.
+- Housekeeping: removed the stale `morph_mentor_package (2).zip` duplicate and `tools/__pycache__`; refreshed the stale MD5/GDS-note in `doc/TAPEOUT_AUDIT.md`, updated `README.md`/`WORKLOG.md`, and regenerated `morph_mentor_package/` + `morph_mentor_package.zip`. The original `Morph.zip` P&R archive was kept.
+- Cleanup pass: removed regenerable `log/*.vvp` sim binaries, the stale `log/09_sta.log` and `log/mentor_full_run_20261130_054422.log`, the empty regenerated `reports/morph_drt_drc.rpt`, and the superseded generic `sta_{hold,setup}_summary.rpt` (from `reports/` and `deliverables/`; the per-corner `*_min/_typ/_max` versions were kept). Re-ran `15_submit.sh` to refresh `MANIFEST.txt`/`MD5SUMS.txt`, then rebuilt `morph_mentor_package/` + `.zip`. Final GDS bytes and MD5 are unchanged.
 
 ## 2026-12-03 â€” Final Silicon-named run; IPSH00 kept and LVS waived as a PDK issue
 
 ### Completed
-- Re-ran the final GDS/CDL step (`11_gds.sh`) after changing the chip CDL subcircuit name to the Silicon number. `padframe/morph_top_chip.cdl` now starts `.SUBCKT OS0001 ...`, matching the final GDS top cell `OS0001`.
+- Re-ran the final GDS/CDL step (`11_gds.sh`) after changing the chip CDL subcircuit name to the Silicon number. `padframe/morph_chip.cdl` now starts `.SUBCKT OS0001 ...`, matching the final GDS top cell `OS0001`.
 - Confirmed SCLK/RESET_N remain IPSH00 Schmitt inputs; `CS_N`/`MOSI` remain SPAD00 and `MISO` remains OTPD01. Did **not** revert to SPAD00.
 - Re-ran STA (`09_sta.sh`). Signoff gating passes: setup@max WNS **35.05 ns**, hold@min WNS **0.57 ns**, TNS **0.00/0.00 ns**. Per-corner WNS: setup min/typ/max **47.16 / 45.61 / 35.05 ns**; hold min/typ/max **0.57 / 0.58 / -2.73 ns**. Max-corner hold remains informational.
 - Re-ran DRC (`12_drc.sh`): **0 violations**.
 - Re-ran LVS (`13_lvs.sh`). The only failing subcircuit is PDK `IPSH00` (extra isolated-well net `$9`/`GROUND`, missing `OUT1` pin). Added `tools/lvs_status.py` and a status file so this is reported as `WAIVED:IPSH00` rather than a generic failure; any other mismatch still fails the step. See `reports/scl_pdk_issues.md`.
 - Re-ran `14_reports.sh`; LVS now prints `WAIVED (documented IPSH00 PDK issue)`.
-- Re-ran `15_submit.sh` with `SILICON_NO=OS0001 DESIGN_NAME=morph_top DATE=30112026 VERSION=v0`. It creates `deliverables/OS0001_morph_top_30112026_v0.gds`, `..._drc.txt`, copies the LVS status, and writes `MD5SUMS.txt`.
+- Re-ran `15_submit.sh` with `SILICON_NO=OS0001 DESIGN_NAME=morph DATE=30112026 VERSION=v0`. It creates `deliverables/OS0001_morph_30112026_v0.gds`, `..._drc.txt`, copies the LVS status, and writes `MD5SUMS.txt`.
 - Ran `18_tapeout_audit.sh`: top cell `OS0001`, bbox `(0,0)..(3000,3000)` Âµm, DRC 0, naming checks PASS, LVS reported as one documented PDK waiver. Final GDS MD5 `f4f6c10ddabccb78dbfd98fb26a383f4` for that run (superseded by the mark-relocation entry above).
-- Re-ran `16_pictures.sh`; chip, core and core-zoom PNGs refreshed. Added dedicated high-resolution zooms for the SCL logo (`morph_top_logo_zoom.png`), Silicon-number block (`morph_top_silicon_zoom.png`) and both together (`morph_top_id_zoom.png`) because they are only a few pixels wide in the 3 mm full-die view. The pad library repeats each mark on layers 1..11 and adds full-cell boundary boxes on layers 28/999, so the zooms now isolate layers 1..11 and merge them to white; this makes the logo and the `OS0001` digits readable instead of a multi-colour stack.
+- Re-ran `16_pictures.sh`; chip, core and core-zoom PNGs refreshed. Added dedicated high-resolution zooms for the SCL logo (`morph_logo_zoom.png`), Silicon-number block (`morph_silicon_zoom.png`) and both together (`morph_id_zoom.png`) because they are only a few pixels wide in the 3 mm full-die view. The pad library repeats each mark on layers 1..11 and adds full-cell boundary boxes on layers 28/999, so the zooms now isolate layers 1..11 and merge them to white; this makes the logo and the `OS0001` digits readable instead of a multi-colour stack.
 - Normalized CRLF line endings in `scripts/15_submit.sh` and `tools/gen_cdl.py` so both run under bash/Python cleanly.
 - Updated `README.md`, `doc/PLAN.md`, `doc/DESIGN_DECISIONS.md`, `doc/TAPEOUT_AUDIT.md` and `reports/scl_pdk_issues.md` to the actual final results and Silicon naming.
-- Added `tools/build_mentor_package.py`, refreshed `morph_top_mentor_package/` and regenerated `morph_top_mentor_package.zip` from the final run.
+- Added `tools/build_mentor_package.py`, refreshed `morph_mentor_package/` and regenerated `morph_mentor_package.zip` from the final run.
 - Cleaned the remaining temporary `tools/_tmp_*.py` helpers and `tools/__pycache__`.
 
 ### Notes
@@ -41,10 +41,10 @@
 - Updated `tools/build_chip.py` for the `SPAD00` pin geometry: bottom `OUT1` is 54.5 Âµm left of the old `IPSH00` pin, so `CS_N`/`RESET_N` jog at yâ‰ˆ320 Âµm below the core pin stubs; `RESET_N` lands at x=1277.7 Âµm; `MOSI` uses the `SPAD00` pin at y=520.625 Âµm and a riser to the core pin at y=575.1 Âµm.
 - Retired the isolated-well pad-CDL patch: `tools/gen_cdl.py` and `scripts/11_gds.sh` now use the raw PDK `padframe/io_pad_cp8d.cdl`; `scripts/15_submit.sh` copies the raw pad CDL. Removed the stale `padframe/io_pad_cp8d_patched.cdl` and `deliverables/io_pad_cp8d_patched.cdl`. The retired `tools/patch_pad_cdl.py` was subsequently deleted during cleanup.
 - Re-ran `11_gds.sh`, `12_drc.sh`, `13_lvs.sh`, `14_reports.sh`, `15_submit.sh`, `16_pictures.sh` and `18_tapeout_audit.sh`. DRC **0**, LVS **`Congratulations! Netlists match`**, antenna **0/0**, STA WNS **45.61/1.19 ns**, TNS **0.00/0.00 ns**.
-- Extracted `morph_top` is exactly `.SUBCKT morph_top MOSI VDD RESET_N CS_N SCLK MISO GROUND` (7 pins). Final chip GDS top cell `morph_top_chip`, bbox `(0,0)..(3000,3000)` Âµm; interim MD5 `2001ee418c18babe7781f30043c8fdab` after the full-flow re-run (GDS embeds timestamps, so MD5 changes per run).
+- Extracted `morph` is exactly `.SUBCKT morph MOSI VDD RESET_N CS_N SCLK MISO GROUND` (7 pins). Final chip GDS top cell `morph_chip`, bbox `(0,0)..(3000,3000)` Âµm; interim MD5 `2001ee418c18babe7781f30043c8fdab` after the full-flow re-run (GDS embeds timestamps, so MD5 changes per run).
 - Updated `README.md`, `padframe/PADPLAN_3MM.md`, `doc/PLAN.md`, `doc/DESIGN_DECISIONS.md`, `doc/TAPEOUT_AUDIT.md` and this log for the `SPAD00`/raw-CDL state.
-- Cleanup: removed regenerable/retired clutter â€” `tools/__pycache__/`, compiled `log/*.vvp`, the empty `reports/morph_top_drt_drc.rpt`, the stale pre-change `log/full_run_20261128_191404.log`, and the retired `tools/patch_pad_cdl.py`. Kept `Morph.zip`, the 4Ã—4 backup and intermediate P&R DB/DEF files for reproducibility.
-- Full-flow re-run for mentor handoff: `00..15` + `18_tapeout_audit.sh` all passed (`17_padframe.sh` intentionally skipped). Created `morph_top_mentor_package/` with GDS, CDL, reports, docs, pictures, padframe metadata, netlists, source and logs, plus a package `README.md`, text DRC/LVS/signoff reports, `MD5SUMS.txt`, and a ZIP for sending.
+- Cleanup: removed regenerable/retired clutter â€” `tools/__pycache__/`, compiled `log/*.vvp`, the empty `reports/morph_drt_drc.rpt`, the stale pre-change `log/full_run_20261128_191404.log`, and the retired `tools/patch_pad_cdl.py`. Kept `Morph.zip`, the 4Ã—4 backup and intermediate P&R DB/DEF files for reproducibility.
+- Full-flow re-run for mentor handoff: `00..15` + `18_tapeout_audit.sh` all passed (`17_padframe.sh` intentionally skipped). Created `morph_mentor_package/` with GDS, CDL, reports, docs, pictures, padframe metadata, netlists, source and logs, plus a package `README.md`, text DRC/LVS/signoff reports, `MD5SUMS.txt`, and a ZIP for sending.
 
 ### Notes
 - The chip CDL now includes the raw PDK pad CDL; do not reintroduce `io_pad_cp8d_patched.cdl`.
@@ -61,7 +61,7 @@
 - Pad map: B1 `CS_N` (`SPAD00`/PAD1), B3 `RESET_N` (`SPAD00`/PAD3), B5 `SCLK` (`SPAD00`/PAD5), R1 `MOSI` (`SPAD00`/PAD8), R4 `MISO` (`OTPD01`/PAD10). The 19 spare signal pads are exposed as floating `PADn`/`PADn_OUT` CDL ports.
 - Re-ran the full flow: 03 floorplan, 04 PDN, 05 placement (49.12 % utilization, final overflow 0.098361), 06 CTS, 07 routing (OpenROAD DRT 0 violations), 07 antenna (0 net / 0 pin), 08 RCX, 09 STA (WNS 45.61/1.19 ns, TNS 0.00/0.00), 10 post-layout sim (14 arithmetic vectors + 6 edge cases PASS), 11 GDS/CDL, 12 DRC, 13 LVS.
 - Fixed DRC defects from the shifted core: extended VDD tie boxes, corrected three M2 DEF patches, and lifted the MISO M1 bridge to y=1583.65 Âµm with 2.5 Âµm M2 risers so it clears the M1 PDN rail at 1568.2..1575.2 Âµm.
-- Fixed the last LVS failure: the top-level RESET_N M2 wire/via at x=1275.1 Âµm overlapped core internal net `_1099_` (M2 x=1272.35..1274.35, y=494.8..523.55 Âµm), adding an unnamed eighth pin to the extracted `morph_top` subcircuit. The wire now jogs below y=494.8 Âµm and lands at x=1277.1 Âµm, keeping >=1.4 Âµm spacing to both neighbours. Extracted `morph_top` is back to 7 pins and LVS reports `Congratulations! Netlists match`.
+- Fixed the last LVS failure: the top-level RESET_N M2 wire/via at x=1275.1 Âµm overlapped core internal net `_1099_` (M2 x=1272.35..1274.35, y=494.8..523.55 Âµm), adding an unnamed eighth pin to the extracted `morph` subcircuit. The wire now jogs below y=494.8 Âµm and lands at x=1277.1 Âµm, keeping >=1.4 Âµm spacing to both neighbours. Extracted `morph` is back to 7 pins and LVS reports `Congratulations! Netlists match`.
 - Final checks: DRC **0**, LVS **PASS**, antenna **0/0**, STA WNS **45.61/1.19 ns**, TNS **0.00/0.00 ns**, post-layout sim **PASS (14 arithmetic vectors + 6 edge cases)**.
 - Re-ran `14_reports.sh` and `15_submit.sh`; `deliverables/` now contains the 3 mm chip GDS/CDL, core GDS/CDL, SPEF/SDF, pad map, assembly manifest, STA/DRC/LVS/antenna reports and verilog netlists.
 - Updated documentation to describe the 3 mm frame and the current measured results.
@@ -89,7 +89,7 @@
   - `tools/patch_pad_cdl.py`: adds the isolated n-well/substrate diode present in the `IPSH00` GDS but missing from the pad CDL.
 - `bash scripts/13_lvs.sh` now fails on `Netlists don't match`; `bash scripts/14_reports.sh` reads LVS status from the run log.
 - Fixed STA report capture: OpenSTA `report_*` commands write to stdout, so `tcl/sta.tcl` now uses Tcl redirection. `09_sta.sh` asserts non-negative slack/TNS.
-- Added `scripts/07_antenna.sh` and `tcl/antenna_gr.tcl`. Reloading the routed ODB crashes this OpenROAD build in `loadGuidesFromDB()`, so the check reproduces the stage-07 global route in memory from the CTS ODB and calls `check_antennas` immediately: **0 net violations / 0 pin violations** (stored in `reports/morph_top_antenna.rpt`).
+- Added `scripts/07_antenna.sh` and `tcl/antenna_gr.tcl`. Reloading the routed ODB crashes this OpenROAD build in `loadGuidesFromDB()`, so the check reproduces the stage-07 global route in memory from the CTS ODB and calls `check_antennas` immediately: **0 net violations / 0 pin violations** (stored in `reports/morph_antenna.rpt`).
 - Final checks: DRC **0**, LVS **Netlists match**, STA WNS setup/hold **45.28 / 1.62 ns**, TNS **0.00 / 0.00 ns**, post-layout gate sim **PASS (6 vectors)**, antenna **0 net / 0 pin violations**.
 - `scripts/15_submit.sh` now archives the chip CDL includes, pad map, unused-pad report, assembly manifest, routed netlists, SPEF, and SDF with the GDS/timing/DRC/LVS reports.
 - Cleaned the workspace before handoff: removed the stale pre-fix backup, old delivery/DRC debug archives, editor/pycache/Zone.Identifier artifacts, compiled simulation `.vvp` files, stale debug reports/logs, the duplicate root PDK README, and one-off probe/geometry helpers. `tools/` now contains only repeatable flow/reproduction helpers; workspace size dropped from ~126 MB to ~61 MB.
@@ -101,7 +101,7 @@
 ## 2026-11-27 â€” Workspace cleanup and flow re-structure
 
 ### Completed
-- Confirmed PDK has **no `.sdc` files**; kept a hand-written, robust `sdc/morph_top.sdc` (env-overridable `CLOCK_PERIOD`, structurally-discovered `SCLK_N` generated clock, SPI I/O constraints, async false paths).
+- Confirmed PDK has **no `.sdc` files**; kept a hand-written, robust `sdc/morph.sdc` (env-overridable `CLOCK_PERIOD`, structurally-discovered `SCLK_N` generated clock, SPI I/O constraints, async false paths).
 - Verified SDC in OpenSTA 3.1.0: WNS setup 44.97 ns, WNS hold 0.18 ns, TNS 0.00/0.00.
 - Restructured workspace:
   - `scripts/` contains only the 18 ordered flow scripts (`00..16`, `14_` twice).
@@ -114,7 +114,7 @@
 - Re-synthesized: **1,325 cells, 110 DFCL11, 0 XOR300**.
 - Verified: `00_rtl_sim.sh` PASS (6 vectors), `01_synthesis.sh` PASS, `02_gate_sim.sh` PASS (6 vectors), `09_sta.sh` PASS (WNS 44.97/0.18, TNS 0).
 - Validated DEFâ†’GDS via PDK `def2gds.py` and core CDL via OpenROAD `write_cdl` (relative paths required).
-- Removed root duplicates (`morph_top.v`, `tb_morph_stress.v`, `doc.zip`, `doc (2).zip`) and stale temp/probe files.
+- Removed root duplicates (`morph.v`, `tb_morph_stress.v`, `doc.zip`, `doc (2).zip`) and stale temp/probe files.
 
 ### Known / pending
 - P&R stages (03â€“07) not re-run in this session; scripts are ready. `07_routing.sh` should now avoid XOR300 DRT-0085.
@@ -128,14 +128,14 @@
 ## 2026-12-03 â€” Tapeout review fixes applied (re-run required)
 
 ### Must-fix addressed in source/scripts
-- **Input pads (SCLK/RESET_N)**: Switched B3(RESET_N) and B5(SCLK) from `SPAD00` to `IPSH00` (Schmitt trigger) in `tools/padmap.py`, `tools/gen_cdl.py`, `tools/build_chip.py`, and regenerated padframe artifacts (`morph_top_chip.cdl`, `morph_top_padmap.csv`, `morph_top_chip_manifest.txt`, `unused_pad_ties.txt`, `PADPLAN_3MM.md`). IPSH00 LVS mismatch must be reported to SCL as PDK issue â€” do not revert to SPAD00. See `reports/scl_pdk_issues.md`.
+- **Input pads (SCLK/RESET_N)**: Switched B3(RESET_N) and B5(SCLK) from `SPAD00` to `IPSH00` (Schmitt trigger) in `tools/padmap.py`, `tools/gen_cdl.py`, `tools/build_chip.py`, and regenerated padframe artifacts (`morph_chip.cdl`, `morph_padmap.csv`, `morph_chip_manifest.txt`, `unused_pad_ties.txt`, `PADPLAN_3MM.md`). IPSH00 LVS mismatch must be reported to SCL as PDK issue â€” do not revert to SPAD00. See `reports/scl_pdk_issues.md`.
 - **STA corners**: `scripts/09_sta.sh` and `tcl/sta.tcl` now run min/typ/max corners using `LIB_MIN/LIB_TYP/LIB_MAX`; reports written as `sta_*_{corner}.rpt` with legacy compatibility copies. Setup checked at max, hold at min.
-- **SDC MOSI hold/uncertainty documented**: `sdc/morph_top.sdc` now documents MOSI min delay = 7 ns (0.07*period) justification, 0.3 ns clock uncertainty justification, and removes `set_false_path` on RESET_N/CS_N to enable recovery/removal checks. MOSI board requirement: master must hold MOSI stable >= 7 ns after SCLK rising edge.
+- **SDC MOSI hold/uncertainty documented**: `sdc/morph.sdc` now documents MOSI min delay = 7 ns (0.07*period) justification, 0.3 ns clock uncertainty justification, and removes `set_false_path` on RESET_N/CS_N to enable recovery/removal checks. MOSI board requirement: master must hold MOSI stable >= 7 ns after SCLK rising edge.
 - **Stray labels**: `tools/build_chip.py` now renames `PAD8_OUT` -> `MOSI_CORE` and deletes `PAD10_OUT` (no `MISO_CORE` duplicate). Prevents extra unmatched LVS pin on MOSI/MISO.
-- **Antenna reported as not checked**: `scripts/07_antenna.sh` and `reports/morph_top_antenna.rpt` updated to clearly state this is NOT a foundry signoff check (no ANTENNA rules in tech LEF, global route only, generic limits). SCL clarification requested.
+- **Antenna reported as not checked**: `scripts/07_antenna.sh` and `reports/morph_antenna.rpt` updated to clearly state this is NOT a foundry signoff check (no ANTENNA rules in tech LEF, global route only, generic limits). SCL clarification requested.
 
 ### Should-fix addressed
-- **SDF-annotated post-layout sim**: `scripts/10_postlayout_sim.sh` supports SDF-annotated min/max runs (`-DSDF_ANNOTATE`); `tb/tb_morph_gate.v` has `$sdf_annotate` hook; `tcl/sta.tcl` writes per-corner SDFs (`pnr/morph_top_{corner}.sdf`). Actual min/max SDF sims require generated SDF files.
+- **SDF-annotated post-layout sim**: `scripts/10_postlayout_sim.sh` supports SDF-annotated min/max runs (`-DSDF_ANNOTATE`); `tb/tb_morph_gate.v` has `$sdf_annotate` hook; `tcl/sta.tcl` writes per-corner SDFs (`pnr/morph_{corner}.sdf`). Actual min/max SDF sims require generated SDF files.
 - **Recovery/removal**: SDC no longer false-paths RESET_N/CS_N; STA reports recovery/removal per corner.
 - **Unused pad documentation consistency**: Manifest/padmap/unused_pad_ties report now consistently state unused pads are exposed as floating `PADn`/`PADn_OUT` ports in CDL and GDS (no physical GROUND ties).
 - **Logo/layer 999/off-grid PDK cells**: Documented as SCL clarification requests in `reports/scl_pdk_issues.md` (no PDK cell renaming in build scripts; logo comes from frame as-is).
@@ -157,7 +157,7 @@
 - **IPSH00 OUT1 tap fixed** in `tools/build_chip.py` (OUT1 M2 bar center x=224.15 Âµm in pad cell). Rebuilt chip GDS; extracted IPSH00 now 4-pin with OUT1 connected to core (`$6=RESET_N_CORE`, `$7=SCLK_CORE` in `padframe/OS0001_extracted.cir`).
 - **IPSH00 CDL compensation**: added `tools/patch_pad_cdl.py` to append isolated-nwell diode D13 to patched copy of PDK pad CDL; integrated into `scripts/11_gds.sh`. Original PDK CDL untouched.
 - **Unused pad physical termination**: 19 unused signal pads replaced with `SPAD00_TIEGND`/`ASPAD00_TIEGND` GDS variants (M2 strap PADIN->GROUND, PADIN label removed). `gen_cdl.py` instantiates matching subckts; SPAD00 OUT1 left NC. Unused pads not exposed as OS0001 top-level ports. `verify_chip.py` updated.
-- **Full-chip LVS PASS**: `scripts/13_lvs.sh` PASS on 2026-12-04 workspace rebuild (`reports/morph_top_lvs_status.txt`).
+- **Full-chip LVS PASS**: `scripts/13_lvs.sh` PASS on 2026-12-04 workspace rebuild (`reports/morph_lvs_status.txt`).
 - **STA script integrity**: removed silent `catch{}` around recovery/removal and write_sdf in `tcl/sta.tcl`. `scripts/10_postlayout_sim.sh` now fails on missing/failed SDF sim.
 - **SDC**: corrected `SCL 180nm` comment to `SCL 0.8 Âµm CP8D`; recalculated MOSI min input delay from 7 ns to 10 ns with SPI-mode-0 justification (artificial max-hold violation was IO-constraint underestimation, not reg-reg).
 

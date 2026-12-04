@@ -4,14 +4,14 @@ Date: 2026-12-03
 Scope: the pasted `PROCEDURE FOR TAPE OUT OF DESIGN IN SCL ... THROUGH echiphub.in`,
 especially Section 3b (basic design guidelines) and Section 3III
 (design verification guidelines). The checked GDS is the final Silicon-named
-deliverable `deliverables/OS0001_morph_top_30112026_v0.gds`, the 3Ã—3 mm
+deliverable `deliverables/OS0001_morph_30112026_v0.gds`, the 3Ã—3 mm
 assembled chip with top cell `OS0001`.
 
 Run the repeatable check with:
 
 ```bash
 cd "/home/gold/project morph"
-SILICON_NO=OS0001 DESIGN_NAME=morph_top DATE=30112026 VERSION=v0 \
+SILICON_NO=OS0001 DESIGN_NAME=morph DATE=30112026 VERSION=v0 \
   bash scripts/18_tapeout_audit.sh
 ```
 
@@ -29,11 +29,11 @@ SILICON_NO=OS0001 DESIGN_NAME=morph_top DATE=30112026 VERSION=v0 \
 | Do not use library names for custom cells | PASS | Final top cell is `OS0001`, the issued Silicon number; no library cell uses that name |
 | Do not edit standard-cell / I/O libraries | PASS | PDK tree and pad-frame database are byte-identical to the 4Ã—4 backup; only generated working copies are patched (see Â§2) |
 | Use latest DRC deck | LOCAL PASS / PORTAL UNVERIFIED | Local deck `$DRC_DECK` = `libs.tech/klayout/tech/drc/drc.lydrc`; DRC 0 violations. Please confirm on echiphub that this is the latest deck |
-| Clean DRC database | PASS | `log/12_drc.log`, `reports/morph_top_drc.lyrdb`: 0 violations |
-| LVS-clean design | WAIVED â€” documented PDK issue | Only PDK cell `IPSH00` fails to compare; SCLK/RESET_N intentionally use IPSH00. `reports/morph_top_lvs_status.txt` = `WAIVED:IPSH00`; see `reports/scl_pdk_issues.md` |
+| Clean DRC database | PASS | `log/12_drc.log`, `reports/morph_drc.lyrdb`: 0 violations |
+| LVS-clean design | WAIVED â€” documented PDK issue | Only PDK cell `IPSH00` fails to compare; SCLK/RESET_N intentionally use IPSH00. `reports/morph_lvs_status.txt` = `WAIVED:IPSH00`; see `reports/scl_pdk_issues.md` |
 | Top cell name = exact Silicon number | PASS | Top cell is `OS0001` |
-| GDS filename `<Silicon>_<Design>_<ddmmyyyy>_<version>.gds` | PASS | `deliverables/OS0001_morph_top_30112026_v0.gds` |
-| DRC report name `<Silicon>_<Design>_<ddmmyyyy>_<version>_drc.txt` | PASS | `deliverables/OS0001_morph_top_30112026_v0_drc.txt`, 0 violations |
+| GDS filename `<Silicon>_<Design>_<ddmmyyyy>_<version>.gds` | PASS | `deliverables/OS0001_morph_30112026_v0.gds` |
+| DRC report name `<Silicon>_<Design>_<ddmmyyyy>_<version>_drc.txt` | PASS | `deliverables/OS0001_morph_30112026_v0_drc.txt`, 0 violations |
 | MD5 checksum report | PASS | `deliverables/MD5SUMS.txt`; final GDS MD5 `f89bc07b97403d5d29ed84c61d816274` |
 | Silicon No. GDS block inserted unchanged | PASS | `src/OS0001.gds` inserted as subcell `SILICON_BLOCK_OS0001`; top cell renamed `OS0001`. The block and SCL logo were translated (no scaling, no geometry edit) into the requested top-left area |
 | Signed Design Tapeout Submission Form | NOT STARTED | Must be filled on the echiphub dashboard |
@@ -47,7 +47,7 @@ rename library cells or alter the PDK master libraries:
 |---|---|---|---|
 | `syn/libpatch/cp8d_core_typ_patched.lib` | Trimmed padding inside quoted `next_state`, `clocked_on`, `clear`, `preset` expressions so Yosys maps the FF pins correctly | No â€” 59 cells before and after | No â€” written to `syn/libpatch/` |
 | `syn/libpatch/cp8d_core_abc.lib` | Copy of the patched Liberty with `ADR100`, `CDRI00`, `CDRI01`, `DC2400`, `XOR300` removed for ABC only | No remaining names changed; 5 cells intentionally omitted from this ABC-only view | No â€” full patched Liberty is still used for DFF mapping, stats and P&R |
-| `pnr/morph_top_core.cdl` via `tools/patch_core_cdl.py` | Rewrote OpenROAD's `_unconnected_*` CTS buffer power pins to `GROUND`/`VDD` | No cell names changed | No |
+| `pnr/morph_core.cdl` via `tools/patch_core_cdl.py` | Rewrote OpenROAD's `_unconnected_*` CTS buffer power pins to `GROUND`/`VDD` | No cell names changed | No |
 | Routed DEF via `tools/patch_def_drc.py` | DRC-only routing patch used for GDS streaming | No cell names changed | No |
 
 The previous `padframe/io_pad_cp8d_patched.cdl` isolated-well patch is
@@ -68,7 +68,7 @@ There are two different counts, and they are easy to confuse:
 
 - The PDK pad **CDL library** defines **27 pad subcircuits** (`.SUBCKT` cell types).
 - The 3Ã—3 mm **frame GDS** places **28 pad instances**: 24 signal pads + 4 power pads, plus one SCL logo instance.
-- Our assembled chip places the same 28 pads; `morph_top` uses 5 signal pads, leaves 19 signal pads spare, and uses all 4 power pads.
+- Our assembled chip places the same 28 pads; `morph` uses 5 signal pads, leaves 19 signal pads spare, and uses all 4 power pads.
 
 The pasted Annexure-I also lists **28 pads** for the 3 mm Ã— 3 mm die. So "27" is the number of pad cell definitions in the CDL, not the number of placed pads in the frame.
 
@@ -79,7 +79,7 @@ they are inherited from the PDK-provided frame and pad cells:
 
 - Original PDK `frame3mmx3mm.gds`: top-cell 41/62 off-grid points, nested cells 360/3096.
 - Final assembled chip: top-cell 40/143 off-grid points, nested cells 1836/42290.
-- Generated `pnr/morph_top_core.gds` (all our custom routing and standard-cell placement): 0/34180 off-grid points.
+- Generated `pnr/morph_core.gds` (all our custom routing and standard-cell placement): 0/34180 off-grid points.
 
 The top-cell count is unchanged from the PDK frame; the nested off-grid points
 come only from the PDK pad/frame cells and the inserted Silicon block. Since
@@ -108,8 +108,8 @@ Remaining actions before upload:
 Final deliverable names:
 
 ```text
-OS0001_morph_top_30112026_v0.gds
-OS0001_morph_top_30112026_v0_drc.txt
+OS0001_morph_30112026_v0.gds
+OS0001_morph_30112026_v0_drc.txt
 MD5SUMS.txt
 ```
 

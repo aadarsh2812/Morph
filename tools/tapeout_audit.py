@@ -8,7 +8,7 @@ Run through KLayout's embedded Python:
 Optional environment variables enable the naming checks that need the
 foundry-issued Silicon number:
 
-    SILICON_NO=OS0001 DESIGN_NAME=morph_top DATE=30112026 VERSION=v0 \
+    SILICON_NO=OS0001 DESIGN_NAME=morph DATE=30112026 VERSION=v0 \
         klayout -b -zz -r tools/tapeout_audit.py
 """
 from __future__ import annotations
@@ -22,10 +22,10 @@ from pathlib import Path
 import pya
 
 ROOT = Path(__file__).resolve().parent.parent
-GDS = Path(os.environ.get("MORPH_GDS", str(ROOT / "padframe" / "morph_top_chip.gds")))
-DRC_RPT = Path(os.environ.get("MORPH_DRC_RPT", str(ROOT / "reports" / "morph_top_drc.lyrdb")))
+GDS = Path(os.environ.get("MORPH_GDS", str(ROOT / "padframe" / "morph_chip.gds")))
+DRC_RPT = Path(os.environ.get("MORPH_DRC_RPT", str(ROOT / "reports" / "morph_drc.lyrdb")))
 LVS_LOG = Path(os.environ.get("MORPH_LVS_LOG", str(ROOT / "log" / "13_lvs.log")))
-LVS_STATUS = Path(os.environ.get("MORPH_LVS_STATUS", str(ROOT / "reports" / "morph_top_lvs_status.txt")))
+LVS_STATUS = Path(os.environ.get("MORPH_LVS_STATUS", str(ROOT / "reports" / "morph_lvs_status.txt")))
 
 SILICON_NO = os.environ.get("SILICON_NO", "").strip()
 DESIGN_NAME = os.environ.get("DESIGN_NAME", "").strip()
