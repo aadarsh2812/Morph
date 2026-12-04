@@ -56193,6 +56193,6 @@ Removed 10 unused cells and 13 unused wires.
 17.2. Executing DEMUXMAP pass.
 Dumping module `\morph_top'.
 
-End of script. Logfile hash: a41d70c70a, CPU: user 0.84s system 0.02s, MEM: 23.25 MB peak
+End of script. Logfile hash: a41d70c70a, CPU: user 0.88s system 0.02s, MEM: 23.12 MB peak
 Yosys 0.33 (git sha1 2584903a060)
-Time spent: 39% 1x share (0 sec), 22% 1x abc (0 sec), ...
+Time spent: 40% 1x share (0 sec), 22% 1x abc (0 sec), ...

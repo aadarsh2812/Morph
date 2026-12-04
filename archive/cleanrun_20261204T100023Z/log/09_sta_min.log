@@ -1,0 +1,16 @@
+STAGE_INFO netlist: pnr/morph_top_routed_sim.v
+STAGE_INFO sdc    : /home/gold/project morph/sdc/morph_top.sdc
+STAGE_INFO lib    : /home/gold/project morph/src/scl_cp8d/libs.ref/digital_cp8d/lib/cp8d_core_min.lib (min corner)
+SDC_INFO: SCLK_N <- inverted SCLK on net _0017_
+STAGE_INFO spef: pnr/morph_top.spef
+STAGE_WARN recovery check unavailable: Error 514: sta.tcl line 1, '-recovery' is not a known keyword or flag.
+STAGE_WARN removal check unavailable: Error 514: sta.tcl line 1, '-removal' is not a known keyword or flag.
+STAGE_INFO sdf: pnr/morph_top_min.sdf
+worst slack max 47.16
+worst slack min 0.57
+tns max 0.00
+tns min 0.00
+--- recovery/removal ---
+STAGE_WARN recovery summary unavailable: Error 514: sta.tcl line 1, '-recovery' is not a known keyword or flag.
+STAGE_WARN removal summary unavailable: Error 514: sta.tcl line 1, '-removal' is not a known keyword or flag.
+STAGE_OK sta

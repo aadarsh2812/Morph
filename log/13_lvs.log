@@ -1,10 +1,10 @@
 Warning: Line ignored in /home/gold/project morph/padframe/morph_top_core.cdl, line 1
-2026-12-04 05:40:04 +0000: Starting running SCL C1D Klayout LVS runset on morph_top_chip.gds with top cell OS0001
-2026-12-04 05:40:04 +0000: deep mode is enabled.
-2026-12-04 05:40:04 +0000: Netlist file: morph_top_chip.cdl
-2026-12-04 05:40:04 +0000: Extracted netlist file: OS0001_extracted.cir
-2026-12-04 05:40:04 +0000: Final report: /home/gold/project morph/reports/morph_top_lvs.lvsdb
-2026-12-04 05:40:07 +0000: LVS Total Run time 2.192264 seconds
-2026-12-04 05:40:07 +0000: ==========================================
-2026-12-04 05:40:07 +0000: INFO : Congratulations! Netlists match.
-2026-12-04 05:40:07 +0000: ==========================================
+2026-12-04 10:07:50 +0000: Starting running SCL C1D Klayout LVS runset on morph_top_chip.gds with top cell OS0001
+2026-12-04 10:07:50 +0000: deep mode is enabled.
+2026-12-04 10:07:50 +0000: Netlist file: morph_top_chip.cdl
+2026-12-04 10:07:50 +0000: Extracted netlist file: OS0001_extracted.cir
+2026-12-04 10:07:50 +0000: Final report: /home/gold/project morph/reports/morph_top_lvs.lvsdb
+2026-12-04 10:07:53 +0000: LVS Total Run time 2.367570 seconds
+2026-12-04 10:07:53 +0000: ==========================================
+2026-12-04 10:07:53 +0000: INFO : Congratulations! Netlists match.
+2026-12-04 10:07:53 +0000: ==========================================

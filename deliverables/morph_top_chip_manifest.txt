@@ -1,0 +1,58 @@
+morph_top_chip.gds assembly manifest
+frame: /home/gold/project morph/padframe/db/Padframe_database/pad_frame_gds/frame3mmx3mm.gds
+pad library: /home/gold/project morph/padframe/db/Padframe_database/klayout/gds/io_pad_cp8d.gds
+output: /home/gold/project morph/padframe/morph_top_chip.gds
+core: /home/gold/project morph/pnr/morph_top_core.gds
+
+Signal pad replacements:
+   B1: ASPAD00 -> SPAD00
+   B3: ASPAD00 -> IPSH00
+   B5: ASPAD00 -> IPSH00
+   R4: SPAD00 -> OTPD01
+   L1: SPAD00 -> SPAD00_TIEGND
+   L2: ASPAD00 -> ASPAD00_TIEGND
+   L4: SPAD00 -> SPAD00_TIEGND
+   L6: ASPAD00 -> ASPAD00_TIEGND
+   L7: SPAD00 -> SPAD00_TIEGND
+   B2: SPAD00 -> SPAD00_TIEGND
+   B4: SPAD00 -> SPAD00_TIEGND
+   B6: SPAD00 -> SPAD00_TIEGND
+   B7: ASPAD00 -> ASPAD00_TIEGND
+   R2: ASPAD00 -> ASPAD00_TIEGND
+   R6: ASPAD00 -> ASPAD00_TIEGND
+   R7: SPAD00 -> SPAD00_TIEGND
+   T1: ASPAD00 -> ASPAD00_TIEGND
+   T2: SPAD00 -> SPAD00_TIEGND
+   T3: ASPAD00 -> ASPAD00_TIEGND
+   T4: SPAD00 -> SPAD00_TIEGND
+   T5: ASPAD00 -> ASPAD00_TIEGND
+   T6: SPAD00 -> SPAD00_TIEGND
+   T7: ASPAD00 -> ASPAD00_TIEGND
+
+Used signal pads:
+   B1 SPAD00   CS_N     in  OUT1 -> CS_N
+   B3 IPSH00   RESET_N  in  OUT1 -> RESET_N
+   B5 IPSH00   SCLK     in  OUT1 -> SCLK
+   R1 SPAD00   MOSI     in  OUT1 -> MOSI
+   R4 OTPD01   MISO     out IN1 -> MISO
+
+Unused signal pads (tied to GROUND):
+   B2 SPAD00   OUT1 -> GROUND
+   B4 SPAD00   OUT1 -> GROUND
+   B6 SPAD00   OUT1 -> GROUND
+   B7 ASPAD00  PADIN -> GROUND
+   R2 ASPAD00  PADIN -> GROUND
+   R6 ASPAD00  PADIN -> GROUND
+   R7 SPAD00   OUT1 -> GROUND
+   T1 ASPAD00  PADIN -> GROUND
+   T2 SPAD00   OUT1 -> GROUND
+   T3 ASPAD00  PADIN -> GROUND
+   T4 SPAD00   OUT1 -> GROUND
+   T5 ASPAD00  PADIN -> GROUND
+   T6 SPAD00   OUT1 -> GROUND
+   T7 ASPAD00  PADIN -> GROUND
+   L1 SPAD00   OUT1 -> GROUND
+   L2 ASPAD00  PADIN -> GROUND
+   L4 SPAD00   OUT1 -> GROUND
+   L6 ASPAD00  PADIN -> GROUND
+   L7 SPAD00   OUT1 -> GROUND
