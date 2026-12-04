@@ -58,7 +58,7 @@
 
 ### Completed
 - Switched `env.sh`, `tcl/config.tcl`, `tcl/floorplan.tcl`, `tools/padmap.py`, `tools/build_chip.py`, `tools/gen_cdl.py`, `tools/verify_chip.py`, `tools/patch_def_drc.py` to the PDK 3 mm frame: die `0 0 3000 3000`, core `500 500 2500 2500`, 28 slots (24 signal + 4 power), `pl_target_density 0.50`, 39 CORE rows.
-- Pad map: B1 `CS_N` (`SPAD00`/PAD1), B3 `RESET_N` (`SPAD00`/PAD3), B5 `SCLK` (`SPAD00`/PAD5), R1 `MOSI` (`SPAD00`/PAD8), R4 `MISO` (`OTPD01`/PAD10). The 19 spare signal pads are exposed as floating `PADn`/`PADn_OUT` CDL ports.
+- Pad map: B1 `CS_N` (`SPAD00`/PAD1), B3 `RESET_N` (`SPAD00`/PAD3), B5 `SCLK` (`SPAD00`/PAD5), R1 `MOSI` (`SPAD00`/PAD8), R4 `MISO` (`OTPD01`/PAD10). The 19 spare signal pads are physically tied to GROUND (SPAD00_TIEGND/ASPAD00_TIEGND + matching CDL) and not exposed as floating top-level ports.
 - Re-ran the full flow: 03 floorplan, 04 PDN, 05 placement (49.12 % utilization, final overflow 0.098361), 06 CTS, 07 routing (OpenROAD DRT 0 violations), 07 antenna (0 net / 0 pin), 08 RCX, 09 STA (WNS 45.61/1.19 ns, TNS 0.00/0.00), 10 post-layout sim (14 arithmetic vectors + 6 edge cases PASS), 11 GDS/CDL, 12 DRC, 13 LVS.
 - Fixed DRC defects from the shifted core: extended VDD tie boxes, corrected three M2 DEF patches, and lifted the MISO M1 bridge to y=1583.65 Âµm with 2.5 Âµm M2 risers so it clears the M1 PDN rail at 1568.2..1575.2 Âµm.
 - Fixed the last LVS failure: the top-level RESET_N M2 wire/via at x=1275.1 Âµm overlapped core internal net `_1099_` (M2 x=1272.35..1274.35, y=494.8..523.55 Âµm), adding an unnamed eighth pin to the extracted `morph` subcircuit. The wire now jogs below y=494.8 Âµm and lands at x=1277.1 Âµm, keeping >=1.4 Âµm spacing to both neighbours. Extracted `morph` is back to 7 pins and LVS reports `Congratulations! Netlists match`.
@@ -82,7 +82,7 @@
 - Completed physical padframe wiring:
   - bottom pads M2 + via to core M1 pins;
   - right-side MOSI/MISO use M2 â†’ via â†’ M1 bridge â†’ via â†’ M2 so they cross the vertical M2 power buses without shorting VDD/GROUND;
-  - unused pads remain floating `PADn`/`PADn_OUT` in both GDS and CDL;
+  - unused pads are physically tied to GROUND in GDS (SPAD00_TIEGND/ASPAD00_TIEGND) with matching CDL; not floating `PADn`/`PADn_OUT`;
   - core VDD ties to the frame M1 VDD ring; core GND uses the existing M2 GROUND ring (no M1 GND tie, which would short supplies).
 - Fixed chip-level LVS with two repeatable netlist patches (PDK files are not modified in place):
   - `tools/patch_core_cdl.py`: 9 CTS `BUFF00` instances had `_unconnected_*` power pins in the OpenROAD CDL; rewritten to `GROUND VDD` per the LVS master.
@@ -137,7 +137,7 @@
 ### Should-fix addressed
 - **SDF-annotated post-layout sim**: `scripts/10_postlayout_sim.sh` supports SDF-annotated min/max runs (`-DSDF_ANNOTATE`); `tb/tb_morph_gate.v` has `$sdf_annotate` hook; `tcl/sta.tcl` writes per-corner SDFs (`pnr/morph_{corner}.sdf`). Actual min/max SDF sims require generated SDF files.
 - **Recovery/removal**: SDC no longer false-paths RESET_N/CS_N; STA reports recovery/removal per corner.
-- **Unused pad documentation consistency**: Manifest/padmap/unused_pad_ties report now consistently state unused pads are exposed as floating `PADn`/`PADn_OUT` ports in CDL and GDS (no physical GROUND ties).
+- **Unused pad documentation consistency**: unused pads are tied to GROUND in GDS (SPAD00_TIEGND/ASPAD00_TIEGND) with matching CDL; `padframe/unused_pad_ties.txt` and `README` consistent; no floating top-level ports.
 - **Logo/layer 999/off-grid PDK cells**: Documented as SCL clarification requests in `reports/scl_pdk_issues.md` (no PDK cell renaming in build scripts; logo comes from frame as-is).
 
 ### Board notes (documented in README)
