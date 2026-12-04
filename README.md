@@ -1,11 +1,11 @@
-﻿# morph_top â€” SCL CP8D (0.8 Âµm, 5 V) Tapeout Workspace
+﻿# morph_top ” SCL CP8D (0.8 µm, 5 V) Tapeout Workspace
 
 `morph_top` is a two-lane, two-stage pipelined 8-bit MAC with a shared-clock SPI register interface.
 
 ## Design description
 
 `morph_top` (final top cell `OS0001`) is a compact signed multiply-accumulate
-accelerator implemented in the SCL CP8D 0.8 Âµm, 5 V CMOS process. It combines a
+accelerator implemented in the SCL CP8D 0.8 µm, 5 V CMOS process. It combines a
 two-lane MAC datapath with a register-based SPI slave; both are clocked from the
 same `SCLK` input, so there is a single functional clock domain.
 
@@ -78,22 +78,6 @@ project morph/
   doc/               Design/plan/tapeout documentation + PDK reference files
   src/               Vendored CP8D PDK (scl_cp8d)
 ```
-
-## Archives, backups and scratch files
-
-These items are **not** used by the flow; they are retained for safety and
-history. Do not delete them unless you are sure they are no longer needed.
-
-| Item | Location | Size | Purpose |
-|---|---|---|---|
-| `Morph.zip` | workspace root | ~15 MB | Snapshot archive of the workspace taken 2026-11-28, before the 3Ã—3 mm conversion. Historical reference only. |
-| 4Ã—4 backup | `/home/gold/project morph_4x4_backup` | ~79 MB | Complete working 4Ã—4 mm flow from before the 3Ã—3 mm migration. Clean fallback if the 3Ã—3 flow must be re-derived. |
-| Scratch/probe scripts | `C:\Users\Gold\AppData\Local\Temp\opencode` (Windows temp) | small | One-off diagnostic scripts from earlier debugging sessions. Outside the workspace and not part of the flow; safe to delete at any time. |
-
-`pnr/*.odb` and `pnr/*.def` are intermediate place-and-route databases. They are
-kept so later stages (RCX, STA, GDS) can be re-run without re-synthesis; they are
-not deliverables.
-
 ## Pad frame (3Ã—3 mm)
 
 The final flow uses the PDK frame `frame3mmx3mm.gds` / `frame3mmx3mm.cdl`:
@@ -112,13 +96,13 @@ The 19 unused signal slots keep their frame pads and are **tied to GROUND**
 `PADn` / `PADn_OUT` ports in both the chip CDL and GDS (frame labels retained,
 no floating ports).
 See `padframe/PADPLAN_3MM.md` and `padframe/unused_pad_ties.txt`.
-The previous working 4Ã—4 mm flow is preserved at
+The previous working 4—4 mm flow is preserved at
 `/home/gold/project morph_4x4_backup`.
 
 ## Viewing the final layout and ID marks
 
 The deliverable GDS is `deliverables/OS0001_morph_top_30112026_v0.gds`
-(top cell `OS0001`, 3000Ã—3000 Âµm). Open it with:
+(top cell `OS0001`, 3000—3000 µm). Open it with:
 
 ```bash
 klayout deliverables/OS0001_morph_top_30112026_v0.gds
@@ -128,7 +112,7 @@ The SCL logo and Silicon number sit in the clear top-left area of the die. They
 were moved there from the bottom-left corner at the user's request (translation
 only, no scaling). Their locations:
 
-- SCL logo: x = 743..793 Âµm, y = 2621..2686 Âµm
+- SCL logo: x = 743..793 µm, y = 2621..2686 Âµm
 - Silicon block: x = 518..788 Âµm, y = 2561..2621 Âµm
 
 Combined footprint is 275Ã—125 Âµm at `(518,2561)`, with about 9 Âµm clearance to
@@ -242,7 +226,7 @@ See `reports/scl_pdk_issues.md` for: IPSH00 LVS mismatch, antenna rule deck, off
 
 ## PDK reference
 
-- PDK root: `$CP8D_PDK_ROOT` (auto-detected at `/home/gold/project morph/src/scl_cp8d` â€” the PDK placed in this workspace; fallback candidates: `/home/gold/cp8d_bridge/.../open_pdks/scl_cp8d`, `$HOME/my_dtech_c8d/...`)
+- PDK root: `$CP8D_PDK_ROOT` (auto-detected at `/home/gold/project morph/src/scl_cp8d` ” the PDK placed in this workspace; fallback candidates: `/home/gold/cp8d_bridge/.../open_pdks/scl_cp8d`, `$HOME/my_dtech_c8d/...`)
 - Flow reference: `Readme_0.8u_digital.txt`
 - DRC: `$DRC_DECK` (`libs.tech/klayout/tech/drc/drc.lydrc`)
 - LVS: `$LVS_DECK` (`libs.tech/klayout/tech/lvs/lvs.lylvs`)
