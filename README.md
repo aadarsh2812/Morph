@@ -228,19 +228,6 @@ Docker-based OpenROAD stages mount the project and PDK at the same absolute path
 - **Unused pads**: 19 unused signal pads use physical `SPAD00_TIEGND`/`ASPAD00_TIEGND` GDS variants with PADIN strapped to GROUND by M2; PADIN labels removed. CDL instantiates matching TIEGND subckts; SPAD00 OUT1 left NC to avoid shorting output driver. Unused pads are not exposed as OS0001 top-level ports.
 - **Padframe script order**: `17_padframe.sh` produces a frame-only GDS/CDL and overwrites `padframe/morph_top_chip.{gds,cdl}`. Use it only for pre-P&R sanity; run `11_gds.sh` afterwards for the final chip.
 
-## Signoff status (workspace audit, 2026-12-04 â€” NOT a clean final rerun)
-
-| Check | Status | Notes |
-|---|---|---|
-| OpenROAD DRT | **PREVIOUS PASS** | 0 routing violations in 2026-12-03 run; clean rerun required after any netlist/layout change |
-| Antenna | **NOT CHECKED (signoff)** | Tech LEF has no ANTENNA rules; global-route generic check only. Ask SCL for rule deck |
-| KLayout DRC | **PREVIOUS PASS / RERUN REQUIRED** | 0 violations in 2026-12-03 run; rerun required on final clean GDS |
-| KLayout LVS | **PASS (workspace rebuild)** | `scripts/13_lvs.sh` PASS on 2026-12-04 rebuild. IPSH00 OUT1 tap fixed, D13 isolated-well diode compensated in patched pad CDL copy, unused pads physically tied via TIEGND variants. SCL confirmation of IPSH00 cell views still required. |
-| STA (min/typ/max) | **RERUN REQUIRED** | 2026-12-03: setup@max WNS 35.05 ns, hold@min 0.57 ns. Max hold had -2.73 ns MOSI input path; SDC `mosi_min` recalculated to 10 ns with SPI-mode-0 justification. Clean STA rerun required. |
-| Recovery/Removal | **RERUN REQUIRED** | Previous reports were 0-byte; `catch{}` suppression removed from `tcl/sta.tcl`. Rerun and inspect non-empty reports. |
-| Post-layout gate sim | **PREVIOUS PASS / RERUN REQUIRED** | 2026-12-03 zero-delay + SDF min/max PASS. Script now fails on SDF failure; rerun on final clean artifacts required. |
-| Tapeout audit | **NOT READY** | Clean full rerun, OS0001 authenticity, logo placement confirmation, and SCL PDK clarifications still outstanding. |
-
 ## Board-level notes
 
 - **I/O voltage**: 5 V I/O. MISO needs level shifting for a 3.3 V MCU.
