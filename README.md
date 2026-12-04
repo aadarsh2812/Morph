@@ -11,10 +11,10 @@ same `SCLK` input, so there is a single functional clock domain.
 
 ### Datapath
 
-- Two signed lanes: `a0[7:0] Ã— w0[3:0]` and `a1[7:0] Ã— w1[3:0]`.
+- Two signed lanes: `a0[7:0] × w0[3:0]` and `a1[7:0] × w1[3:0]`.
 - Each 12-bit product is sign-extended to 13 bits and summed by a 13-bit
   ripple-carry adder.
-- A two-stage pipeline (`IDLE â†’ STAGE1 â†’ STAGE2`) captures the lane sum, then
+- A two-stage pipeline (`IDLE → STAGE1 → STAGE2`) captures the lane sum, then
   adds it to a 32-bit signed accumulator.
 - `START` and `CLEAR` are explicit CONTROL-register commands; `busy` and `done`
   are exposed through STATUS.
@@ -39,10 +39,10 @@ same `SCLK` input, so there is a single functional clock domain.
   register is the MISO output register, clocked through a structurally
   discovered `SCLK_N`.
 - Default target clock is **10 MHz (100 ns)**, overridable through the SDC.
-- Pad-limited 3Ã—3 mm die with five used pads: `SCLK` and `RESET_N` use `IPSH00`
+- Pad-limited 3×3 mm die with five used pads: `SCLK` and `RESET_N` use `IPSH00`
   Schmitt inputs, `CS_N` and `MOSI` use `SPAD00`, and `MISO` uses `OTPD01`.
   The other 19 signal pads are tied to GROUND.
-- Final GDS: top cell `OS0001`, 3000Ã—3000 Âµm, 0 DRC violations, STA
+- Final GDS: top cell `OS0001`, 3000×3000 µm, 0 DRC violations, STA
   setup@max WNS 35.05 ns and hold@min WNS 0.57 ns.
 
 ### Typical operation
@@ -78,11 +78,11 @@ project morph/
   doc/               Design/plan/tapeout documentation + PDK reference files
   src/               Vendored CP8D PDK (scl_cp8d)
 ```
-## Pad frame (3Ã—3 mm)
+## Pad frame (3×3 mm)
 
 The final flow uses the PDK frame `frame3mmx3mm.gds` / `frame3mmx3mm.cdl`:
-3000Ã—3000 Âµm die, 28 slots (24 signal + 2 `PVDD01` + 2 `PVSS01`), core area
-500..2500 Âµm. The five used slots are:
+3000×3000 µm die, 28 slots (24 signal + 2 `PVDD01` + 2 `PVSS01`), core area
+500..2500 µm. The five used slots are:
 
 | Pad | Signal | Cell | Frame label | Notes |
 |---|---|---|---|---|
@@ -96,13 +96,13 @@ The 19 unused signal slots keep their frame pads and are **tied to GROUND**
 `PADn` / `PADn_OUT` ports in both the chip CDL and GDS (frame labels retained,
 no floating ports).
 See `padframe/PADPLAN_3MM.md` and `padframe/unused_pad_ties.txt`.
-The previous working 4—4 mm flow is preserved at
+The previous working 4×4 mm flow is preserved at
 `/home/gold/project morph_4x4_backup`.
 
 ## Viewing the final layout and ID marks
 
 The deliverable GDS is `deliverables/OS0001_morph_top_30112026_v0.gds`
-(top cell `OS0001`, 3000—3000 µm). Open it with:
+(top cell `OS0001`, 3000×3000 µm). Open it with:
 
 ```bash
 klayout deliverables/OS0001_morph_top_30112026_v0.gds
@@ -112,10 +112,10 @@ The SCL logo and Silicon number sit in the clear top-left area of the die. They
 were moved there from the bottom-left corner at the user's request (translation
 only, no scaling). Their locations:
 
-- SCL logo: x = 743..793 µm, y = 2621..2686 Âµm
-- Silicon block: x = 518..788 Âµm, y = 2561..2621 Âµm
+- SCL logo: x = 743..793 µm, y = 2621..2686 µm
+- Silicon block: x = 518..788 µm, y = 2561..2621 µm
 
-Combined footprint is 275Ã—125 Âµm at `(518,2561)`, with about 9 Âµm clearance to
+Combined footprint is 275×125 µm at `(518,2561)`, with about 9 µm clearance to
 the top-pad metal and to the core metal above-edge.
 
 In KLayout, select `OS_SCL_logo$1` or `SILICON_BLOCK_OS0001` in the cell tree
@@ -152,12 +152,12 @@ MOSI min input delay is set to **10 ns** (`0.10 * period`) in the SDC. In SPI mo
 | `00_rtl_sim.sh` | RTL sim | Icarus Verilog, stress TB |
 | `01_synthesis.sh` | Synthesis | Yosys + patched Liberty + ABC-safe Liberty (XOR300 excluded) |
 | `02_gate_sim.sh` | Gate sim | Zero-delay functional check, CP8D cell models |
-| `03_floorplan.sh` | Floorplan | 3000Ã—3000 die, 500..2500 core, 39 CORE rows (25.35 Âµm pitch) |
-| `04_pdn.sh` | PDN | 7 Âµm M1 followpins, sparse M2 straps, M1/M2 ring |
+| `03_floorplan.sh` | Floorplan | 3000×3000 die, 500..2500 core, 39 CORE rows (25.35 µm pitch) |
+| `04_pdn.sh` | PDN | 7 µm M1 followpins, sparse M2 straps, M1/M2 ring |
 | `05_placement.sh` | Placement | density 0.50, `-disallow_one_site_gaps` |
 | `06_cts.sh` | CTS | `BUFF00` only (preserves MISO negedge launch) |
 | `07_routing.sh` | Routing | metal1/metal2, fillers, routed DB/DEF/verilog |
-| `07_antenna.sh` | Antenna | **Informational only**: OpenROAD `check_antennas` on global route; CP8D tech LEF has no foundry ANTENNA rules â€” not signoff |
+| `07_antenna.sh` | Antenna | **Informational only**: OpenROAD `check_antennas` on global route; CP8D tech LEF has no foundry ANTENNA rules — not signoff |
 | `08_rcx.sh` | RCX | SPEF (and SDF reference) from routed DB |
 | `09_sta.sh` | STA | OpenSTA at **min/typ/max** corners, recovery/removal, writes corner SDFs |
 | `10_postlayout_sim.sh` | Post-layout sim | Zero-delay + SDF-annotated min/max (if SDFs present) |
@@ -205,10 +205,10 @@ Docker-based OpenROAD stages mount the project and PDK at the same absolute path
 - **OpenROAD GDS**: this OpenROAD build lacks `write_gds`; use PDK `def2gds.py` via KLayout.
 - **OpenROAD CDL**: `write_cdl -masters ...` requires relative paths from the project root (absolute paths with spaces break argument parsing). Masters: `pnr/core_iolib_cp8d.cdl` (copied from PDK).
 - **STA**: OpenSTA 3.1.0 runs natively; pass `STA_NETLIST=...` to override the default netlist selection. `report_*` commands print to stdout, so `tcl/sta.tcl` uses `> reports/...` redirection; `09_sta.sh` fails on negative slack/TNS.
-- **IPSH00 pad handling (2026-12-04 audit)**: Corrected IPSH00 OUT1 tap coordinates in `tools/build_chip.py` (OUT1 M2 bar center x=224.15 Âµm in pad cell). `tools/patch_pad_cdl.py` adds a documented isolated-nwell diode compensation to a patched copy of PDK pad CDL (`padframe/io_pad_cp8d.cdl`, original PDK untouched); `scripts/11_gds.sh` applies it. Full-chip LVS PASS in workspace rebuild; SCL confirmation of IPSH00 cell views still required.
+- **IPSH00 pad handling (2026-12-04 audit)**: Corrected IPSH00 OUT1 tap coordinates in `tools/build_chip.py` (OUT1 M2 bar center x=224.15 µm in pad cell). `tools/patch_pad_cdl.py` adds a documented isolated-nwell diode compensation to a patched copy of PDK pad CDL (`padframe/io_pad_cp8d.cdl`, original PDK untouched); `scripts/11_gds.sh` applies it. Full-chip LVS PASS in workspace rebuild; SCL confirmation of IPSH00 cell views still required.
 - **Input pad fix (tapeout review)**: SCLK and RESET_N use `IPSH00` (Schmitt trigger) instead of `SPAD00` to prevent double-clocking on slow/noisy edges. **Do not revert to SPAD00.** See `reports/scl_pdk_issues.md`.
 - **Antenna check**: `07_antenna.sh` runs OpenROAD `check_antennas` on an in-memory **global route** with **generic limits**. The CP8D tech LEF has **no foundry ANTENNA rules**. This is **NOT a foundry signoff check**. Reported as "not checked" pending SCL confirmation/rule deck. See `reports/scl_pdk_issues.md`.
-- **3 mm chip wiring**: Bottom pads wired by `tools/build_chip.py` with pad-specific OUT1 x positions (SPAD00 ~169.65 Âµm, IPSH00 ~224.15 Âµm from origin). MISO bridge crosses M1 PDN rail at y=1583.65 Âµm.
+- **3 mm chip wiring**: Bottom pads wired by `tools/build_chip.py` with pad-specific OUT1 x positions (SPAD00 ~169.65 µm, IPSH00 ~224.15 µm from origin). MISO bridge crosses M1 PDN rail at y=1583.65 µm.
 - **Unused pads**: 19 unused signal pads use physical `SPAD00_TIEGND`/`ASPAD00_TIEGND` GDS variants with PADIN strapped to GROUND by M2; PADIN labels removed. CDL instantiates matching TIEGND subckts; SPAD00 OUT1 left NC to avoid shorting output driver. Unused pads are not exposed as OS0001 top-level ports.
 - **Padframe script order**: `17_padframe.sh` produces a frame-only GDS/CDL and overwrites `padframe/morph_top_chip.{gds,cdl}`. Use it only for pre-P&R sanity; run `11_gds.sh` afterwards for the final chip.
 
