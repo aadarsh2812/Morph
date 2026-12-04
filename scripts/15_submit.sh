@@ -5,34 +5,40 @@ set -euo pipefail
 
 mkdir -p "$DELIV_DIR"
 
-echo "== Step 15_submit: Archive deliverables =="
+echo "== Step 15: Archive deliverables =="
+
+DESIGN="${DESIGN_NAME:-morph_top}"
+DATE_STR="${DATE:-04122026}"
+VER="${VERSION:-v0}"
 
 # Core GDS (post-P&R)
 if [ -f "$CORE_GDS_OUT" ]; then
-    cp "$CORE_GDS_OUT" "$DELIV_DIR/morph_core.gds"
-    ok "core GDS: $DELIV_DIR/morph_core.gds"
+    cp "$CORE_GDS_OUT" "$DELIV_DIR/morph_top_core.gds"
+    ok "core GDS: $DELIV_DIR/morph_top_core.gds"
 fi
 
 # Full chip GDS
 if [ -f "$CHIP_GDS" ]; then
-    cp "$CHIP_GDS" "$DELIV_DIR/morph_chip.gds"
-    ok "chip GDS: $DELIV_DIR/morph_chip.gds"
+    cp "$CHIP_GDS" "$DELIV_DIR/morph_top_chip.gds"
+    ok "chip GDS: $DELIV_DIR/morph_top_chip.gds"
 fi
 
 # Chip CDL (LVS netlist) and its self-contained includes
 if [ -f "$CHIP_CDL" ]; then
-    cp "$CHIP_CDL" "$DELIV_DIR/morph_chip.cdl"
-    ok "chip CDL: $DELIV_DIR/morph_chip.cdl"
+    cp "$CHIP_CDL" "$DELIV_DIR/morph_top_chip.cdl"
+    ok "chip CDL: $DELIV_DIR/morph_top_chip.cdl"
 fi
-for f in io_pad_cp8d.cdl core_iolib_cp8d.cdl morph_core.cdl \
-         morph_padmap.csv unused_pad_ties.txt morph_chip_manifest.txt; do
+for f in io_pad_cp8d.cdl core_iolib_cp8d.cdl morph_top_core.cdl \
+         morph_top_padmap.csv unused_pad_ties.txt morph_top_chip_manifest.txt; do
     if [ -f "$PROJECT_ROOT/padframe/$f" ]; then
         cp "$PROJECT_ROOT/padframe/$f" "$DELIV_DIR/$f"
+    elif [ -f "$PROJECT_ROOT/pnr/$f" ]; then
+        cp "$PROJECT_ROOT/pnr/$f" "$DELIV_DIR/$f"
     fi
 done
 
 # Post-route netlists and parasitic/timing data
-for f in morph_routed.v morph_routed_sim.v morph.spef morph.sdf; do
+for f in morph_top_routed.v morph_top_routed_sim.v morph_top.spef morph_top.sdf; do
     if [ -f "$PNR_DIR/$f" ]; then
         cp "$PNR_DIR/$f" "$DELIV_DIR/$f"
     fi
@@ -44,7 +50,7 @@ for f in "$REPORT_DIR"/sta_*.rpt; do
 done
 
 # DRC / LVS reports
-for f in morph_drc.lyrdb morph_lvs.lvsdb morph_antenna.rpt; do
+for f in morph_top_drc.lyrdb morph_top_lvs.lvsdb morph_top_antenna.rpt; do
     if [ -f "$REPORT_DIR/$f" ]; then
         cp "$REPORT_DIR/$f" "$DELIV_DIR/$f"
     fi
@@ -54,27 +60,27 @@ done
 #   final GDS      : <SILICON>_<DESIGN>_<DDMMYYYY>_<VERSION>.gds
 #   final DRC rep  : <SILICON>_<DESIGN>_<DDMMYYYY>_<VERSION>_drc.txt
 if [ -n "${SILICON_NO:-}" ]; then
-    FINAL_GDS="${SILICON_NO}_${DESIGN_NAME:-morph}_${DATE:-30112026}_${VERSION:-v0}.gds"
-    FINAL_DRC="${SILICON_NO}_${DESIGN_NAME:-morph}_${DATE:-30112026}_${VERSION:-v0}_drc.txt"
+    FINAL_GDS="${SILICON_NO}_${DESIGN}_${DATE_STR}_${VER}.gds"
+    FINAL_DRC="${SILICON_NO}_${DESIGN}_${DATE_STR}_${VER}_drc.txt"
     if [ -f "$CHIP_GDS" ]; then
         cp "$CHIP_GDS" "$DELIV_DIR/$FINAL_GDS"
         ok "final GDS (Silicon naming): $DELIV_DIR/$FINAL_GDS"
     fi
-    if [ -f "$REPORT_DIR/morph_drc.lyrdb" ]; then
-        cp "$REPORT_DIR/morph_drc.lyrdb" "$DELIV_DIR/$FINAL_DRC"
+    if [ -f "$REPORT_DIR/morph_top_drc.lyrdb" ]; then
+        cp "$REPORT_DIR/morph_top_drc.lyrdb" "$DELIV_DIR/$FINAL_DRC"
         ok "final DRC report (Silicon naming): $DELIV_DIR/$FINAL_DRC"
     fi
 fi
 
-# LVS status (PASS or a documented waiver such as the IPSH00 PDK issue)
-if [ -f "$REPORT_DIR/morph_lvs_status.txt" ]; then
-    cp "$REPORT_DIR/morph_lvs_status.txt" "$DELIV_DIR/morph_lvs_status.txt"
-    ok "LVS status: $DELIV_DIR/morph_lvs_status.txt"
+# LVS status (must be PASS; no waiver)
+if [ -f "$REPORT_DIR/morph_top_lvs_status.txt" ]; then
+    cp "$REPORT_DIR/morph_top_lvs_status.txt" "$DELIV_DIR/morph_top_lvs_status.txt"
+    ok "LVS status: $DELIV_DIR/morph_top_lvs_status.txt"
 fi
 
 # Manifest
 {
-    echo "morph SCL CP8D deliverables"
+    echo "morph_top SCL CP8D deliverables"
     echo "Generated: $(date -u +"%Y-%m-%d %H:%M:%S UTC")"
     echo
     echo "Files:"

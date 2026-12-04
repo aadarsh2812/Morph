@@ -8,14 +8,14 @@ morph_require_cmd klayout
 morph_require_file "$CHIP_GDS"
 morph_require_file "$TOOLS_DIR/tapeout_audit.py"
 
-echo "== Step 17: Tapeout guideline audit =="
+echo "== Step 18: Tapeout guideline audit =="
 
 # Audit the Silicon-named deliverable when it has already been archived by
 # 15_submit.sh; otherwise audit the working chip GDS (naming checks will fail
 # until the final copy exists).
 AUDIT_GDS="$CHIP_GDS"
 if [ -n "${SILICON_NO:-}" ]; then
-    FINAL_GDS="$DELIV_DIR/${SILICON_NO}_${DESIGN_NAME:-morph}_${DATE:-30112026}_${VERSION:-v0}.gds"
+    FINAL_GDS="$DELIV_DIR/${SILICON_NO}_${DESIGN_NAME:-morph_top}_${DATE:-04122026}_${VERSION:-v0}.gds"
     if [ -f "$FINAL_GDS" ]; then
         AUDIT_GDS="$FINAL_GDS"
     fi
@@ -28,5 +28,5 @@ MORPH_LVS_STATUS="$REPORT_DIR/morph_top_lvs_status.txt" \
     klayout -b -zz -r "$TOOLS_DIR/tapeout_audit.py" | tee "$LOG_DIR/18_tapeout_audit.log"
 
 # Final naming run with the issued Silicon number block:
-#   SILICON_NO=OS0001 DESIGN_NAME=morph DATE=30112026 VERSION=v0 \
+#   SILICON_NO=OS0001 DESIGN_NAME=morph DATE=04122026 VERSION=v0 \
 #       bash scripts/18_tapeout_audit.sh

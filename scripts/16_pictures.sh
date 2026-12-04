@@ -8,7 +8,7 @@ morph_require_cmd klayout
 morph_require_file "$CHIP_GDS"
 morph_require_file "$TOOLS_DIR/layout_png.py"
 
-echo "== Step 15: Layout pictures =="
+echo "== Step 16: Layout pictures =="
 
 # Full chip
 MORPH_GDS="$CHIP_GDS" MORPH_PNG="$PIC_DIR/morph_top_chip.png" \
