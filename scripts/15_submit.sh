@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env bash
+#!/usr/bin/env bash
 # 15_submit: Archive deliverables for tapeout submission
 source "$(dirname "${BASH_SOURCE[0]}")/../env.sh"
 set -euo pipefail

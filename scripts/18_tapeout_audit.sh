@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env bash
+#!/usr/bin/env bash
 # 17: Tapeout guideline audit (Section 3b/3III) for the assembled chip GDS
 source "$(dirname "${BASH_SOURCE[0]}")/../env.sh"
 set -euo pipefail
@@ -22,9 +22,9 @@ if [ -n "${SILICON_NO:-}" ]; then
 fi
 
 MORPH_GDS="$AUDIT_GDS" \
-MORPH_DRC_RPT="$REPORT_DIR/morph_drc.lyrdb" \
+MORPH_DRC_RPT="$REPORT_DIR/morph_top_drc.lyrdb" \
 MORPH_LVS_LOG="$LOG_DIR/13_lvs.log" \
-MORPH_LVS_STATUS="$REPORT_DIR/morph_lvs_status.txt" \
+MORPH_LVS_STATUS="$REPORT_DIR/morph_top_lvs_status.txt" \
     klayout -b -zz -r "$TOOLS_DIR/tapeout_audit.py" | tee "$LOG_DIR/18_tapeout_audit.log"
 
 # Final naming run with the issued Silicon number block:
