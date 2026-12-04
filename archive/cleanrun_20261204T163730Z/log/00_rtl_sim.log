@@ -1,0 +1,31 @@
+RTL : /home/gold/project morph/rtl/morph_top.v
+TB  : /home/gold/project morph/tb/tb_morph_stress.v
+/home/gold/project morph/rtl/morph_top.v:5: warning: timescale for morph_rca inherited from another file.
+/home/gold/project morph/tb/tb_morph_stress.v:1: ...: The inherited timescale is here.
+/home/gold/project morph/rtl/morph_top.v:26: warning: timescale for morph_top inherited from another file.
+/home/gold/project morph/tb/tb_morph_stress.v:1: ...: The inherited timescale is here.
+PASS: arithmetic test 1 ACC=0x00000800
+PASS: arithmetic test 2 ACC=0xfffff810
+PASS: arithmetic test 3 ACC=0xfffff888
+PASS: arithmetic test 4 ACC=0x000006f2
+PASS: arithmetic test 5 ACC=0x0000001b
+PASS: arithmetic test 6 ACC=0xfffffffb
+PASS: arithmetic test 7 ACC=0x00000000
+PASS: arithmetic test 8 ACC=0x00000379
+PASS: arithmetic test 9 ACC=0x00000000
+PASS: arithmetic test 10 ACC=0xffffffff
+PASS: arithmetic test 11 ACC=0x00000008
+PASS: arithmetic test 12 ACC=0x0000047f
+PASS: arithmetic test 13 ACC=0xfffffff9
+PASS: arithmetic test 14 ACC=0x00000008
+PASS: repeated accumulation result=27
+PASS: invalid register address ignored
+PASS: invalid opcode ignored
+PASS: incomplete SPI write discarded
+PASS: invalid CONTROL value ignored
+PASS: MAC pauses when shared SCLK stops
+PASS: two pipeline stages advance on two SCLK edges
+PASS: reset aborts an in-flight operation and clears state
+PASS: invalid register read returns zero
+PASS: MORPH extended stress test (14 arithmetic vectors + SPI/pipeline edge cases)
+/home/gold/project morph/tb/tb_morph_stress.v:383: $finish called at 104005000 (1ps)

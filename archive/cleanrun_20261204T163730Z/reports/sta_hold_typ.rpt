@@ -1,0 +1,72 @@
+Startpoint: CS_N (input port clocked by SCLK)
+Endpoint: _2611_ (rising edge-triggered flip-flop clocked by SCLK)
+Path Group: SCLK
+Path Type: min
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock SCLK (rise edge)
+   0.00    0.00   clock network delay (propagated)
+   1.00    1.00 v input external delay
+   0.00    1.00 v CS_N (in)
+   0.31    1.31 ^ _2123_/OUT1 (NOR300)
+   0.47    1.79 v _2124_/OUT1 (NND300)
+   0.53    2.32 ^ _2125_/OUT1 (NOR200)
+   0.83    3.15 v _2223_/OUT1 (NND200)
+   0.74    3.89 ^ _2226_/OUT1 (NOR200)
+   1.04    4.93 ^ _2232_/OUT1 (AND200)
+   0.00    4.93 ^ _2611_/D (DFCL11)
+           4.93   data arrival time
+
+   0.00    0.00   clock SCLK (rise edge)
+   0.00    0.00   clock source latency
+   0.00    0.00 ^ SCLK (in)
+   1.39    1.39 ^ clkbuf_0_SCLK/OUT1 (BUFF00)
+   1.88    3.27 ^ clkbuf_3_5__f_SCLK/OUT1 (BUFF00)
+   0.00    3.27 ^ _2611_/C (DFCL11)
+   0.30    3.57   clock uncertainty
+   0.00    3.57   clock reconvergence pessimism
+   0.78    4.35   library hold time
+           4.35   data required time
+---------------------------------------------------------
+           4.35   data required time
+          -4.93   data arrival time
+---------------------------------------------------------
+           0.58   slack (MET)
+
+
+Startpoint: _2646_ (rising edge-triggered flip-flop clocked by SCLK_N)
+Endpoint: MISO (output port clocked by SCLK_N)
+Path Group: SCLK_N
+Path Type: min
+
+  Delay    Time   Description
+---------------------------------------------------------
+  50.00   50.00   clock SCLK_N (rise edge)
+   0.00   50.00   clock source latency
+   0.00   50.00 v SCLK (in)
+   1.54   51.54 v clkbuf_0_SCLK/OUT1 (BUFF00)
+   3.45   54.99 v clkbuf_3_3__f_SCLK/OUT1 (BUFF00)
+   0.84   55.83 ^ _1332_/OUT1 (INVR00)
+   0.00   55.83 ^ _2646_/C (DFCL11)
+   3.01   58.84 v _2646_/Q (DFCL11)
+   0.00   58.84 v MISO (out)
+          58.84   data arrival time
+
+  50.00   50.00   clock SCLK_N (rise edge)
+   0.00   50.00   clock source latency
+   0.00   50.00 v SCLK (in)
+   1.54   51.54 v clkbuf_0_SCLK/OUT1 (BUFF00)
+   3.45   54.99 v clkbuf_3_3__f_SCLK/OUT1 (BUFF00)
+   0.84   55.83 ^ _1332_/OUT1 (INVR00)
+   0.30   56.13   clock uncertainty
+   0.00   56.13   clock reconvergence pessimism
+  -1.00   55.13   output external delay
+          55.13   data required time
+---------------------------------------------------------
+          55.13   data required time
+         -58.84   data arrival time
+---------------------------------------------------------
+           3.71   slack (MET)
+
+

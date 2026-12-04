@@ -1,0 +1,18 @@
+morph_top antenna check (OpenROAD check_antennas on global route)
+Generated: 2026-12-04 10:07:30 UTC
+
+Method: global route in-memory from pnr/morph_top_cts.odb, then check_antennas
+Net violations (generic limits): 0
+Pin violations (generic limits): 0
+
+========================================================================
+IMPORTANT: This is NOT a foundry signoff antenna check.
+The CP8D tech LEF contains no ANTENNA rules from SCL.
+OpenROAD's built-in generic limits were used, which are not calibrated
+to the foundry process. The check ran on a global route, not the final
+detailed routing.
+
+ACTION REQUIRED: Confirm with SCL whether antenna rules apply for this
+design. If yes, request the official antenna ratio deck (LEF ANTENNA
+statements or separate rule deck) and re-run on the final routed design.
+========================================================================

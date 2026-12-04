@@ -56023,7 +56023,7 @@ ABC: ABC command line: "source <abc-temp-dir>/abc.script".
 ABC: 
 ABC: + read_blif <abc-temp-dir>/input.blif 
 ABC: + read_lib -w /home/gold/project morph/syn/libpatch/cp8d_core_abc.lib 
-ABC: Parsing finished successfully.  Parsing time =     0.01 sec
+ABC: Parsing finished successfully.  Parsing time =     0.03 sec
 ABC: Scl_LibertyReadGenlib() skipped three-state cell "TRAN00".
 ABC: Scl_LibertyReadGenlib() skipped three-state cell "TINV01".
 ABC: Scl_LibertyReadGenlib() skipped three-state cell "TINV00".
@@ -56037,8 +56037,8 @@ ABC: Scl_LibertyReadGenlib() skipped sequential cell "LTCH11".
 ABC: Scl_LibertyReadGenlib() skipped sequential cell "LTCL11".
 ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFPC11".
 ABC: Scl_LibertyReadGenlib() skipped three-state cell "TBUF00".
-ABC: Library "cp8d_core_typ" from "/home/gold/project morph/syn/libpatch/cp8d_core_abc.lib" has 41 cells (13 skipped: 8 seq; 5 tri-state; 0 no func; 0 dont_use).  Time =     0.02 sec
-ABC: Memory =    2.59 MB. Time =     0.02 sec
+ABC: Library "cp8d_core_typ" from "/home/gold/project morph/syn/libpatch/cp8d_core_abc.lib" has 41 cells (13 skipped: 8 seq; 5 tri-state; 0 no func; 0 dont_use).  Time =     0.05 sec
+ABC: Memory =    2.59 MB. Time =     0.05 sec
 ABC: + strash 
 ABC: + &get -n 
 ABC: + &fraig -x 
@@ -56193,6 +56193,6 @@ Removed 10 unused cells and 13 unused wires.
 17.2. Executing DEMUXMAP pass.
 Dumping module `\morph_top'.
 
-End of script. Logfile hash: a41d70c70a, CPU: user 0.88s system 0.02s, MEM: 23.12 MB peak
+End of script. Logfile hash: 5d5eab5fa7, CPU: user 1.69s system 0.03s, MEM: 23.00 MB peak
 Yosys 0.33 (git sha1 2584903a060)
-Time spent: 40% 1x share (0 sec), 22% 1x abc (0 sec), ...
+Time spent: 39% 1x share (0 sec), 22% 1x abc (0 sec), ...

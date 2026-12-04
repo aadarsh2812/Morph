@@ -1,0 +1,61 @@
+OpenROAD 41a51eaf4ca2171c92ff38afb91eb37bbd3f36da 
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 10 thread(s).
+[INFO ODB-0222] Reading LEF file: /home/gold/project morph/src/tech_cp8d_patched.lef
+[INFO ODB-0223]     Created 6 technology layers
+[INFO ODB-0224]     Created 1 technology vias
+[INFO ODB-0226] Finished LEF file:  /home/gold/project morph/src/tech_cp8d_patched.lef
+[INFO ODB-0222] Reading LEF file: /home/gold/project morph/src/core_cp8d_patched.lef
+[INFO ODB-0225]     Created 65 library cells
+[INFO ODB-0226] Finished LEF file:  /home/gold/project morph/src/core_cp8d_patched.lef
+[INFO ODB-0222] Reading LEF file: /home/gold/project morph/src/scl_cp8d/libs.ref/digital_cp8d/lef/pads_cp8d.lef
+[INFO ODB-0225]     Created 22 library cells
+[INFO ODB-0226] Finished LEF file:  /home/gold/project morph/src/scl_cp8d/libs.ref/digital_cp8d/lef/pads_cp8d.lef
+[INFO ODB-0222] Reading LEF file: /home/gold/project morph/src/scl_cp8d/libs.ref/digital_cp8d/lef/corner_cp8d.lef
+[INFO ODB-0225]     Created 1 library cells
+[INFO ODB-0226] Finished LEF file:  /home/gold/project morph/src/scl_cp8d/libs.ref/digital_cp8d/lef/corner_cp8d.lef
+SDC_INFO: SCLK_N <- inverted SCLK on net _0017_
+STAGE_INFO read_sdc: /home/gold/project morph/sdc/morph_top.sdc
+[INFO GRT-0020] Min routing layer: metal1
+[INFO GRT-0021] Max routing layer: metal2
+[INFO GRT-0022] Global adjustment: 0%
+[INFO GRT-0023] Grid origin: (0, 0)
+[INFO GRT-0043] No OR_DEFAULT vias defined.
+[INFO GRT-0088] Layer metal1  Track-Pitch = 3.7000  line-2-Via Pitch: 3.3000
+[INFO GRT-0088] Layer metal2  Track-Pitch = 3.9000  line-2-Via Pitch: 3.7500
+[INFO GRT-0019] Found 11 clock nets.
+[INFO GRT-0001] Minimum degree: 2
+[INFO GRT-0002] Maximum degree: 74
+[INFO GRT-0003] Macros: 0
+[INFO GRT-0004] Blockages: 54482
+
+[INFO GRT-0053] Routing resources analysis:
+          Routing      Original      Derated      Resource
+Layer     Direction    Resources     Resources    Reduction (%)
+---------------------------------------------------------------
+metal1     Horizontal      39015         21015          46.14%
+metal2     Vertical        39015         22150          43.23%
+---------------------------------------------------------------
+
+[INFO GRT-0101] Running extra iterations to remove overflow.
+[INFO GRT-0197] Via related to pin nodes: 2554
+[INFO GRT-0198] Via related Steiner nodes: 241
+[INFO GRT-0199] Via filling finished.
+[INFO GRT-0111] Final number of vias: 3852
+[INFO GRT-0112] Final usage 3D: 18512
+
+[INFO GRT-0096] Final congestion report:
+Layer         Resource        Demand        Usage (%)    Max H / Max V / Total Overflow
+---------------------------------------------------------------------------------------
+metal1           21015          3443           16.38%             0 /  0 /  0
+metal2           22150          3513           15.86%             0 /  0 /  0
+---------------------------------------------------------------------------------------
+Total            43165          6956           16.11%             0 /  0 /  0
+
+[INFO GRT-0018] Total wirelength: 653094 um
+[INFO GRT-0014] Routed nets: 1354
+[INFO GRT-0043] No OR_DEFAULT vias defined.
+[INFO ANT-0002] Found 0 net violations.
+[INFO ANT-0001] Found 0 pin violations.
+STAGE_OK antenna
