@@ -35,10 +35,9 @@ module tb_morph_gate;
                 // 10 MHz SPI clock: 100 ns period, 50 ns high/low.
                 // Sample MISO in the middle of the high phase so post-layout
                 // clock-to-out and pad delays have time to settle.
-                #25 SCLK = 1'b1;
+                #50 SCLK = 1'b1;
                 #25 rx[bit_index] = MISO;
                 #25 SCLK = 1'b0;
-                #25;
             end
         end
     endtask
@@ -105,9 +104,8 @@ module tb_morph_gate;
             for (bit_index = 7; bit_index >= 1; bit_index = bit_index - 1) begin
                 MOSI = value[bit_index];
                 // Same 10 MHz (100 ns period) SPI clock as spi_transfer_byte.
-                #25 SCLK = 1'b1;
+                #50 SCLK = 1'b1;
                 #50 SCLK = 1'b0;
-                #25;
             end
             CS_N = 1'b1;
             #50;

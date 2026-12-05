@@ -3286,4 +3286,4 @@ PASS: gate edge 5 incomplete SPI write discarded
 PASS: gate edge 6 reset aborts in-flight MAC
 PASS: SDF timing observed: max MISO clock-to-out = 15000 ps over 94 transitions
 PASS: MORPH gate-level test (14 arithmetic vectors, 6 edge cases)
-/home/gold/project morph/tb/tb_morph_gate.v:382: $finish called at 782800000 (1ps)
+/home/gold/project morph/tb/tb_morph_gate.v:380: $finish called at 782800000 (1ps)
