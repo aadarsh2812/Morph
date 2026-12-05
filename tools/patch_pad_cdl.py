@@ -1,10 +1,8 @@
 #!/usr/bin/env python3
 """patch_pad_cdl.py — patch PDK pad CDL for LVS.
 
-1. Add missing isolated n-well diode to IPSH00 (extracted in GDS, absent in PDK CDL).
-2. Append SPAD00_TIEGND / ASPAD00_TIEGND variants for unused pads: PADIN is
-   physically strapped to GROUND in the assembled GDS, so PADIN is removed from
-   the subckt pin list and internal PADIN nodes become GROUND.
+Add missing isolated n-well diode to IPSH00 (extracted in GDS, absent in PDK CDL).
+Unused SPAD00/ASPAD00 pads keep their original names and are strapped at top level.
 
 The original PDK file is never modified.
 """
@@ -16,30 +14,6 @@ from pathlib import Path
 
 MARKER = "IPSH00_NWELL_ISO"
 DIODE = "D13 GROUND IPSH00_NWELL_ISO DNWELLPSUB  AREA=6.034e-11"
-
-SPAD00_TIEGND = """\
-*
-* Variant: PADIN physically strapped to GROUND in assembled chip GDS.
-.subckt SPAD00_TIEGND GROUND OUT1 VDD
-XR1 GROUND OUT1 RNW W=45u L=14.5u
-D1 GROUND GROUND DNWELLPSUB  AREA=0.165684
-D2 GROUND VDD DPDIFFNWELL  AREA=0.011189
-D3 OUT1 VDD DPDIFFNWELL  AREA=0.00322491
-D4 GROUND OUT1 DNDIFFPSUB  AREA=0.0164366
-.ends
-"""
-
-ASPAD00_TIEGND = """\
-*
-* Variant: PADIN physically strapped to GROUND in assembled chip GDS.
-.subckt ASPAD00_TIEGND GROUND VDD
-XR1 GROUND 3 RNW W=45u L=14.5u
-D1 GROUND GROUND DNWELLPSUB  AREA=0.165684
-D2 GROUND VDD DPDIFFNWELL  AREA=0.011189
-D3 3 VDD DPDIFFNWELL  AREA=0.00322491
-D4 GROUND 3 DNDIFFPSUB  AREA=0.0164366
-.ends
-"""
 
 
 def patch_text(text: str) -> tuple[str, int]:
@@ -60,13 +34,6 @@ def patch_text(text: str) -> tuple[str, int]:
             in_ipsh00 = False
         out.append(line)
     result = "\n".join(out) + ("\n" if text.endswith("\n") else "")
-
-    if ".subckt SPAD00_TIEGND" not in result:
-        result += SPAD00_TIEGND
-        patched += 1
-    if ".subckt ASPAD00_TIEGND" not in result:
-        result += ASPAD00_TIEGND
-        patched += 1
     return result, patched
 
 

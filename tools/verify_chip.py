@@ -46,7 +46,7 @@ def main() -> int:
     print(f"top cell : {top.name}  bbox={top.bbox()}  dbu={dbu}")
 
     insts = list(top.each_inst())
-    pad_cells = set(padmap.CDL_PINS) | {"SPAD00_TIEGND", "ASPAD00_TIEGND"}
+    pad_cells = set(padmap.CDL_PINS)
     pads = [i for i in insts if i.cell.name in pad_cells]
     logos = [i for i in insts if i.cell.name in LOGO_CELLS]
     others = [i for i in insts if i.cell.name not in pad_cells and i.cell.name not in LOGO_CELLS]
@@ -57,6 +57,13 @@ def main() -> int:
         print(f"  other instance: {i.cell.name}")
 
     errors = 0
+    m2_li = top.layout().find_layer(10, 0)
+    strap_box = pya.Box(140000, 246000, 160000, 259000)
+    top_m2_bboxes = (
+        [sh.bbox() for sh in top.each_shape(m2_li) if sh.is_box() or sh.is_polygon() or sh.is_path()]
+        if m2_li >= 0
+        else []
+    )
 
     # Every slot must exist at its origin with the expected cell.
     for s in padmap.all_slots():
@@ -72,15 +79,23 @@ def main() -> int:
             print(f"FAIL {s['slot']:>3}: no instance at ({s['x_um']}, {s['y_um']}) um")
             errors += 1
             continue
-        expected = s["cell"] if s["used"] else f"{s['cell']}_TIEGND"
-        if not s["used"] and s["cell"] not in ("SPAD00", "ASPAD00"):
-            expected = s["cell"]
+        expected = s["cell"]
         if match.cell.name != expected:
             print(
                 f"FAIL {s['slot']:>3}: expected {expected}, "
                 f"found {match.cell.name}"
             )
             errors += 1
+        if s["kind"] == "signal" and not s["used"] and s["cell"] in ("SPAD00", "ASPAD00"):
+            tb = strap_box.transformed(match.trans)
+            has_tie = any(
+                bb.left <= tb.left and bb.right >= tb.right
+                and bb.bottom <= tb.bottom and bb.top >= tb.top
+                for bb in top_m2_bboxes
+            )
+            if not has_tie:
+                print(f"FAIL {s['slot']:>3}: missing top-level M2 tie strap")
+                errors += 1
 
     # Used pads should be unique cell/orientation-correct instances.
     used_cells = {s["cell"] for s in padmap.used_slots()}

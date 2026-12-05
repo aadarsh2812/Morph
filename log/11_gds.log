@@ -37,27 +37,25 @@ replace  B3: ASPAD00 -> IPSH00  (RESET_N)
 replace  B5: ASPAD00 -> IPSH00  (SCLK)
 keep    R1: default SPAD00 already correct
 replace  R4: SPAD00 -> OTPD01  (MISO)
-created tie variant: SPAD00_TIEGND
-replace  L1: SPAD00 -> SPAD00_TIEGND  (unused, PADIN->GROUND)
-created tie variant: ASPAD00_TIEGND
-replace  L2: ASPAD00 -> ASPAD00_TIEGND  (unused, PADIN->GROUND)
-replace  L4: SPAD00 -> SPAD00_TIEGND  (unused, PADIN->GROUND)
-replace  L6: ASPAD00 -> ASPAD00_TIEGND  (unused, PADIN->GROUND)
-replace  L7: SPAD00 -> SPAD00_TIEGND  (unused, PADIN->GROUND)
-replace  B2: SPAD00 -> SPAD00_TIEGND  (unused, PADIN->GROUND)
-replace  B4: SPAD00 -> SPAD00_TIEGND  (unused, PADIN->GROUND)
-replace  B6: SPAD00 -> SPAD00_TIEGND  (unused, PADIN->GROUND)
-replace  B7: ASPAD00 -> ASPAD00_TIEGND  (unused, PADIN->GROUND)
-replace  R2: ASPAD00 -> ASPAD00_TIEGND  (unused, PADIN->GROUND)
-replace  R6: ASPAD00 -> ASPAD00_TIEGND  (unused, PADIN->GROUND)
-replace  R7: SPAD00 -> SPAD00_TIEGND  (unused, PADIN->GROUND)
-replace  T1: ASPAD00 -> ASPAD00_TIEGND  (unused, PADIN->GROUND)
-replace  T2: SPAD00 -> SPAD00_TIEGND  (unused, PADIN->GROUND)
-replace  T3: ASPAD00 -> ASPAD00_TIEGND  (unused, PADIN->GROUND)
-replace  T4: SPAD00 -> SPAD00_TIEGND  (unused, PADIN->GROUND)
-replace  T5: ASPAD00 -> ASPAD00_TIEGND  (unused, PADIN->GROUND)
-replace  T6: SPAD00 -> SPAD00_TIEGND  (unused, PADIN->GROUND)
-replace  T7: ASPAD00 -> ASPAD00_TIEGND  (unused, PADIN->GROUND)
+tie      L1: SPAD00   top-level M2 strap (PADIN->GROUND)
+tie      L2: ASPAD00  top-level M2 strap (PADIN->GROUND)
+tie      L4: SPAD00   top-level M2 strap (PADIN->GROUND)
+tie      L6: ASPAD00  top-level M2 strap (PADIN->GROUND)
+tie      L7: SPAD00   top-level M2 strap (PADIN->GROUND)
+tie      B2: SPAD00   top-level M2 strap (PADIN->GROUND)
+tie      B4: SPAD00   top-level M2 strap (PADIN->GROUND)
+tie      B6: SPAD00   top-level M2 strap (PADIN->GROUND)
+tie      B7: ASPAD00  top-level M2 strap (PADIN->GROUND)
+tie      R2: ASPAD00  top-level M2 strap (PADIN->GROUND)
+tie      R6: ASPAD00  top-level M2 strap (PADIN->GROUND)
+tie      R7: SPAD00   top-level M2 strap (PADIN->GROUND)
+tie      T1: ASPAD00  top-level M2 strap (PADIN->GROUND)
+tie      T2: SPAD00   top-level M2 strap (PADIN->GROUND)
+tie      T3: ASPAD00  top-level M2 strap (PADIN->GROUND)
+tie      T4: SPAD00   top-level M2 strap (PADIN->GROUND)
+tie      T5: ASPAD00  top-level M2 strap (PADIN->GROUND)
+tie      T6: SPAD00   top-level M2 strap (PADIN->GROUND)
+tie      T7: ASPAD00  top-level M2 strap (PADIN->GROUND)
 inserted core: morph_top from /home/gold/project morph/pnr/morph_top_core.gds at (0,0)
 renamed 5 pad labels, deleted 31 stray/unused labels
 wired pad pins and core VDD rail to frame
@@ -73,7 +71,7 @@ Unused pad ports  : see padframe/unused_pad_ties.txt
 manifest  : /home/gold/project morph/padframe/morph_top_chip_manifest.txt
 
 == 11d gen_cdl ==
-patched 3 item(s): /home/gold/project morph/padframe/io_pad_cp8d.cdl
+patched 1 item(s): /home/gold/project morph/padframe/io_pad_cp8d.cdl
 wrote /home/gold/project morph/padframe/morph_top_chip.cdl
 wrote /home/gold/project morph/padframe/morph_top_padmap.csv
 wrote /home/gold/project morph/padframe/unused_pad_ties.txt
@@ -86,7 +84,7 @@ instances: 31 total, 28 pads, 1 logo, 2 other
   other instance: SILICON_BLOCK_OS0001
 cell IPSH00  : 2 instance(s)
 cell OTPD01  : 1 instance(s)
-cell SPAD00  : 2 instance(s)
+cell SPAD00  : 12 instance(s)
 cells in output layout:
   OS0001       insts=31
   OS_SCL_logo$1 insts=0

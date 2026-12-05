@@ -115,28 +115,14 @@ def main() -> int:
         replacements.append((s["slot"], old_name, s["cell"]))
         print(f"replace {s['slot']:>3}: {old_name} -> {s['cell']}  ({s['signal']})")
 
-    # Replace unused signal pads with GROUND-tied variants.  PADIN is strapped
-    # to GROUND inside the variant cell and its PADIN label removed so the pin
-    # is not exposed.  OUT1 (if present) remains an unconnected output pin.
-    def make_tie_gnd_variant(src_name: str, dst_name: str) -> None:
-        if ly.has_cell(dst_name):
-            return
-        src = ly.cell(src_name)
-        if src is None:
-            fail(f"missing pad cell for tie variant: {src_name}")
-        dst = ly.create_cell(dst_name)
-        dst.copy_tree(src)
-        m2 = ly.layer(10, 0)
-        lab = ly.layer(10, 7)
-        strap = pya.Box(140000, 249000, 160000, 256350)
-        dst.shapes(m2).insert(strap)
-        for sh in list(dst.each_shape(lab)):
-            if sh.is_text() and sh.text.string == "PADIN":
-                dst.shapes(lab).erase(sh)
-        print(f"created tie variant: {dst_name}")
-
+    # Tie unused signal pads (SPAD00/ASPAD00) to GROUND at the top level
+    # using an M2 strap in frame_top, keeping the original PDK pad cell names
+    # untouched.  OUT1 (on SPAD00) remains unconnected.
+    m2 = ly.layer(10, 0)
+    strap = pya.Box(140000, 246000, 160000, 259000)
     unused_slots = padmap.unused_signal_slots()
     unused_by_xy = {(round(s["x_um"] / dbu), round(s["y_um"] / dbu)): s for s in unused_slots}
+    tied_unused = 0
     for inst in list(frame_top.each_inst()):
         key = (inst.trans.disp.x, inst.trans.disp.y)
         s = unused_by_xy.get(key)
@@ -145,13 +131,9 @@ def main() -> int:
         src_name = s["default_cell"]
         if src_name not in ("SPAD00", "ASPAD00"):
             continue
-        dst_name = f"{src_name}_TIEGND"
-        make_tie_gnd_variant(src_name, dst_name)
-        trans = inst.trans
-        inst.delete()
-        frame_top.insert(pya.CellInstArray(ly.cell(dst_name).cell_index(), trans))
-        replacements.append((s["slot"], src_name, dst_name))
-        print(f"replace {s['slot']:>3}: {src_name} -> {dst_name}  (unused, PADIN->GROUND)")
+        frame_top.shapes(m2).insert(strap.transformed(inst.trans))
+        tied_unused += 1
+        print(f"tie     {s['slot']:>3}: {src_name:<8} top-level M2 strap (PADIN->GROUND)")
 
     # Optional core GDS, placed at (0,0); the core uses absolute die coords.
     core_name = None
@@ -423,8 +405,8 @@ def main() -> int:
             )
         fh.write("\nUnused signal pads (tied to GROUND):\n")
         for s in unused:
-            pin = "OUT1" if s["cell"] == "SPAD00" else "PADIN"
-            fh.write(f"  {s['slot']:>3} {s['cell']:8} {pin} -> GROUND\n")
+            detail = "PADIN -> GROUND, OUT1 NC" if s["cell"] == "SPAD00" else "PADIN -> GROUND"
+            fh.write(f"  {s['slot']:>3} {s['cell']:8} {detail}\n")
     print(f"manifest  : {manifest}")
     return 0
 

@@ -211,17 +211,12 @@ def main() -> int:
     lines.append("")
 
     lines.append("* ------------------------------------------------------------------")
-    lines.append("* Unused signal pads: PADIN tied to GROUND via TIEGND variant cell;")
-    lines.append("* OUT1 (if present) left unconnected to avoid shorting driver.")
+    lines.append("* Unused signal pads: original pad cells kept; PADIN tied to GROUND")
+    lines.append("* by top-level M2 strap; OUT1 (if present) left unconnected.")
     lines.append("* ------------------------------------------------------------------")
-    tie_pins = {
-        "SPAD00_TIEGND": ["GROUND", "OUT1", "VDD"],
-        "ASPAD00_TIEGND": ["GROUND", "VDD"],
-    }
     for s in unused_slots:
-        src = s["cell"]
-        dst = f"{src}_TIEGND" if src in ("SPAD00", "ASPAD00") else src
-        pins = tie_pins.get(dst, padmap.CDL_PINS[src])
+        cell = s["cell"]
+        pins = padmap.CDL_PINS[cell]
         pad_n = padmap.frame_signal_number(s["side"], s["n"])
         nets = {"GROUND": "GROUND", "VDD": "VDD"}
         for p in pins:
@@ -232,7 +227,7 @@ def main() -> int:
             else:
                 nets[p] = "GROUND"
         ordered = [nets[p] for p in pins]
-        lines.append(f"X{s['slot']:<4} {' '.join(ordered):<45} {dst}")
+        lines.append(f"X{s['slot']:<4} {' '.join(ordered):<45} {cell}")
     lines.append("")
 
     lines.append("* ------------------------------------------------------------------")
