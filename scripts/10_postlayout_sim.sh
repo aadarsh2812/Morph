@@ -27,7 +27,7 @@ echo "== Step 10: Post-layout gate simulation (zero-delay) =="
     echo "Models : $CORE_VERILOG"
     echo "TB     : $TB_DIR/tb_morph_gate.v"
     echo "--- Zero-delay ---"
-    iverilog -g2001 -Wall -o "$LOG_DIR/10_postlayout_sim.vvp" \
+    iverilog -g2001 -gspecify -Wall -o "$LOG_DIR/10_postlayout_sim.vvp" \
         "$TB_DIR/tb_morph_gate.v" "$NETLIST" "$CORE_VERILOG"
     vvp "$LOG_DIR/10_postlayout_sim.vvp"
 } >"$LOG" 2>&1 || { morph_log_tail "$LOG"; die "post-layout simulation failed"; }
@@ -48,13 +48,23 @@ for corner in min max; do
             echo "--- SDF-annotated ($corner) ---"
             echo "SDF: $sdf_cand"
             echo "Netlist: $NETLIST"
-            iverilog -g2001 -Wall -DSDF_ANNOTATE -DSDF_FILE="\"$sdf_cand\"" \
+            iverilog -g2001 -gspecify -Wall -DSDF_ANNOTATE \
+                -DSDF_FILE="\"$sdf_cand\"" \
                 -o "$LOG_DIR/10_postlayout_sdf_${corner}.vvp" \
                 "$TB_DIR/tb_morph_gate.v" "$NETLIST" "$CORE_VERILOG"
-            vvp "$LOG_DIR/10_postlayout_sdf_${corner}.vvp"
+            vvp "$LOG_DIR/10_postlayout_sdf_${corner}.vvp" -sdf-verbose
         } >"$SDF_LOG" 2>&1 || { morph_log_tail "$SDF_LOG"; die "SDF $corner simulation failed (see $SDF_LOG)"; }
+        grep -q "SDF INFO: Design: morph_top" "$SDF_LOG" \
+            || { morph_log_tail "$SDF_LOG"; die "SDF $corner log does not show the SDF being read (see $SDF_LOG)"; }
+        grep -q "^SDF: annotation request completed" "$SDF_LOG" \
+            || { morph_log_tail "$SDF_LOG"; die "SDF $corner annotation call did not complete (see $SDF_LOG)"; }
+        grep -q "Omitting \$sdf_annotate" "$SDF_LOG" \
+            && { morph_log_tail "$SDF_LOG"; die "SDF $corner was omitted by iverilog (missing -gspecify)"; }
+        grep -q "^PASS: SDF timing observed:" "$SDF_LOG" \
+            || { morph_log_tail "$SDF_LOG"; die "SDF $corner produced no measurable timing delay (see $SDF_LOG)"; }
         grep -q "^PASS:" "$SDF_LOG" || { morph_log_tail "$SDF_LOG"; die "SDF $corner simulation did not PASS (see $SDF_LOG)"; }
-        ok "SDF $corner: $(grep '^PASS:' "$SDF_LOG" | tail -1)"
+        ok "SDF $corner: $(grep '^PASS: SDF timing observed:' "$SDF_LOG" | tail -1)"
+        ok "SDF $corner: $(grep '^PASS: MORPH' "$SDF_LOG" | tail -1)"
         sdf_ran=1
     else
         die "Required SDF file missing for $corner corner: $sdf_cand"

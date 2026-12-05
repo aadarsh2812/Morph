@@ -38,6 +38,14 @@ else
 fi
 
 echo
+echo "=== Post-layout simulation ==="
+for f in "$LOG_DIR"/10_postlayout_sim.log "$LOG_DIR"/10_postlayout_sdf_min.log "$LOG_DIR"/10_postlayout_sdf_max.log; do
+    [ -f "$f" ] || continue
+    echo "  $(basename "$f"):"
+    grep -E '^PASS: SDF timing observed:|^PASS: MORPH gate-level test|^FAIL:' "$f" | tail -2 | sed 's/^/    /'
+done
+
+echo
 echo "=== Antenna ==="
 if [ -f "$REPORT_DIR/morph_top_antenna.rpt" ]; then
     grep -E "Net violations|Pin violations|Status" "$REPORT_DIR/morph_top_antenna.rpt" | sed 's/^/  /'

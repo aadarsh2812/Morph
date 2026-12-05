@@ -85,7 +85,7 @@ Verification results from the current run:
 - KLayout DRC: **0 violations**.
 - LVS: **PASS** / `Netlists match`, **no waiver**.
 - STA signoff pairs: setup@max WNS **35.05 ns**, hold@min WNS **0.57 ns**, TNS **0.00 / 0.00 ns**.
-- Post-layout gate simulation: zero-delay plus SDF-annotated min/max simulations pass.
+- Post-layout gate simulation: **PASS** — zero-delay plus SDF-annotated min/max at 10 MHz. The logs show the SDF design/timescale and a measured MISO clock-to-out of **6.0 ns** (min) / **15.0 ns** (max), proving cell timing was applied.
 - Antenna: local OpenROAD generic check reports 0/0; apply the SCL-provided antenna rule deck for foundry signoff.
 
 Remaining actions before upload:

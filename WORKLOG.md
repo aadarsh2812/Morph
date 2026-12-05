@@ -1,5 +1,14 @@
 ﻿# WORKLOG
 
+## 2026-12-05 — SDF-annotated post-layout simulation fixed and rerun at 10 MHz
+
+### Completed
+- `scripts/10_postlayout_sim.sh` now compiles the testbench with `-gspecify` and runs `vvp <vvp-file> -sdf-verbose`. The logs now show `SDF INFO: Design: morph_top`, `SDF INFO: TIMESCALE : 1ns` and `SDF: annotation request completed`; the previous zero-delay-only result is gone.
+- `tb/tb_morph_gate.v` now drives SCLK at **100 ns (10 MHz)** with 50 ns high/low phases and scales the CS_N and reset gaps so the SPI parser resets between transactions even with post-layout gate delay.
+- Added an SDF-only MISO clock-to-out monitor. The step now fails if the log does not contain a nonzero `PASS: SDF timing observed: ...` line.
+- Results: zero-delay **PASS** (14 arithmetic vectors + 6 edge cases); SDF min **PASS**, max MISO clock-to-out **6.0 ns** over 94 transitions; SDF max **PASS**, max MISO clock-to-out **15.0 ns** over 94 transitions.
+- Updated `README.md`, `doc/PLAN.md`, `doc/TAPEOUT_AUDIT.md` and this log for the 10 MHz SDF results.
+
 ## 2026-12-05 — Silicon number OS0001 confirmed
 
 - The designer confirmed `OS0001` as the issued Silicon number for this tapeout. It is not pending or unverified.

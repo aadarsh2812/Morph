@@ -1,0 +1,41 @@
+frame      : /home/gold/project morph/padframe/db/Padframe_database/pad_frame_gds/frame3mmx3mm.gds
+top cell   : morph_top_chip  bbox=(0,0;3000000,3000000)  dbu=0.001
+copied cell: IPSH00
+copied cell: OTPD01
+replace  B1: ASPAD00 -> SPAD00  (CS_N)
+replace  B3: ASPAD00 -> IPSH00  (RESET_N)
+replace  B5: ASPAD00 -> IPSH00  (SCLK)
+keep    R1: default SPAD00 already correct
+replace  R4: SPAD00 -> OTPD01  (MISO)
+created tie variant: SPAD00_TIEGND
+replace  L1: SPAD00 -> SPAD00_TIEGND  (unused, PADIN->GROUND)
+created tie variant: ASPAD00_TIEGND
+replace  L2: ASPAD00 -> ASPAD00_TIEGND  (unused, PADIN->GROUND)
+replace  L4: SPAD00 -> SPAD00_TIEGND  (unused, PADIN->GROUND)
+replace  L6: ASPAD00 -> ASPAD00_TIEGND  (unused, PADIN->GROUND)
+replace  L7: SPAD00 -> SPAD00_TIEGND  (unused, PADIN->GROUND)
+replace  B2: SPAD00 -> SPAD00_TIEGND  (unused, PADIN->GROUND)
+replace  B4: SPAD00 -> SPAD00_TIEGND  (unused, PADIN->GROUND)
+replace  B6: SPAD00 -> SPAD00_TIEGND  (unused, PADIN->GROUND)
+replace  B7: ASPAD00 -> ASPAD00_TIEGND  (unused, PADIN->GROUND)
+replace  R2: ASPAD00 -> ASPAD00_TIEGND  (unused, PADIN->GROUND)
+replace  R6: ASPAD00 -> ASPAD00_TIEGND  (unused, PADIN->GROUND)
+replace  R7: SPAD00 -> SPAD00_TIEGND  (unused, PADIN->GROUND)
+replace  T1: ASPAD00 -> ASPAD00_TIEGND  (unused, PADIN->GROUND)
+replace  T2: SPAD00 -> SPAD00_TIEGND  (unused, PADIN->GROUND)
+replace  T3: ASPAD00 -> ASPAD00_TIEGND  (unused, PADIN->GROUND)
+replace  T4: SPAD00 -> SPAD00_TIEGND  (unused, PADIN->GROUND)
+replace  T5: ASPAD00 -> ASPAD00_TIEGND  (unused, PADIN->GROUND)
+replace  T6: SPAD00 -> SPAD00_TIEGND  (unused, PADIN->GROUND)
+replace  T7: ASPAD00 -> ASPAD00_TIEGND  (unused, PADIN->GROUND)
+moved logo OS_SCL_logo$1 -> r0 235000,70000
+placed marks at (10.0, 10.0) um (translation only)
+inserted silicon number block: /home/gold/project morph/src/OS0001.gds (cell OS0001)
+renamed final top cell to: OS0001
+wrote      : /home/gold/project morph/padframe/morph_top_chip.gds
+used signal pads  : 5
+unused signal pads: 19 (tied to GROUND)
+power pads        : 4
+Unused pad ports  : see padframe/unused_pad_ties.txt
+core GDS          : not inserted (set MORPH_CORE_GDS after P&R)
+manifest  : /home/gold/project morph/padframe/morph_top_chip_manifest.txt

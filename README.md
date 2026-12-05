@@ -162,7 +162,7 @@ MOSI min input delay is set to **10 ns** (`0.10 * period`) in the SDC. In SPI mo
 | `07_antenna.sh` | Antenna | **Informational only**: OpenROAD `check_antennas` on global route; CP8D tech LEF has no foundry ANTENNA rules — not signoff |
 | `08_rcx.sh` | RCX | SPEF (and SDF reference) from routed DB |
 | `09_sta.sh` | STA | OpenSTA at **min/typ/max** corners, recovery/removal, writes corner SDFs |
-| `10_postlayout_sim.sh` | Post-layout sim | Zero-delay + SDF-annotated min/max (if SDFs present) |
+| `10_postlayout_sim.sh` | Post-layout sim | Zero-delay + SDF-annotated min/max at 10 MHz; log verifies cell timing |
 | `11_gds.sh` | GDS/CDL | def2gds.py + OpenROAD `write_cdl` + chip assembly |
 | `12_drc.sh` | DRC | KLayout SCL DRC deck |
 | `13_lvs.sh` | LVS | KLayout SCL LVS deck |
@@ -206,6 +206,7 @@ Docker-based OpenROAD stages mount the project and PDK at the same absolute path
 - **XOR300 excluded** from ABC mapping (`tools/make_abc_lib.py`) to avoid the known CP8D 2-metal DRT pin-access issue. Verify with `grep -c '^ *XOR300 ' syn/morph_top_native.v` (expected 0).
 - **OpenROAD GDS**: this OpenROAD build lacks `write_gds`; use PDK `def2gds.py` via KLayout.
 - **OpenROAD CDL**: `write_cdl -masters ...` requires relative paths from the project root (absolute paths with spaces break argument parsing). Masters: `pnr/core_iolib_cp8d.cdl` (copied from PDK).
+- **Post-layout SDF sim**: `scripts/10_postlayout_sim.sh` compiles with `-gspecify` and runs `vvp ... -sdf-verbose`. The testbench drives SCLK at 100 ns (10 MHz) and the step fails unless the log shows the SDF design/timescale and a nonzero measured MISO clock-to-out delay. Current min/max SDF runs measure **6.0 ns / 15.0 ns** over 94 transitions and also pass all functional vectors.
 - **STA**: OpenSTA 3.1.0 runs natively; pass `STA_NETLIST=...` to override the default netlist selection. `report_*` commands print to stdout, so `tcl/sta.tcl` uses `> reports/...` redirection; `09_sta.sh` fails on negative slack/TNS.
 - **IPSH00 pad handling (2026-12-04 audit)**: Corrected IPSH00 OUT1 tap coordinates in `tools/build_chip.py` (OUT1 M2 bar center x=224.15 µm in pad cell). `tools/patch_pad_cdl.py` adds a documented isolated-nwell diode compensation to a patched copy of PDK pad CDL (`padframe/io_pad_cp8d.cdl`, original PDK untouched); `scripts/11_gds.sh` applies it. Full-chip LVS PASS in workspace rebuild; SCL confirmation of IPSH00 cell views still required.
 - **Input pad fix (tapeout review)**: SCLK and RESET_N use `IPSH00` (Schmitt trigger) instead of `SPAD00` to prevent double-clocking on slow/noisy edges. **Do not revert to SPAD00.** See `reports/scl_pdk_issues.md`.

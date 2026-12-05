@@ -64,7 +64,7 @@ project morph/
 | Antenna | `bash scripts/07_antenna.sh` | PASS â€” 0 net / 0 pin violations |
 | RCX | `bash scripts/08_rcx.sh` | PASS |
 | STA | `bash scripts/09_sta.sh` | PASS â€” setup@max WNS 35.05 ns, hold@min WNS 0.57 ns, TNS 0.00/0.00 |
-| Post-layout sim | `bash scripts/10_postlayout_sim.sh` | PASS (14 arithmetic vectors + 6 edge cases) |
+| Post-layout sim | `bash scripts/10_postlayout_sim.sh` | PASS — zero-delay + SDF min/max at 10 MHz (MISO clock-to-out 6.0/15.0 ns) |
 | GDS/CDL | `bash scripts/11_gds.sh` | PASS |
 | DRC | `bash scripts/12_drc.sh` | PASS â€” 0 violations |
 | LVS | `bash scripts/13_lvs.sh` | PASS â€” `Netlists match`, no waiver |
@@ -132,7 +132,7 @@ view fixed it, while the full patched Liberty remains available for P&R/CTS.
   the SCL-provided rule deck for foundry signoff).
 - KLayout DRC: 0 violations. KLayout LVS: PASS / `Netlists match`, no waiver.
 - STA: setup@max WNS 35.05 ns, hold@min WNS 0.57 ns, TNS 0.00/0.00 ns.
-- Post-layout gate sim: PASS (14 arithmetic vectors + 6 edge cases).
+- Post-layout gate sim: PASS — zero-delay plus SDF-annotated min/max at 10 MHz; measured MISO clock-to-out 6.0 ns (min) / 15.0 ns (max).
 - Routed core area: 1,974,136 ÂµmÂ² at 51 % utilization.
 
 ## 7. Risks and mitigations

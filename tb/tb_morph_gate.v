@@ -32,10 +32,13 @@ module tb_morph_gate;
             rx = 8'h00;
             for (bit_index = 7; bit_index >= 0; bit_index = bit_index - 1) begin
                 MOSI = tx[bit_index];
-                #5 SCLK = 1'b1;
-                #1 rx[bit_index] = MISO;
-                #4 SCLK = 1'b0;
-                #5;
+                // 10 MHz SPI clock: 100 ns period, 50 ns high/low.
+                // Sample MISO in the middle of the high phase so post-layout
+                // clock-to-out and pad delays have time to settle.
+                #25 SCLK = 1'b1;
+                #25 rx[bit_index] = MISO;
+                #25 SCLK = 1'b0;
+                #25;
             end
         end
     endtask
@@ -46,12 +49,12 @@ module tb_morph_gate;
         reg [7:0] unused;
         begin
             CS_N = 1'b0;
-            #2;
+            #50;
             spi_transfer_byte(8'h02, unused);
             spi_transfer_byte(reg_address, unused);
             spi_transfer_byte(value, unused);
             CS_N = 1'b1;
-            #2;
+            #50;
         end
     endtask
 
@@ -61,12 +64,12 @@ module tb_morph_gate;
         reg [7:0] unused;
         begin
             CS_N = 1'b0;
-            #2;
+            #50;
             spi_transfer_byte(8'h03, unused);
             spi_transfer_byte(reg_address, unused);
             spi_transfer_byte(8'h00, value);
             CS_N = 1'b1;
-            #2;
+            #50;
         end
     endtask
 
@@ -78,12 +81,12 @@ module tb_morph_gate;
         reg [7:0] unused;
         begin
             CS_N = 1'b0;
-            #2;
+            #50;
             spi_transfer_byte(opcode, unused);
             spi_transfer_byte(reg_address, unused);
             spi_transfer_byte(value, unused);
             CS_N = 1'b1;
-            #2;
+            #50;
         end
     endtask
 
@@ -96,17 +99,18 @@ module tb_morph_gate;
         reg [7:0] unused;
         begin
             CS_N = 1'b0;
-            #2;
+            #50;
             spi_transfer_byte(8'h02, unused);
             spi_transfer_byte(reg_address, unused);
             for (bit_index = 7; bit_index >= 1; bit_index = bit_index - 1) begin
                 MOSI = value[bit_index];
-                #5 SCLK = 1'b1;
-                #5 SCLK = 1'b0;
-                #5;
+                // Same 10 MHz (100 ns period) SPI clock as spi_transfer_byte.
+                #25 SCLK = 1'b1;
+                #50 SCLK = 1'b0;
+                #25;
             end
             CS_N = 1'b1;
-            #2;
+            #50;
         end
     endtask
 
@@ -183,9 +187,41 @@ module tb_morph_gate;
     reg [7:0] status;
     reg [31:0] result_value;
 
+`ifdef SDF_ANNOTATE
+    // Measure the MISO clock-to-out delay while read data is being shifted.
+    // Zero-delay simulation shows 0 ps; an annotated SDF run must show a
+    // nonzero delay, which proves the SDF was actually applied.
+    time sdf_last_sclk_fall;
+    time sdf_max_miso_delay;
+    integer sdf_miso_transitions;
+    reg sdf_timing_seen;
+
+    initial begin
+        sdf_last_sclk_fall = 0;
+        sdf_max_miso_delay = 0;
+        sdf_miso_transitions = 0;
+        sdf_timing_seen = 1'b0;
+    end
+
+    always @(negedge SCLK)
+        sdf_last_sclk_fall = $time;
+
+    always @(MISO) begin
+        if (dut.read_active) begin
+            sdf_miso_transitions = sdf_miso_transitions + 1;
+            if (($time - sdf_last_sclk_fall) > sdf_max_miso_delay)
+                sdf_max_miso_delay = $time - sdf_last_sclk_fall;
+            if (($time - sdf_last_sclk_fall) > 0)
+                sdf_timing_seen = 1'b1;
+        end
+    end
+`endif
+
     initial begin
 `ifdef SDF_ANNOTATE
+        $display("SDF: annotating %0s into tb_morph_gate.dut", `SDF_FILE);
         $sdf_annotate(`SDF_FILE, dut);
+        $display("SDF: annotation request completed");
 `endif
         SCLK = 1'b0;
         CS_N = 1'b1;
@@ -195,8 +231,11 @@ module tb_morph_gate;
         test_count = 0;
         edge_count = 0;
 
-        #20 RESET_N = 1'b1;
-        #10;
+        // Reset and CS_N gaps are scaled for the 10 MHz clock. A 2 ns CS_N
+        // high pulse is shorter than the post-layout gate delay in
+        // spi_reset_n, so the parser would not reset between transactions.
+        #100 RESET_N = 1'b1;
+        #100;
 
         clear_accumulator;
         run_and_check(8'h80, 8'hF8, 8'h80, 8'hF8, 32'h00000800);
@@ -311,9 +350,9 @@ module tb_morph_gate;
         load_operands(8'h01, 8'h01, 8'h01, 8'h01);
         spi_write(8'h00, 8'h01);
         RESET_N = 1'b0;
-        #10;
+        #100;
         RESET_N = 1'b1;
-        #10;
+        #100;
         spi_read(8'h01, status);
         read_accumulator(result_value);
         edge_count = edge_count + 1;
@@ -323,6 +362,16 @@ module tb_morph_gate;
         end else begin
             $display("PASS: gate edge %0d reset aborts in-flight MAC", edge_count);
         end
+
+`ifdef SDF_ANNOTATE
+        if (!sdf_timing_seen || (sdf_max_miso_delay == 0)) begin
+            $display("FAIL: SDF annotation produced no measurable MISO clock-to-out delay");
+            errors = errors + 1;
+        end else begin
+            $display("PASS: SDF timing observed: max MISO clock-to-out = %0t ps over %0d transitions",
+                     sdf_max_miso_delay, sdf_miso_transitions);
+        end
+`endif
 
         if (errors == 0) begin
             $display("PASS: MORPH gate-level test (%0d arithmetic vectors, %0d edge cases)",
