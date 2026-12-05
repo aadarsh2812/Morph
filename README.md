@@ -101,11 +101,11 @@ The previous working 4×4 mm flow is preserved at
 
 ## Viewing the final layout and ID marks
 
-The deliverable GDS is `deliverables/gds/OS0001_MORPH_TOP_04122026_V0.gds`
+The deliverable GDS is `deliverables/gds/OS0001_MORPH_05122026_V0.gds`
 (top cell `OS0001`, 3000×3000 µm). Open it with:
 
 ```bash
-klayout deliverables/gds/OS0001_MORPH_TOP_04122026_V0.gds
+klayout deliverables/gds/OS0001_MORPH_05122026_V0.gds
 ```
 
 The SCL logo and Silicon number follow the SCL tapeout rule: the Silicon-number

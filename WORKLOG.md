@@ -4,7 +4,7 @@
 
 ### Completed
 - Cleanup pass: removed untracked intermediate artifacts (deliverables GDS copies, PDK CDL copies, LVS/DRC databases, padframe/pnr intermediates) so the tree is clean for handoff.
-- Deliverable filenames now use capital letters: final GDS `OS0001_MORPH_TOP_04122026_V0.gds`, DRC `OS0001_MORPH_TOP_04122026_V0_drc.txt`, MD5 `OS0001_MORPH_TOP_04122026_V0.md5` (design token `morph_top` -> `MORPH_TOP`, version `v0` -> `V0`). `scripts/15_submit.sh`, `scripts/18_tapeout_audit.sh` and `tools/tapeout_audit.py` updated accordingly.
+- Deliverable filenames now use capital letters: final GDS `OS0001_MORPH_05122026_V0.gds`, DRC `OS0001_MORPH_05122026_V0_drc.txt`, MD5 `OS0001_MORPH_05122026_V0.md5` (design token `morph_top` -> `MORPH_TOP`, version `v0` -> `V0`). `scripts/15_submit.sh`, `scripts/18_tapeout_audit.sh` and `tools/tapeout_audit.py` updated accordingly.
 - Full signoff flow re-run with the original pad names kept (`SPAD00`/`ASPAD00` unused pads tied to GROUND via top-level M2 strap; CDL uses original pad cells). Steps 11-13, 15, 18 all green: GDS assemble+verify PASS, DRC 0 violations, LVS PASS (`Congratulations! Netlists match`), audit PASS, final GDS MD5 `e55665f8560c4fb3ad6dc50519f39cd1`.
 - Post-layout SDF sim re-run at 10 MHz (SCLK 100 ns period, 50 ns high/low, mid-high sampling) with `-gspecify` and `vvp -sdf-verbose`; SDF annotation applied; min/max MISO clock-to-out 6.0/15.0 ns over 94 transitions; gate tests PASS.
 

@@ -8,7 +8,7 @@ Run through KLayout's embedded Python:
 Optional environment variables enable the naming checks that need the
 foundry-issued Silicon number:
 
-    SILICON_NO=OS0001 DESIGN_NAME=MORPH_TOP DATE=04122026 VERSION=V0 \
+    SILICON_NO=OS0001 DESIGN_NAME=MORPH DATE=05122026 VERSION=V0 \
         klayout -b -zz -r tools/tapeout_audit.py
 """
 from __future__ import annotations
