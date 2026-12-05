@@ -1,8 +1,0 @@
-OpenROAD 41a51eaf4ca2171c92ff38afb91eb37bbd3f36da 
-This program is licensed under   ok: log: /home/gold/project morph/log/04_pdn.log
-  ok: odb: /home/gold/project morph/pnr/morph_top_pdn.odb
-  ok: def: /home/gold/project morph/pnr/morph_top_pdn.def
- <- inverted SCLK on net _0017_
-STAGE_INFO read_sdc: /home/gold/project morph/sdc/morph_top.sdc
-[INFO PDN-0001] Inserting grid: Core_1
-STAGE_OK pdn
