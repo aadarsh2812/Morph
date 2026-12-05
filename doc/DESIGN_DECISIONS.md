@@ -74,13 +74,14 @@ Leaving the unused inputs floating would let them sit at an undefined level.
 **Decision.** Keep the full frame and all pad cells. Keep the frame `PADn` /
 `PADn_OUT` labels in the GDS, and tie the unused pad/core nets to `GROUND` in
 the chip CDL. SCLK/RESET_N use `IPSH00` (Schmitt), CS_N/MOSI use `SPAD00`, and
-MISO uses `OTPD01`. The raw PDK pad CDL is included unchanged; the only LVS
-exception is the PDK's own IPSH00 cell-view mismatch.
+MISO uses `OTPD01`. The project CDL copy includes the documented IPSH00
+isolated-well/substrate-diode compensation; the original PDK cell view is not
+modified.
 
 **Outcome.** `tools/padmap.py` defines all 28 slots; GDS verification reports
 28 pads + logo with all five assignments correct. `padframe/unused_pad_ties.txt`
-lists the 19 grounded pads. KLayout LVS reports `WAIVED:IPSH00` — only the PDK
-IPSH00 subcircuit fails to compare; everything else matches. DRC is 0.
+lists the 19 grounded pads. KLayout LVS is PASS / `Netlists match` with no
+waiver. DRC is 0.
 
 ## Additional post-audit correction — ABC multi-output cells
 

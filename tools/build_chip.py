@@ -348,16 +348,19 @@ def main() -> int:
 
         # ------------------------------------------------------------------
         # Place the SCL logo + Silicon-number block at the bottom-left corner
-        # of the die (SCL tapeout rule: silicon number at bottom-left).
+        # of the die (SCL tapeout rule: silicon number block at bottom-left).
         # TRANSLATION ONLY: both marks keep their exact 1:1 designed geometry
         # and relative arrangement.
         #   silicon 270x60 um at rel (0,0), SCL logo 50x65 um at rel (225,60)
         #   => combined footprint 275x125 um
-        # At (10,10) with 10 um margin from die origin (0,0).  Override with
+        # The die edge has a ~48 um frame metal band.  (10,10) put the digits
+        # on that band, so the block is moved to the first clear bottom-left
+        # pocket at (60,150): 60 um from the left frame edge, 150 um above the
+        # bottom edge, clear of the bottom pad row and core.  Override with
         # MORPH_MARK_X_UM / MORPH_MARK_Y_UM if the die floorplan changes.
         # ------------------------------------------------------------------
-        mark_tx = float(os.environ.get("MORPH_MARK_X_UM", "10"))
-        mark_ty = float(os.environ.get("MORPH_MARK_Y_UM", "10"))
+        mark_tx = float(os.environ.get("MORPH_MARK_X_UM", "60"))
+        mark_ty = float(os.environ.get("MORPH_MARK_Y_UM", "150"))
         mark_vec = pya.Vector(round(mark_tx / dbu), round(mark_ty / dbu))
 
         # The SCL logo is shipped inside the frame GDS; translate its instance

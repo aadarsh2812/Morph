@@ -6,7 +6,7 @@
 | `SPEC.md` | `morph_top` specification: ports, 3-byte SPI protocol, register map, MAC datapath, reset domains, clocking, verification results. |
 | `PADPLAN_3MM.md` | (see `../padframe/PADPLAN_3MM.md`) 3 mm / 28-slot pad plan: frame geometry, five-slot assignment, unused pads tied to `GROUND`, top-level wiring, generated artifacts. |
 | `DESIGN_DECISIONS.md` | The five design decisions (negedge clock, async resets, no memory pass, density 0.50, grounded unused pads) and the ABC multi-output correction. |
-| `TAPEOUT_AUDIT.md` | echiphub/SCL Section 3b/3III compliance audit: origin, grid, DRC/LVS, Silicon-number naming, pad change and the documented IPSH00 PDK waiver. |
+| `TAPEOUT_AUDIT.md` | echiphub/SCL Section 3b/3III compliance audit: origin, grid, DRC/LVS (PASS, no waiver), Silicon-number naming and bottom-left placement, pad change. |
 | `Readme_0.8u_digital.txt` | PDK-supplied digital flow notes. |
 | `Reference Document for SCL's Digital Open Souce PDK (0.8um CMOS Process).pdf` | PDK reference manual. |
 

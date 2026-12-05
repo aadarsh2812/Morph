@@ -63,11 +63,11 @@ project morph/
 | Routing | `bash scripts/07_routing.sh` | PASS â€” OpenROAD DRT 0 violations |
 | Antenna | `bash scripts/07_antenna.sh` | PASS â€” 0 net / 0 pin violations |
 | RCX | `bash scripts/08_rcx.sh` | PASS |
-| STA | `bash scripts/09_sta.sh` | PASS â€” WNS 45.61/1.19 ns, TNS 0.00/0.00 |
+| STA | `bash scripts/09_sta.sh` | PASS â€” setup@max WNS 35.05 ns, hold@min WNS 0.57 ns, TNS 0.00/0.00 |
 | Post-layout sim | `bash scripts/10_postlayout_sim.sh` | PASS (14 arithmetic vectors + 6 edge cases) |
 | GDS/CDL | `bash scripts/11_gds.sh` | PASS |
 | DRC | `bash scripts/12_drc.sh` | PASS â€” 0 violations |
-| LVS | `bash scripts/13_lvs.sh` | WAIVED â€” `IPSH00` only (documented PDK issue) |
+| LVS | `bash scripts/13_lvs.sh` | PASS â€” `Netlists match`, no waiver |
 | Reports | `bash scripts/14_reports.sh` | PASS |
 | Submit | `bash scripts/15_submit.sh` | PASS |
 | Pictures | `bash scripts/16_pictures.sh` | available |
@@ -126,12 +126,12 @@ view fixed it, while the full patched Liberty remains available for P&R/CTS.
 - Padframe: B1 `CS_N` â†’ `SPAD00`, B3 `RESET_N` â†’ `IPSH00`, B5 `SCLK` â†’ `IPSH00`,
   R1 `MOSI` â†’ `SPAD00`, R4 `MISO` â†’ `OTPD01`; 4 power pads; 19 unused signal pads
   tied to `GROUND` in the chip CDL (frame labels retained). The chip CDL uses the
-  raw PDK pad CDL; no pad-CDL patch is applied.
-- OpenROAD DRT: 0 violations. Antenna: 0 net / 0 pin (generic limits only â€” not
-  a foundry signoff check).
-- KLayout DRC: 0 violations. KLayout LVS: `WAIVED:IPSH00` (only the PDK IPSH00
-  cell fails to compare; all other subcircuits match).
-- STA: WNS setup/hold 45.61/1.19 ns, TNS 0.00/0.00 ns.
+  PDK pad CDL plus the documented IPSH00 isolated-well/substrate-diode
+  compensation; the original PDK file is not modified.
+- OpenROAD DRT: 0 violations. Antenna: 0 net / 0 pin (generic limits only — use
+  the SCL-provided rule deck for foundry signoff).
+- KLayout DRC: 0 violations. KLayout LVS: PASS / `Netlists match`, no waiver.
+- STA: setup@max WNS 35.05 ns, hold@min WNS 0.57 ns, TNS 0.00/0.00 ns.
 - Post-layout gate sim: PASS (14 arithmetic vectors + 6 edge cases).
 - Routed core area: 1,974,136 ÂµmÂ² at 51 % utilization.
 

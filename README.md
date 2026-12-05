@@ -101,29 +101,31 @@ The previous working 4×4 mm flow is preserved at
 
 ## Viewing the final layout and ID marks
 
-The deliverable GDS is `deliverables/OS0001_morph_top_04122026_v0.gds`
+The deliverable GDS is `deliverables/gds/OS0001_morph_top_04122026_v0.gds`
 (top cell `OS0001`, 3000×3000 µm). Open it with:
 
 ```bash
-klayout deliverables/OS0001_morph_top_04122026_v0.gds
+klayout deliverables/gds/OS0001_morph_top_04122026_v0.gds
 ```
 
-The SCL logo and Silicon number sit in the clear top-left area of the die. They
-were moved there from the bottom-left corner at the user's request (translation
-only, no scaling). Their locations:
+The SCL logo and Silicon number follow the SCL tapeout rule: the Silicon-number
+block is placed in the **bottom-left** corner of the die, with all characters
+enclosed by its outer boundary. The die edge has a ~48 µm frame metal band, so
+the marks are placed in the first clear bottom-left pocket rather than at
+`(10,10)` (translation only, no scaling). Their locations:
 
-- SCL logo: x = 743..793 µm, y = 2621..2686 µm
-- Silicon block: x = 518..788 µm, y = 2561..2621 µm
+- Silicon block: x = 60..330 µm, y = 150..210 µm
+- SCL logo: x = 285..335 µm, y = 210..275 µm
 
-Combined footprint is 275×125 µm at `(518,2561)`, with about 9 µm clearance to
-the top-pad metal and to the core metal above-edge.
+Combined footprint is 275×125 µm at `(60,150)`, clear of the frame edge metal,
+bottom pad row and core.
 
 In KLayout, select `OS_SCL_logo$1` or `SILICON_BLOCK_OS0001` in the cell tree
 and use **Show As New Top** for an isolated view, or zoom to the coordinates
 above. Pre-rendered high-resolution zooms are in `pictures/`:
 `morph_top_logo_zoom.png`, `morph_top_silicon_zoom.png`, `morph_top_id_zoom.png`.
-`morph_top_marks_placement.png` shows the marks in context relative to the top
-pads and core.
+`morph_top_marks_placement.png` shows the marks in context relative to the
+bottom pads and core.
 
 The pad library repeats each mark on layers 1..11 and also draws full-cell
 boundary boxes on layers 28 and 999, so a default all-layers render looks like

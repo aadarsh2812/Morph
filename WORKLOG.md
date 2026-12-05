@@ -1,5 +1,14 @@
 ﻿# WORKLOG
 
+## 2026-12-05 — Silicon/logo moved to clear bottom-left SCL pocket
+
+### Completed
+- Followed the SCL tapeout rule that the Silicon-number block belongs in the **bottom-left** of the die with all characters enclosed by its outer boundary.
+- Moved the Silicon block + SCL logo out of the die-edge frame metal band. The old `(10,10)` placement put the digits on the first ~48 µm of edge/frame metal and merged them with the frame; the new origin is `(60,150)` µm.
+- New placement: Silicon block `(60,150)..(330,210)`, SCL logo `(285,210)..(335,275)`. Combined 275×125 µm footprint is clear of the frame edge band, the bottom pad row and the core.
+- `tools/build_chip.py` defaults updated to `MORPH_MARK_X_UM=60`, `MORPH_MARK_Y_UM=150`; comments and `README.md`, `doc/TAPEOUT_AUDIT.md`, and `scripts/16_pictures.sh` zoom windows updated from the stale top-left coordinates to the current bottom-left placement.
+- Rebuilt the chip GDS/CDL and refreshed DRC/LVS/audit/pictures after the move.
+
 ## 2026-12-03 â€” SCL logo + Silicon block moved to the requested top-left box
 
 ### Completed
