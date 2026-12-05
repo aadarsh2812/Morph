@@ -91,7 +91,7 @@ Verification results from the current run:
 Remaining actions before upload:
 
 1. Fill and sign the **Design Tapeout Submission Form** on the echiphub dashboard.
-2. Confirm the final Silicon number (`OS0001`), submission date (`04-12-2026`), PDK version string, and DRC deck revision with SCL/NIELIT.
+2. Confirm the submission date (`04-12-2026`), PDK version string, and DRC deck revision with SCL/NIELIT. The Silicon number `OS0001` is confirmed by the designer and is already used for the top cell and all deliverable filenames.
 3. Upload the final GDS, DRC report, MD5 checksum report and signed form.
 
 Final deliverable names:

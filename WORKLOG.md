@@ -1,5 +1,10 @@
 ﻿# WORKLOG
 
+## 2026-12-05 — Silicon number OS0001 confirmed
+
+- The designer confirmed `OS0001` as the issued Silicon number for this tapeout. It is not pending or unverified.
+- The final top cell, chip CDL subcircuit, and deliverable filenames use `OS0001` exactly.
+
 ## 2026-12-05 — Silicon/logo moved to clear bottom-left SCL pocket
 
 ### Completed
@@ -58,7 +63,7 @@
 ### Notes
 - The chip CDL now includes the raw PDK pad CDL; do not reintroduce `io_pad_cp8d_patched.cdl`.
 - Grid audit after the pad change: chip top-cell 41/140 off-grid points (all inherited from PDK frame labels/shapes); nested PDK cells 396/38441; custom core 0/34180.
-- Final tapeout naming is still deferred until the Silicon number and Silicon-number GDS block are issued.
+- Final tapeout naming is still deferred until the Silicon number and Silicon-number GDS block are issued. *(Superseded: `OS0001` confirmed and applied on 2026-12-05.)*
 
 ## 2026-11-30 â€” 3Ã—3 mm pad-frame conversion, extra verification, final signoff and tapeout audit
 
@@ -76,7 +81,7 @@
 - Updated documentation to describe the 3 mm frame and the current measured results.
 - Expanded both testbenches beyond the original six arithmetic vectors: `tb_morph_stress.v` and `tb_morph_gate.v` now run **14 arithmetic vectors** (zeros, one-lane disable, exact cancellation, signed weight limit, `-1` weight, ignored upper weight nibble, alternating-sign patterns, opposing large products). The gate-level TB also runs **6 interface-only edge cases** (invalid read, accumulator retention across START, invalid CONTROL value, invalid opcode, incomplete seven-bit write, async reset aborting an in-flight MAC). Both RTL and post-layout sims pass.
 - Re-ran the complete ordered flow `00..14` plus `16_pictures.sh` after the testbench expansion; all stages passed again and `deliverables/` was refreshed. `17_padframe.sh` was intentionally not run because it overwrites the final assembled chip GDS/CDL.
-- Added `tools/tapeout_audit.py` and `scripts/18_tapeout_audit.sh` to check the pasted echiphub/SCL Section 3b/3III guidelines. Current GDS passes origin/window, local DRC/LVS and PDK-integrity checks. Top-cell/filename/DRC-report naming and MD5 report remain pending until the Silicon number and its GDS block are issued. Full findings are in `doc/TAPEOUT_AUDIT.md`.
+- Added `tools/tapeout_audit.py` and `scripts/18_tapeout_audit.sh` to check the pasted echiphub/SCL Section 3b/3III guidelines. Current GDS passes origin/window, local DRC/LVS and PDK-integrity checks. Top-cell/filename/DRC-report naming and MD5 report remain pending until the Silicon number and its GDS block are issued. Full findings are in `doc/TAPEOUT_AUDIT.md`. *(Superseded: `OS0001` confirmed; naming and MD5 are applied in the current deliverables.)*
 - Confirmed (at this point) that the isolated-well change was only in the generated LVS pad-CDL copy; the PDK I/O CDL and all library GDS cells are untouched. **Superseded by the later `SPAD00` pad change**, which retired the patch entirely (see the entry above).
 
 ### Notes
@@ -173,6 +178,6 @@
 ### Still required (NOT READY)
 - Complete clean rerun (00..15,17 as applicable) on same source revision; regenerate all deliverables from same run.
 - Rerun DRC, STA (all corners), recovery/removal, and SDF-annotated sims; confirm recovery/removal reports non-empty.
-- Confirm OS0001 authenticity/issued ID with SCL (UNVERIFIED).
+- Silicon number `OS0001` confirmed by the designer as the issued number (top cell and filenames already use it).
 - Confirm logo placement with SCL (EXTERNAL CONFIRMATION).
 - Obtain SCL confirmation for IPSH00 cell-view compensation and antenna/off-grid/logo rules.
