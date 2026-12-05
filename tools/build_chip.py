@@ -313,8 +313,8 @@ def main() -> int:
     # Final naming per SCL tapeout audit:
     #   top cell = SILICON_NO (e.g. OS0001)
     #   GDS filename = <SILICON>_<DESIGN>_<DDMMYYYY>_<VERSION>.gds
-    # Final GDS filename target: OS0001_morph_top_30112026_v0.gds
-    # Final DRC report name:    OS0001_morph_top_30112026_v0_drc.txt
+    # Final GDS filename target: OS0001_MORPH_TOP_30112026_V0.gds
+    # Final DRC report name:    OS0001_MORPH_TOP_30112026_V0_drc.txt
     # ------------------------------------------------------------------
     silicon_gds = Path(os.environ.get("MORPH_SILICON_GDS", str(ROOT / "src" / "OS0001.gds")))
     silicon_no = os.environ.get("SILICON_NO", "OS0001").strip() or "OS0001"

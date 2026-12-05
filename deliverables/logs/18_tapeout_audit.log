@@ -1,9 +1,9 @@
 == echiphub/SCL tapeout guideline audit ==
-GDS       : /home/gold/project morph/deliverables/gds/OS0001_morph_top_04122026_v0.gds
+GDS       : /home/gold/project morph/deliverables/gds/OS0001_MORPH_TOP_04122026_V0.gds
 top cell  : OS0001
 dbu       : 0.001 um
 bbox um   : (0, 0) .. (3000, 3000)
-MD5       : 554bb59ea950742b7b6dc2687d0407f3  OS0001_morph_top_04122026_v0.gds
+MD5       : da7617768a3ba2771974463eb5a25925  OS0001_MORPH_TOP_04122026_V0.gds
 grid 0.005 um: top-cell 10/151 off-grid, nested cells 1836/42290 off-grid
   NOTE: top-cell off-grid points are inherited from the PDK frame text/shapes; custom routing is checked by DRC.
 DRC report : /home/gold/project morph/reports/morph_top_drc.lyrdb — 0 violation(s)

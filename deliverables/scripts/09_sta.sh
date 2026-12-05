@@ -72,12 +72,28 @@ awk -v s="$wns_setup_max" -v h="$wns_hold_min" -v ts="$tns_setup_max" -v th="$tn
 summary_lines+=("")
 summary_lines+=("STA passed at signoff corners (hold=min, setup=max)")
 
+async_rpt_status() {
+    local rpt="$1"
+    local corner="$2"
+    morph_require_file "$rpt"
+    if grep -q "^ERROR:" "$rpt"; then
+        die "STA async recovery/removal check failed at $corner corner (see $rpt)"
+    fi
+    if grep -q "^No paths found\." "$rpt"; then
+        printf "No paths found"
+    else
+        printf "checked"
+    fi
+}
+
 for corner in min typ max; do
     wns_setup=$(awk '{print $NF}' "$REPORT_DIR/sta_wns_setup_${corner}.rpt")
     wns_hold=$(awk '{print $NF}' "$REPORT_DIR/sta_wns_hold_${corner}.rpt")
     tns_setup=$(awk '{print $NF}' "$REPORT_DIR/sta_tns_setup_${corner}.rpt")
     tns_hold=$(awk '{print $NF}' "$REPORT_DIR/sta_tns_hold_${corner}.rpt")
-    summary_lines+=("  $corner: setup WNS=$wns_setup  hold WNS=$wns_hold")
+    rec_status=$(async_rpt_status "$REPORT_DIR/sta_recovery_${corner}.rpt" "$corner")
+    rem_status=$(async_rpt_status "$REPORT_DIR/sta_removal_${corner}.rpt" "$corner")
+    summary_lines+=("  $corner: setup WNS=$wns_setup  hold WNS=$wns_hold  async(rec=$rec_status, rem=$rem_status)")
 done
 
 {
@@ -95,6 +111,8 @@ cp "$REPORT_DIR/sta_tns_setup_max.rpt" "$REPORT_DIR/sta_tns_setup.rpt" 2>/dev/nu
 cp "$REPORT_DIR/sta_tns_hold_min.rpt" "$REPORT_DIR/sta_tns_hold.rpt"  2>/dev/null || true
 cp "$REPORT_DIR/sta_setup_max.rpt"     "$REPORT_DIR/sta_setup.rpt"     2>/dev/null || true
 cp "$REPORT_DIR/sta_hold_min.rpt"      "$REPORT_DIR/sta_hold.rpt"      2>/dev/null || true
+cp "$REPORT_DIR/sta_recovery_max.rpt"  "$REPORT_DIR/sta_recovery.rpt"  2>/dev/null || true
+cp "$REPORT_DIR/sta_removal_min.rpt"   "$REPORT_DIR/sta_removal.rpt"   2>/dev/null || true
 
 # Worst / best-case SDC scenarios can be run by overriding SDC_FILE before
 # invoking this script (env.sh honours a pre-set SDC_FILE):

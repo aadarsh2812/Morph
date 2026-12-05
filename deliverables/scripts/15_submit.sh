@@ -5,9 +5,9 @@ set -euo pipefail
 
 echo "== Step 15: Archive deliverables =="
 
-DESIGN="${DESIGN_NAME:-morph_top}"
+DESIGN="${DESIGN_NAME:-MORPH_TOP}"
 DATE_STR="${DATE:-04122026}"
-VER="${VERSION:-v0}"
+VER="${VERSION:-V0}"
 SILICON="${SILICON_NO:-OS0001}"
 FINAL_BASE="${SILICON}_${DESIGN}_${DATE_STR}_${VER}"
 

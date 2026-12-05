@@ -5,7 +5,7 @@ Date: 2026-12-05
 Scope: the pasted `PROCEDURE FOR TAPE OUT OF DESIGN IN SCL ... THROUGH
 echiphub.in`, especially Section 3b (basic design guidelines) and Section 3III
 (design verification guidelines). The checked GDS is the final Silicon-named
-deliverable `deliverables/gds/OS0001_morph_top_04122026_v0.gds`, the 3×3 mm
+deliverable `deliverables/gds/OS0001_MORPH_TOP_04122026_V0.gds`, the 3×3 mm
 assembled chip with top cell `OS0001`.
 
 Run the repeatable check with:
@@ -33,9 +33,9 @@ SILICON_NO=OS0001 DESIGN_NAME=morph_top DATE=04122026 VERSION=v0 \
 | Clean DRC database | PASS | `log/12_drc.log`, `reports/morph_top_drc.lyrdb`: 0 violations |
 | LVS-clean design | PASS | `log/13_lvs.log` contains `Congratulations! Netlists match`; `reports/morph_top_lvs_status.txt` = `PASS`; no waiver |
 | Top cell name = exact Silicon number | PASS | Top cell is `OS0001` |
-| GDS filename `<Silicon>_<Design>_<ddmmyyyy>_<version>.gds` | PASS | `deliverables/gds/OS0001_morph_top_04122026_v0.gds` |
-| DRC report name `<Silicon>_<Design>_<ddmmyyyy>_<version>_drc.txt` | PASS | `deliverables/reports/OS0001_morph_top_04122026_v0_drc.txt`, 0 violations |
-| MD5 checksum report | PASS | `deliverables/reports/OS0001_morph_top_04122026_v0.md5`; GDS MD5 `a2e04c2127f98b1e56223da7ea4b467d` |
+| GDS filename `<Silicon>_<Design>_<ddmmyyyy>_<version>.gds` | PASS | `deliverables/gds/OS0001_MORPH_TOP_04122026_V0.gds` |
+| DRC report name `<Silicon>_<Design>_<ddmmyyyy>_<version>_drc.txt` | PASS | `deliverables/reports/OS0001_MORPH_TOP_04122026_V0_drc.txt`, 0 violations |
+| MD5 checksum report | PASS | `deliverables/reports/OS0001_MORPH_TOP_04122026_V0.md5`; GDS MD5 `a2e04c2127f98b1e56223da7ea4b467d` |
 | Silicon No. GDS block inserted unchanged | PASS | `src/OS0001.gds` inserted as subcell `SILICON_BLOCK_OS0001`; top cell renamed `OS0001`; block and SCL logo translated (no scaling, no geometry edit) to the clear bottom-left area at `(60,150)` µm, following the SCL bottom-left placement rule and clearing the ~48 µm frame metal band |
 | Signed Design Tapeout Submission Form | NOT STARTED | Must be filled on the echiphub dashboard |
 
@@ -97,9 +97,9 @@ Remaining actions before upload:
 Final deliverable names:
 
 ```text
-OS0001_morph_top_04122026_v0.gds
-OS0001_morph_top_04122026_v0_drc.txt
-OS0001_morph_top_04122026_v0.md5
+OS0001_MORPH_TOP_04122026_V0.gds
+OS0001_MORPH_TOP_04122026_V0_drc.txt
+OS0001_MORPH_TOP_04122026_V0.md5
 ```
 
 ## 5. Pad change: IPSH00 on SCLK/RESET_N

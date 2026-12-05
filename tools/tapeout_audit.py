@@ -8,7 +8,7 @@ Run through KLayout's embedded Python:
 Optional environment variables enable the naming checks that need the
 foundry-issued Silicon number:
 
-    SILICON_NO=OS0001 DESIGN_NAME=morph DATE=30112026 VERSION=v0 \
+    SILICON_NO=OS0001 DESIGN_NAME=MORPH_TOP DATE=04122026 VERSION=V0 \
         klayout -b -zz -r tools/tapeout_audit.py
 """
 from __future__ import annotations
@@ -22,10 +22,10 @@ from pathlib import Path
 import pya
 
 ROOT = Path(__file__).resolve().parent.parent
-GDS = Path(os.environ.get("MORPH_GDS", str(ROOT / "padframe" / "morph_chip.gds")))
-DRC_RPT = Path(os.environ.get("MORPH_DRC_RPT", str(ROOT / "reports" / "morph_drc.lyrdb")))
+GDS = Path(os.environ.get("MORPH_GDS", str(ROOT / "padframe" / "morph_top_chip.gds")))
+DRC_RPT = Path(os.environ.get("MORPH_DRC_RPT", str(ROOT / "reports" / "morph_top_drc.lyrdb")))
 LVS_LOG = Path(os.environ.get("MORPH_LVS_LOG", str(ROOT / "log" / "13_lvs.log")))
-LVS_STATUS = Path(os.environ.get("MORPH_LVS_STATUS", str(ROOT / "reports" / "morph_lvs_status.txt")))
+LVS_STATUS = Path(os.environ.get("MORPH_LVS_STATUS", str(ROOT / "reports" / "morph_top_lvs_status.txt")))
 
 SILICON_NO = os.environ.get("SILICON_NO", "").strip()
 DESIGN_NAME = os.environ.get("DESIGN_NAME", "").strip()
@@ -38,6 +38,16 @@ errors: list[str] = []
 def fail(msg: str) -> None:
     errors.append(msg)
     print(f"FAIL: {msg}")
+
+
+def find_deliverable(gds_dir: Path, filename: str) -> tuple[Path | None, list[Path]]:
+    """Search GDS directory and standard deliverable output folders for a file."""
+    candidates = [
+        gds_dir / filename,
+        ROOT / "deliverables" / "reports" / filename,
+        ROOT / "deliverables" / "upload" / filename,
+    ]
+    return next((p for p in candidates if p.exists()), None), candidates
 
 
 def shape_points(shape):
@@ -128,12 +138,22 @@ def main() -> int:
             if GDS.name != expected:
                 fail(f"GDS filename is {GDS.name!r}, expected {expected!r}")
             drc_expected = expected[:-4] + "_drc.txt"
-            final_drc = GDS.parent / drc_expected
+            final_drc, drc_candidates = find_deliverable(GDS.parent, drc_expected)
             print(f"expected DRC report name: {drc_expected}")
-            if final_drc.exists():
-                print(f"final DRC report         : {final_drc}")
+            if final_drc is not None:
+                n_final = final_drc.read_text(errors="replace").count("<item>")
+                print(f"final DRC report         : {final_drc} ({n_final} violation(s))")
+                if n_final:
+                    fail(f"final DRC report has {n_final} violations: {final_drc}")
             elif GDS.name == expected:
-                fail(f"final DRC report missing: {final_drc}")
+                fail(f"final DRC report missing (checked {[str(p) for p in drc_candidates]})")
+
+            md5_expected = expected[:-4] + ".md5"
+            final_md5, md5_candidates = find_deliverable(GDS.parent, md5_expected)
+            if final_md5 is not None:
+                print(f"final MD5 report         : {final_md5}")
+            elif GDS.name == expected:
+                fail(f"final MD5 report missing (checked {[str(p) for p in md5_candidates]})")
     else:
         print("naming: PENDING — set SILICON_NO (and DESIGN_NAME/DATE/VERSION)")
 

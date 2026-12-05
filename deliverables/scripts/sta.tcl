@@ -42,6 +42,8 @@ puts "STAGE_INFO lib    : $liberty_file ($corner corner)"
 read_verilog $netlist
 read_liberty $liberty_file
 link_design morph_top
+set sta_recovery_removal_checks_enabled 1
+puts "STAGE_INFO sta_recovery_removal_checks_enabled: $sta_recovery_removal_checks_enabled"
 read_sdc $sdc_file
 
 set spef "pnr/morph_top.spef"
@@ -65,31 +67,27 @@ report_worst_slack -min > "$report_dir/sta_wns_hold_${corner}.rpt"
 report_tns -max > "$report_dir/sta_tns_setup_${corner}.rpt"
 report_tns -min > "$report_dir/sta_tns_hold_${corner}.rpt"
 
+proc report_async_checks {path_delay format out_file label} {
+    # Query OpenSTA's built-in "asynchronous" path group (recovery=max, removal=min).
+    set cmd [list report_checks -path_group asynchronous -path_delay $path_delay -format $format]
+    if {$out_file ne ""} {
+        lappend cmd > $out_file
+    }
+    if {[catch $cmd err]} {
+        if {$out_file ne ""} {
+            set fp [open $out_file w]
+            puts $fp "ERROR: report_checks -path_group asynchronous -path_delay $path_delay failed: $err"
+            close $fp
+        }
+        puts "STAGE_WARN $label failed: $err"
+    }
+}
+
 # Recovery/removal checks for async reset paths (RESET_N, spi_reset_n).
-# If the OpenSTA build does not support -recovery/-removal, record an explicit
-# error in the report (non-silent) and continue.
-if {[catch {report_checks -recovery -format full_clock_expanded > "$report_dir/sta_recovery_${corner}.rpt"} err]} {
-    set fp [open "$report_dir/sta_recovery_${corner}.rpt" w]
-    puts $fp "ERROR: report_checks -recovery not supported or failed: $err"
-    close $fp
-    puts "STAGE_WARN recovery check unavailable: $err"
-}
-if {[catch {report_checks -removal -format full_clock_expanded > "$report_dir/sta_removal_${corner}.rpt"} err]} {
-    set fp [open "$report_dir/sta_removal_${corner}.rpt" w]
-    puts $fp "ERROR: report_checks -removal not supported or failed: $err"
-    close $fp
-    puts "STAGE_WARN removal check unavailable: $err"
-}
-if {[catch {report_checks -recovery -format summary > "$report_dir/sta_recovery_summary_${corner}.rpt"} err]} {
-    set fp [open "$report_dir/sta_recovery_summary_${corner}.rpt" w]
-    puts $fp "ERROR: report_checks -recovery summary not supported or failed: $err"
-    close $fp
-}
-if {[catch {report_checks -removal -format summary > "$report_dir/sta_removal_summary_${corner}.rpt"} err]} {
-    set fp [open "$report_dir/sta_removal_summary_${corner}.rpt" w]
-    puts $fp "ERROR: report_checks -removal summary not supported or failed: $err"
-    close $fp
-}
+report_async_checks max full_clock_expanded "$report_dir/sta_recovery_${corner}.rpt" "recovery check"
+report_async_checks min full_clock_expanded "$report_dir/sta_removal_${corner}.rpt" "removal check"
+report_async_checks max summary "$report_dir/sta_recovery_summary_${corner}.rpt" "recovery summary"
+report_async_checks min summary "$report_dir/sta_removal_summary_${corner}.rpt" "removal summary"
 
 # Write SDF for post-layout simulation at this corner
 file mkdir pnr
@@ -101,9 +99,13 @@ report_worst_slack -max
 report_worst_slack -min
 report_tns -max
 report_tns -min
-puts "--- recovery/removal ---"
-if {[catch {report_checks -recovery -format summary} err]} { puts "STAGE_WARN recovery summary unavailable: $err" }
-if {[catch {report_checks -removal -format summary} err]} { puts "STAGE_WARN removal summary unavailable: $err" }
+puts "--- recovery/removal (asynchronous path group) ---"
+report_async_checks max summary "" "recovery summary"
+report_async_checks min summary "" "removal summary"
+puts "--- check_types (recovery/removal/min_pulse_width) ---"
+if {[catch {report_check_types -recovery -removal -min_pulse_width} err]} {
+    puts "STAGE_WARN report_check_types unavailable: $err"
+}
 
 puts "STAGE_OK sta"
 exit

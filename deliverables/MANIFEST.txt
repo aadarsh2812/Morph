@@ -1,5 +1,5 @@
 morph_top SCL CP8D deliverables
-Generated: 2026-12-05 04:26:35 UTC
+Generated: 2026-12-05 05:03:02 UTC
 
 Files:
 ./MANIFEST.txt
@@ -8,7 +8,7 @@ Files:
 ./cdl/io_pad_cp8d.cdl
 ./cdl/morph_top_chip.cdl
 ./cdl/morph_top_core.cdl
-./gds/OS0001_morph_top_04122026_v0.gds
+./gds/OS0001_MORPH_TOP_04122026_V0.gds
 ./logs/00_rtl_sim.log
 ./logs/01_synthesis.log
 ./logs/02_gate_sim.log
@@ -48,8 +48,8 @@ Files:
 ./netlist/morph_top_routed.v
 ./netlist/morph_top_routed_sim.v
 ./netlist/morph_top_typ.sdf
-./reports/OS0001_morph_top_04122026_v0.md5
-./reports/OS0001_morph_top_04122026_v0_drc.txt
+./reports/OS0001_MORPH_TOP_04122026_V0.md5
+./reports/OS0001_MORPH_TOP_04122026_V0_drc.txt
 ./reports/morph_top_antenna.rpt
 ./reports/morph_top_chip_manifest.txt
 ./reports/morph_top_lvs.lvsdb
@@ -129,6 +129,6 @@ Files:
 ./scripts/rcx.tcl
 ./scripts/routing.tcl
 ./scripts/sta.tcl
-./upload/OS0001_morph_top_04122026_v0.gds
-./upload/OS0001_morph_top_04122026_v0.md5
-./upload/OS0001_morph_top_04122026_v0_drc.txt
+./upload/OS0001_MORPH_TOP_04122026_V0.gds
+./upload/OS0001_MORPH_TOP_04122026_V0.md5
+./upload/OS0001_MORPH_TOP_04122026_V0_drc.txt

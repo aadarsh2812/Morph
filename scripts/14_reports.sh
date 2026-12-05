@@ -20,6 +20,9 @@ for corner in min typ max; do
              "$REPORT_DIR"/sta_tns_setup_${corner}.rpt "$REPORT_DIR"/sta_tns_hold_${corner}.rpt; do
         [ -f "$f" ] && echo "  $f: $(cat "$f")"
     done
+    for f in "$REPORT_DIR"/sta_recovery_${corner}.rpt "$REPORT_DIR"/sta_removal_${corner}.rpt; do
+        [ -f "$f" ] && echo "  $f: $(head -n 1 "$f")"
+    done
 done
 # Legacy fallback
 for f in "$REPORT_DIR"/sta_wns_setup.rpt "$REPORT_DIR"/sta_wns_hold.rpt \

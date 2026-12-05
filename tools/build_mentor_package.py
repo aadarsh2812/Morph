@@ -51,7 +51,7 @@ def md5(path: Path) -> str:
 
 
 def main() -> int:
-    final_gds = BASE / "deliverables" / "OS0001_morph_top_30112026_v0.gds"
+    final_gds = BASE / "deliverables" / "OS0001_MORPH_TOP_30112026_V0.gds"
     if not final_gds.exists():
         raise SystemExit(f"missing final GDS: {final_gds}")
 
@@ -77,7 +77,7 @@ def main() -> int:
         "morph_top_lvs.lvsdb", "morph_top_lvs_status.txt",
     ])
     copy_files(BASE / "deliverables", PKG / "03_reports", [
-        "OS0001_morph_top_30112026_v0_drc.txt",
+        "OS0001_MORPH_TOP_30112026_V0_drc.txt",
     ])
     report_src = BASE / "reports"
     for pattern in ("sta_*.rpt",):
@@ -162,7 +162,7 @@ SPI register interface.
 - **Process:** SCL CP8D, 0.8 Âµm, 5 V, 2 metal layers
 - **Die:** 3000 Ã— 3000 Âµm (3Ã—3 mm), PDK pad frame, core 2000 Ã— 2000 Âµm
 - **Top cell:** `OS0001` (issued Silicon number)
-- **Final GDS:** `01_gds/OS0001_morph_top_30112026_v0.gds`
+- **Final GDS:** `01_gds/OS0001_MORPH_TOP_30112026_V0.gds`
 - **GDS MD5:** `{gds_md5}` (the GDS embeds generation timestamps, so regenerate `MD5SUMS.txt` after any re-stream)
 - **Generated:** {now} from the final run
 
