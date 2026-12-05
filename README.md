@@ -1,4 +1,4 @@
-﻿# morph_top ” SCL CP8D (0.8 µm, 5 V) Tapeout Workspace
+﻿MORPH SCL CP8D (0.8 µm, 5 V) Tapeout Workspace
 
 `morph_top` is a two-lane, two-stage pipelined 8-bit MAC with a shared-clock SPI register interface.
 
