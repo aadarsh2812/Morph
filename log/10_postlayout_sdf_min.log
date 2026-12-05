@@ -93,7 +93,7 @@ Netlist: /home/gold/project morph/pnr/morph_top_routed_sim.v
 /home/gold/project morph/src/scl_cp8d/libs.ref/digital_cp8d/verilog/cp8d.v:1840: warning: implicit definition of wire 'a'.
 SDF: annotating /home/gold/project morph/pnr/morph_top_min.sdf into tb_morph_gate.dut
 /home/gold/project morph/pnr/morph_top_min.sdf:3:SDF INFO: Design: morph_top
-/home/gold/project morph/pnr/morph_top_min.sdf:4:SDF INFO: Date: Fri Dec  4 16:39:14 2026
+/home/gold/project morph/pnr/morph_top_min.sdf:4:SDF INFO: Date: Sat Dec  5 05:36:03 2026
 /home/gold/project morph/pnr/morph_top_min.sdf:5:SDF INFO: Vendor: Parallax
 /home/gold/project morph/pnr/morph_top_min.sdf:6:SDF INFO: Program: STA
 /home/gold/project morph/pnr/morph_top_min.sdf:7:SDF INFO: Program Version: 3.1.0

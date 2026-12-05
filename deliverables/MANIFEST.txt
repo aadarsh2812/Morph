@@ -1,5 +1,5 @@
 morph_top SCL CP8D deliverables
-Generated: 2026-12-05 05:03:02 UTC
+Generated: 2026-12-05 05:36:28 UTC
 
 Files:
 ./MANIFEST.txt
@@ -62,12 +62,14 @@ Files:
 ./reports/sta_hold_summary_min.rpt
 ./reports/sta_hold_summary_typ.rpt
 ./reports/sta_hold_typ.rpt
+./reports/sta_recovery.rpt
 ./reports/sta_recovery_max.rpt
 ./reports/sta_recovery_min.rpt
 ./reports/sta_recovery_summary_max.rpt
 ./reports/sta_recovery_summary_min.rpt
 ./reports/sta_recovery_summary_typ.rpt
 ./reports/sta_recovery_typ.rpt
+./reports/sta_removal.rpt
 ./reports/sta_removal_max.rpt
 ./reports/sta_removal_min.rpt
 ./reports/sta_removal_summary_max.rpt

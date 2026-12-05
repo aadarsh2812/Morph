@@ -105,7 +105,7 @@ STAGE_OK sta
   Signoff: setup@max WNS=35.05  hold@min WNS=0.57
 
 STA passed at signoff corners (hold=min, setup=max)
-  min: setup WNS=47.16  hold WNS=0.57
-  typ: setup WNS=45.61  hold WNS=0.58
-  max: setup WNS=35.05  hold WNS=0.27
+  min: setup WNS=47.16  hold WNS=0.57  async(rec=No paths found, rem=No paths found)
+  typ: setup WNS=45.61  hold WNS=0.58  async(rec=No paths found, rem=No paths found)
+  max: setup WNS=35.05  hold WNS=0.27  async(rec=No paths found, rem=No paths found)
 current SDC scenario: /home/gold/project morph/sdc/morph_top.sdc
