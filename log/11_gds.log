@@ -61,8 +61,8 @@ replace  T7: ASPAD00 -> ASPAD00_TIEGND  (unused, PADIN->GROUND)
 inserted core: morph_top from /home/gold/project morph/pnr/morph_top_core.gds at (0,0)
 renamed 5 pad labels, deleted 31 stray/unused labels
 wired pad pins and core VDD rail to frame
-moved logo OS_SCL_logo$1 -> r0 235000,70000
-placed marks at (10.0, 10.0) um (translation only)
+moved logo OS_SCL_logo$1 -> r0 285000,210000
+placed marks at (60.0, 150.0) um (translation only)
 inserted silicon number block: /home/gold/project morph/src/OS0001.gds (cell OS0001)
 renamed final top cell to: OS0001
 wrote      : /home/gold/project morph/padframe/morph_top_chip.gds
