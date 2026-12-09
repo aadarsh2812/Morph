@@ -2,6 +2,9 @@
 
 `morph_top` is a two-lane, two-stage pipelined 8-bit MAC with a shared-clock SPI register interface.
 
+
+[Design decisions and tapeout evidence](doc/DESIGN_DECISIONS.md)
+
 ## Design description
 
 `morph_top` (final top cell `OS0001`) is a compact signed multiply-accumulate
