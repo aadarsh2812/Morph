@@ -1,11 +1,48 @@
-# The 5 Design Decisions — morph_top on CP8D
+# MORPH design decisions
 
-These are the five decisions with the largest impact on correctness, area and
-signoff. Each states the problem, the decision, and the measured outcome in
-this flow. (The full original explanation is in the planning session's
-`design_decisions.md`; this is the project copy with actual results.)
+This record covers the OS0001 V0 implementation in SCL CP8D 0.8 µm CMOS. The die-level release is identified in the [submission manifest](../deliverables/MANIFEST.txt). Where the worklog records a reason for a change, that reason is included below. The RTL establishes the architectural behavior.
 
-## 1. Negedge MISO flip-flop → inverted generated clock
+## Arithmetic and execution
+
+| Decision | Engineering consequence |
+|---|---|
+| Use two signed 8-bit activation × 4-bit weight lanes. | One START adds two products to the running total. Each product fits in 12 signed bits. Two lanes can each produce +1024 from −128 × −8, so their sum can reach +2048 and needs the 13th bit. |
+| Register the 13-bit lane sum before the 32-bit accumulator addition. | Stage 1 ends at the partial-sum register. Stage 2 sign-extends that value and adds it to the accumulator. The RTL uses ripple-carry adders at both widths. Keeping the low 32 result bits gives wraparound on overflow. |
+| Execute one command at a time. | The controller advances through IDLE, STAGE1 and STAGE2. START launches one operation, followed by two rising SCLK edges to commit the result. Software can poll busy/done and read the accumulator most-significant byte first, from RESULT0 through RESULT3. |
+
+[Datapath, controller and result-byte mapping](../rtl/morph_top.v)
+
+## SPI, clock and reset
+
+| Decision | Integration consequence |
+|---|---|
+| Clock the SPI slave and the MAC from the host’s SCLK. | Both blocks advance from the same external clock. Pausing the clock pauses an in-flight MAC. The host must provide the two completion edges after START. |
+| Use fixed three-byte Mode 0 transactions and a persistent operand register file. | Each read or write carries an opcode, an address and a data or dummy byte. Operands survive chip deselection, so the host can load each register in a separate transaction. |
+| Sample MOSI on the rising edge and launch MISO on the falling edge. | The master samples returned data on the next rising edge. Timing analysis must account for opposite-edge paths. At the default 10 MHz target, the documented external MOSI hold assumption is 10 ns. MISO remains driven during deselection, which affects shared-bus wiring. |
+| Reset the SPI parser with `RESET_N & ~CS_N` and retain global reset for the compute state. | Raising CS_N resets the parser at the transaction boundary. It leaves the operand registers and accumulator intact. Both asynchronous reset sources matter when reviewing reset release. The archived max-corner recovery query returned “No paths found.” Reset-release timing at that corner remains unverified by that report. |
+
+[RTL](../rtl/morph_top.v) · [Timing constraints](../sdc/morph_top.sdc) · [Archived recovery report](../deliverables/reports/sta_recovery_max.rpt)
+
+## Die, pads and implementation flow
+
+| Decision | Reason or consequence |
+|---|---|
+| Move from the earlier 4 × 4 mm frame to the CP8D 3 × 3 mm frame. | The final 28-slot frame carries five functional signals, nineteen unused signal pads, two supply pads and two ground pads. Layout coordinates and bonding references must use this revision. |
+| Use IPSH00 Schmitt inputs for SCLK and RESET_N. | The worklog records this change to reduce sensitivity to slow or noisy edges on clock and reset. The final assembly uses a corrected OUT1 metal tap at local x ≈ 224.15 µm. CS_N and MOSI use SPAD00, and MISO uses OTPD01. |
+| Physically terminate unused pad inputs. | The TIEGND variants strap PADIN to ground in metal and use corresponding CDL subcircuits. The SPAD00 buffer output OUT1 remains open so the ground strap does not short the output driver. |
+| Exclude XOR300 during ABC mapping. | The worklog traces this exclusion to detailed-router pin-access failures in the two-metal CP8D flow. Keeping this restriction in the synthesis flow prevents remapping into the troublesome cell on a rebuild. |
+
+[Frame conversion and routing history](../WORKLOG.md) · [Chip assembly](../tools/build_chip.py) · [Synthesis library preparation](../tools/make_abc_lib.py)
+
+## Scope of tapeout evidence
+
+The workspace applies a diode compensation to a copy of the IPSH00 pad CDL. The archived full-chip LVS run reports matching netlists with that reference. The project records SCL confirmation of the pad view as an outstanding item. [CDL patch](../tools/patch_pad_cdl.py) · [Archived LVS result](../deliverables/logs/13_lvs.log)
+
+The antenna check used generic limits on global routing because the technology LEF supplied no foundry antenna rules. The archived report documents that scope and the request for SCL disposition. [Archived antenna report](../deliverables/reports/morph_top_antenna.rpt)
+
+## Implementation rationale retained from the original decision record
+
+### Negedge MISO flip-flop → inverted generated clock
 
 **Problem.** CP8D has only positive-edge flip-flops, but SPI Mode 0 requires
 MISO to change on the falling `SCLK` edge. Yosys implements
@@ -22,23 +59,7 @@ that drives `MISO`. `sdc/morph_top.sdc` discovers that inverted net
 structurally (through any `BUFF00` clock-tree cells), so the SDC survives
 re-synthesis and CTS without hard-coded cell names.
 
-## 2. `spi_reset_n = RESET_N & ~CS_N` → false paths on async assertion
-
-**Problem.** Two independent active-low async resets feed `DFCL11.CLR'`.
-`RESET_N` clears the MAC and operand registers; `spi_reset_n` clears the SPI
-parser and MISO. STA cannot assign a meaningful setup/hold window to an async
-assertion.
-
-**Decision.** `set_false_path -from [get_ports RESET_N]` and
-`set_false_path -from [get_ports CS_N]`. Recovery/removal on de-assertion is
-left to signoff when pad delays are known.
-
-**Outcome.** All 110 sequential cells mapped to `DFCL11` (async clear), zero
-`DFFL11`, so RTL reset semantics are preserved in silicon. No tie cells were
-generated (`VDDCON`/`VSSCON` count 0), so the plan's tie-cell false paths were
-deliberately omitted rather than written against nonexistent instances.
-
-## 3. No `memory` Yosys pass
+### No `memory` Yosys pass
 
 **Problem.** The reference bridge flow runs `memory` for its 8×8 FIFOs.
 
@@ -49,7 +70,7 @@ generate-loop ripple-carry adder with no storage.
 `$_DFF_` primitives; `morph_rca` flattens entirely to combinational CP8D
 gates.
 
-## 4. Placement density 0.50 for the 3 mm core
+### Placement density 0.50 for the 3 mm core
 
 **Problem.** The approved plan assumed 100–300 cells and chose 0.10 on a
 4 mm frame. After switching to the PDK 3 mm frame, synthesis produced 1,325
@@ -65,25 +86,7 @@ packs them into a small area and hurts congestion and IR drop.
 final overflow 0.098361, routing closed with 0 DRT violations and the routed
 core reported 51 % utilization over 1,974,136 µm².
 
-## 5. Five signal pads, 19 unused → tied to GROUND, frame kept
-
-**Problem.** The 3 mm frame has 24 signal slots. `morph_top` uses only five.
-Deleting the others would change the PDK frame, power buses and bond openings.
-Leaving the unused inputs floating would let them sit at an undefined level.
-
-**Decision.** Keep the full frame and all pad cells. Keep the frame `PADn` /
-`PADn_OUT` labels in the GDS, and tie the unused pad/core nets to `GROUND` in
-the chip CDL. SCLK/RESET_N use `IPSH00` (Schmitt), CS_N/MOSI use `SPAD00`, and
-MISO uses `OTPD01`. The project CDL copy includes the documented IPSH00
-isolated-well/substrate-diode compensation; the original PDK cell view is not
-modified.
-
-**Outcome.** `tools/padmap.py` defines all 28 slots; GDS verification reports
-28 pads + logo with all five assignments correct. `padframe/unused_pad_ties.txt`
-lists the 19 grounded pads. KLayout LVS is PASS / `Netlists match` with no
-waiver. DRC is 0.
-
-## Additional post-audit correction — ABC multi-output cells
+### Additional post-audit correction — ABC multi-output cells
 
 The raw CP8D Liberty contains four combinational cells with more than one
 output (`ADR100`, `DC2400`, `CDRI00`, `CDRI01`). ABC in Yosys 0.33 warns that
