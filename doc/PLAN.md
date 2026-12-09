@@ -1,5 +1,7 @@
 ﻿# morph_top â€” Implementation Plan and Record
 
+> Historical planning snapshot from 30 November 2026. For V0 evidence, use the [handoff record](V0-HANDOFF.md). For the current reset constraints and pad termination, see the [SPI specification](SPEC.md#6-clocking-and-timing) and [pad plan](../padframe/PADPLAN_3MM.md#unused-and-power-pads).
+
 Status: 2026-11-30. The flow has been migrated from the audited `cp8d_bridge`
 workspace into `/home/gold/project morph` and converted from the 4 mm frame to
 the PDK 3Ã—3 mm frame. The previous working 4Ã—4 mm state is preserved at
