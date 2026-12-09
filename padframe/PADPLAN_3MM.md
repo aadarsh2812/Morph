@@ -35,7 +35,7 @@ The 19 unused signal slots retain the original pad-cell names. R3 and L5 are PVS
 - Bottom pads: M2 wire + via to the core M1 pin. `SPAD00`'s OUT1 pin centre is
   at ~169.65 µm from origin; `IPSH00`'s OUT1 centre is at ~224.15 µm.
   - `CS_N` (B1, SPAD00): pad OUT1 at ~520.6 µm → core at 575.1 µm (jog right).
-  - `RESET_N` (B3, IPSH00): pad OUT1 at ~1275.1 µm → core at 1275.1 µm (short jog right, avoiding internal net `_1099_` at x=1272.35..1274.35 µm by landing via at x=1277.7 µm).
+  - `RESET_N` (B3, IPSH00): pad OUT1 at ~1275.1 µm → core at 1275.1 µm (short jog right, avoiding internal net `_1099_` at x=1272.35..1274.35 µm with the via at x=1277.1 µm in the assembly script).
   - `SCLK` (B5, IPSH00): pad OUT1 at ~1975.1 µm → core at 1920.6 µm (jog left).
 - Right pads: MOSI/MISO use M2 → via → M1 bridge → via → M2 to cross the two
   vertical M2 power buses. MOSI's `SPAD00` OUT1 pin is at y=520.625 µm and a

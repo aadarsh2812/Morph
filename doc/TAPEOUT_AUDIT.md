@@ -12,7 +12,7 @@ Run the repeatable check with:
 
 ```bash
 # From the repository root
-SILICON_NO=OS0001 DESIGN_NAME=morph_top DATE=05122026 VERSION=V0 \
+SILICON_NO=OS0001 DESIGN_NAME=MORPH DATE=05122026 VERSION=V0 \
   bash scripts/18_tapeout_audit.sh
 ```
 
@@ -68,17 +68,8 @@ Verification performed:
 
 ## 3. Grid interpretation
 
-A strict scan of every coordinate in the final GDS finds off-grid points, but
-they are inherited from the PDK-provided frame and pad cells:
+The archived stage-18 log reports 10/151 top-cell and 1836/42290 nested off-grid points for an earlier GDS. The final V0 file has a different MD5, so those counts apply only to the earlier file. The final-file grid audit remains open. [GDS identity and archived evidence](V0-HANDOFF.md#physical-verification)
 
-- Final assembled chip: top-cell 10/113 off-grid points, nested cells 1980/43324.
-- Generated core GDS (all custom routing and standard-cell placement): 0 off-grid points.
-
-The remaining off-grid points come from the PDK pad/frame cells and the inserted
-Silicon block. Since Section 3b also requires using the provided pad frame
-without editing library cells, these coordinates are not snapped locally. If
-echiphub enforces the 0.005 µm rule on PDK cell internals, this needs
-clarification from SCL/NIELIT rather than a local edit.
 
 ## 4. Signoff results and remaining actions
 
@@ -86,7 +77,7 @@ Verification results from the current run:
 
 - KLayout DRC: **0 violations**.
 - LVS: **PASS** / `Netlists match`, **no waiver**.
-- STA signoff pairs: setup@max WNS **35.05 ns**, hold@min WNS **0.57 ns**, TNS **0.00 / 0.00 ns**.
+- STA signoff pairs: setup@max WNS **35.05 ns**, hold@min WNS **0.57 ns**, TNS **0.00 / 0.00 ns**. The lowest archived hold slack across corners is **0.27 ns at max**. [Corner results](V0-HANDOFF.md#reset-release)
 - Post-layout gate simulation: **PASS** — zero-delay plus SDF-annotated min/max at 10 MHz. The logs show the SDF design/timescale and a measured MISO clock-to-out of **6.0 ns** (min) / **15.0 ns** (max), proving cell timing was applied.
 - Antenna: local OpenROAD generic check reports 0/0; apply the SCL-provided antenna rule deck for foundry signoff.
 

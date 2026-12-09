@@ -187,8 +187,8 @@ def main() -> int:
                 # _1099_ (M2 x=1272.35..1274.35, y=494.8..523.55 um).  The
                 # straight 2 um wire + via at x=1275.1 overlapped that net and
                 # produced an extra LVS pin on morph_top.  Jog right below
-                # y=494.8 and land the via at x=1277.7 so the M2 stays >=2 um
-                # away from _1099_ while still hitting the RESET_N M1 pin.
+                # y=494.8 and land the via at x=1277.1 um to clear _1099_ and
+                # connect to the RESET_N M1 pin.
                 vx = 1277100
                 # Jog below the core pin stubs (core GDS starts at y=335.45)
                 # so the horizontal segment cannot touch other core pins.

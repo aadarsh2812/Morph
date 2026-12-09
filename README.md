@@ -12,7 +12,7 @@ Two-lane signed multiply–accumulate coprocessor with a Mode 0 SPI slave. The V
 |---|---|---|
 | DRC | [0 violations](deliverables/logs/12_drc.log) | Local CP8D deck |
 | LVS | [Netlists match](deliverables/logs/13_lvs.log) | Assembled chip and compensated IPSH00 reference CDL |
-| Setup / hold | [35.05 ns setup slack at max](deliverables/reports/sta_wns_setup_max.rpt), [0.27 ns hold slack at max](deliverables/reports/sta_wns_hold_max.rpt) | 100 ns clock target |
+| Setup / hold | [35.05 ns setup slack at max](deliverables/reports/sta_wns_setup_max.rpt), [0.27 ns hold slack at max](deliverables/reports/sta_wns_hold_max.rpt) | 100 ns target. The STA script gates hold at min ([+0.57 ns](deliverables/reports/sta_wns_hold_min.rpt)); +0.27 ns is the lowest archived hold slack across the three corners. |
 | Reset release | [Coverage unverified at all three corners](doc/V0-HANDOFF.md#reset-release) | Recovery and removal queries returned zero paths |
 | Final-file grid audit | [GDS identity mismatch](doc/V0-HANDOFF.md#physical-verification) | Archived stage-18 log identifies an earlier layout |
 | Antenna | [Generic global-route check](deliverables/reports/morph_top_antenna.rpt) | Foundry disposition open in the archived evidence |

@@ -76,8 +76,9 @@ accumulator_reg[31:0] + sign_extend(partial_sum_reg[12:0]) -> 32-bit RCA -> accu
   synthesises to an XOR/AND/OR gate tree. It is instantiated at WIDTH 13 and
   WIDTH 32.
 - The pipeline is `IDLE -> STAGE1 (capture partial sum) -> STAGE2 (add to
-  accumulator, set done) -> IDLE`. START is accepted only in IDLE and when no
-  write is in progress. A CLEAR in IDLE zeroes the accumulator and `done`.
+  accumulator, set done) -> IDLE`. In IDLE, START is accepted on the final rising SCLK edge
+  of the CONTROL write (`02 00 01`). The next two rising edges capture the
+  partial sum and update the accumulator. A CLEAR in IDLE zeroes the accumulator and `done`.
 - The 32-bit accumulator is signed two's complement; negative results are
   checked explicitly in simulation.
 
@@ -99,8 +100,10 @@ confirming async resets are preserved.
   `INVR00` on `SCLK` to clock the MISO register on the falling edge.
   `sdc/morph_top.sdc` **discovers this inverter structurally** (no hard-coded
   synthesis net names) and declares the inverted generated clock `SCLK_N`.
-- `set_false_path` is used for asynchronous `RESET_N`/`CS_N` assertion arcs;
-  recovery/removal should be tightened at signoff once pad delays are known.
+- The default SDC omits blanket false paths on RESET_N and CS_N. The optional
+  worst-case SDC retains both exceptions. Archived V0 recovery/removal reports
+  returned zero paths at every corner, so endpoint coverage remains unverified.
+  [Archived evidence](V0-HANDOFF.md#reset-release)
 
 ## 7. Verification status
 
