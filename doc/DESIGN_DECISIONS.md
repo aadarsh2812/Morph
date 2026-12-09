@@ -19,7 +19,7 @@ This record covers the OS0001 V0 implementation in SCL CP8D 0.8 µm CMOS. The di
 | Clock the SPI slave and the MAC from the host’s SCLK. | Both blocks advance from the same external clock. Pausing the clock pauses an in-flight MAC. The host must provide the two completion edges after START. |
 | Use fixed three-byte Mode 0 transactions and a persistent operand register file. | Each read or write carries an opcode, an address and a data or dummy byte. Operands survive chip deselection, so the host can load each register in a separate transaction. |
 | Sample MOSI on the rising edge and launch MISO on the falling edge. | The master samples returned data on the next rising edge. Timing analysis must account for opposite-edge paths. At the default 10 MHz target, the documented external MOSI hold assumption is 10 ns. MISO remains driven during deselection, which affects shared-bus wiring. |
-| Reset the SPI parser with `RESET_N & ~CS_N` and retain global reset for the compute state. | Raising CS_N resets the parser at the transaction boundary. It leaves the operand registers and accumulator intact. Both asynchronous reset sources matter when reviewing reset release. The archived max-corner recovery query returned “No paths found.” Reset-release timing at that corner remains unverified by that report. |
+| Reset the SPI parser with `RESET_N & ~CS_N` and retain global reset for the compute state. | Raising CS_N resets the parser at the transaction boundary. It leaves the operand registers and accumulator intact. Both asynchronous reset sources matter when reviewing reset release. All six archived recovery/removal queries returned “No paths found.” See the [corner-by-corner evidence](V0-HANDOFF.md#reset-release). |
 
 [RTL](../rtl/morph_top.v) · [Timing constraints](../sdc/morph_top.sdc) · [Archived recovery report](../deliverables/reports/sta_recovery_max.rpt)
 
@@ -29,7 +29,7 @@ This record covers the OS0001 V0 implementation in SCL CP8D 0.8 µm CMOS. The di
 |---|---|
 | Move from the earlier 4 × 4 mm frame to the CP8D 3 × 3 mm frame. | The final 28-slot frame carries five functional signals, nineteen unused signal pads, two supply pads and two ground pads. Layout coordinates and bonding references must use this revision. |
 | Use IPSH00 Schmitt inputs for SCLK and RESET_N. | The worklog records this change to reduce sensitivity to slow or noisy edges on clock and reset. The final assembly uses a corrected OUT1 metal tap at local x ≈ 224.15 µm. CS_N and MOSI use SPAD00, and MISO uses OTPD01. |
-| Physically terminate unused pad inputs. | The TIEGND variants strap PADIN to ground in metal and use corresponding CDL subcircuits. The SPAD00 buffer output OUT1 remains open so the ground strap does not short the output driver. |
+| Physically terminate unused pad inputs. | V0 keeps the original SPAD00 and ASPAD00 pad masters. The assembly adds a top-level M2 strap from PADIN to ground at each unused signal slot. The SPAD00 buffer output OUT1 remains open so the ground strap does not short the output driver. |
 | Exclude XOR300 during ABC mapping. | The worklog traces this exclusion to detailed-router pin-access failures in the two-metal CP8D flow. Keeping this restriction in the synthesis flow prevents remapping into the troublesome cell on a rebuild. |
 
 [Frame conversion and routing history](../WORKLOG.md) · [Chip assembly](../tools/build_chip.py) · [Synthesis library preparation](../tools/make_abc_lib.py)

@@ -11,17 +11,19 @@ assembled chip with top cell `OS0001`.
 Run the repeatable check with:
 
 ```bash
-cd "/home/gold/project morph"
-SILICON_NO=OS0001 DESIGN_NAME=morph_top DATE=04122026 VERSION=v0 \
+# From the repository root
+SILICON_NO=OS0001 DESIGN_NAME=morph_top DATE=05122026 VERSION=V0 \
   bash scripts/18_tapeout_audit.sh
 ```
+
+This is the dated audit record. For the archived V0 results, reset coverage and open foundry items, see the [handoff evidence](V0-HANDOFF.md).
 
 ## 1. Status summary
 
 | Requirement | Status | Evidence |
 |---|---|---|
 | GDSII format | PASS | KLayout reads the final GDS; dbu 0.001 µm; streamed from routed DEF and assembled with `tools/build_chip.py` |
-| Layout grid: integer multiple of 0.005 µm | PASS for our layout; PDK-inherited off-grid geometry remains | Final chip: top-cell 10/113 off-grid, nested 1980/43324 off-grid; remaining off-grid points are inside PDK pad/frame cells or PDK frame labels |
+| Layout grid: integer multiple of 0.005 µm | Final-file audit evidence open | The archived stage-18 log identifies an earlier GDS by name and MD5. See the [release identity and evidence](V0-HANDOFF.md). |
 | Window bottom-left at (0,0) | PASS | bbox = `(0, 0) .. (3000, 3000)` µm |
 | Top-right rounded to even integer, no decimals | PASS | 3000 µm × 3000 µm |
 | Fixed die size | PASS | 3 mm × 3 mm is one of the accepted sizes |
@@ -35,7 +37,7 @@ SILICON_NO=OS0001 DESIGN_NAME=morph_top DATE=04122026 VERSION=v0 \
 | Top cell name = exact Silicon number | PASS | Top cell is `OS0001` |
 | GDS filename `<Silicon>_<Design>_<ddmmyyyy>_<version>.gds` | PASS | `deliverables/gds/OS0001_MORPH_05122026_V0.gds` |
 | DRC report name `<Silicon>_<Design>_<ddmmyyyy>_<version>_drc.txt` | PASS | `deliverables/reports/OS0001_MORPH_05122026_V0_drc.txt`, 0 violations |
-| MD5 checksum report | PASS | `deliverables/reports/OS0001_MORPH_05122026_V0.md5`; GDS MD5 `196407f75e1699931a01592d38a1704e` |
+| MD5 checksum report | PASS | `deliverables/reports/OS0001_MORPH_05122026_V0.md5`; final GDS MD5 `5f87136da32256dfd25608a3606adb5e` |
 | Silicon No. GDS block inserted unchanged | PASS | `src/OS0001.gds` inserted as subcell `SILICON_BLOCK_OS0001`; top cell renamed `OS0001`; block and SCL logo translated (no scaling, no geometry edit) to the clear bottom-left area at `(60,150)` µm, following the SCL bottom-left placement rule and clearing the ~48 µm frame metal band |
 | Signed Design Tapeout Submission Form | NOT STARTED | Must be filled on the echiphub dashboard |
 

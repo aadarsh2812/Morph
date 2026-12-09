@@ -21,19 +21,22 @@ a pitch formula.
 
 ## Unused and power pads
 
-- The remaining **19 signal slots** keep their default `ASPAD00`/`SPAD00`
-  cells. They are tied to GROUND in the chip CDL; their frame labels are
-  retained in the GDS.
-- The **4 power slots** are unchanged: right/left n3 `PVSS01`/`PVDD01` and
-  right/left n6 `PVDD01`/`PVSS01`. They carry `VDD` and `GROUND`.
+| Unused cell | PADIN | OUT1 | Release evidence |
+|---|---|---|---|
+| SPAD00 | GROUND through a top-level M2 strap | Dedicated NC net per instance | B2 in the CDL uses NC_PAD2_OUT1 |
+| ASPAD00 | GROUND through a top-level M2 strap | No OUT1 terminal | B7 in the CDL has GROUND, PADIN and VDD terminals |
+
+The 19 unused signal slots retain the original pad-cell names. R3 and L5 are PVSS01. R5 and L3 are PVDD01. Positions refer to die slots. [Chip CDL](../deliverables/cdl/morph_top_chip.cdl) · [Assembly straps](../tools/build_chip.py) · [Pad map](../deliverables/reports/morph_top_padmap.csv)
+
+![M2 pad taps and M1 core connections in the V0 GDS](../doc/figures/input-pad-detail.png)
 
 ## Top-level wiring notes
 
 - Bottom pads: M2 wire + via to the core M1 pin. `SPAD00`'s OUT1 pin centre is
-  at ~169.65 µm from origin; `IPSH00`'s OUT1 centre is at ~211.8 µm.
+  at ~169.65 µm from origin; `IPSH00`'s OUT1 centre is at ~224.15 µm.
   - `CS_N` (B1, SPAD00): pad OUT1 at ~520.6 µm → core at 575.1 µm (jog right).
-  - `RESET_N` (B3, IPSH00): pad OUT1 at ~1262.8 µm → core at 1275.1 µm (short jog right, avoiding internal net `_1099_` at x=1272.35..1274.35 µm by landing via at x=1277.7 µm).
-  - `SCLK` (B5, IPSH00): pad OUT1 at ~1962.8 µm → core at 1920.6 µm (jog left).
+  - `RESET_N` (B3, IPSH00): pad OUT1 at ~1275.1 µm → core at 1275.1 µm (short jog right, avoiding internal net `_1099_` at x=1272.35..1274.35 µm by landing via at x=1277.7 µm).
+  - `SCLK` (B5, IPSH00): pad OUT1 at ~1975.1 µm → core at 1920.6 µm (jog left).
 - Right pads: MOSI/MISO use M2 → via → M1 bridge → via → M2 to cross the two
   vertical M2 power buses. MOSI's `SPAD00` OUT1 pin is at y=520.625 µm and a
   riser carries it to the core pin at y=575.1 µm. MISO's M1 span is lifted to
@@ -51,8 +54,5 @@ a pitch formula.
 | `morph_top_padmap.csv` | generated pad map |
 | `morph_top_chip_manifest.txt` | assembly manifest |
 | `unused_pad_ties.txt` | list of 19 unused pad nets tied to GROUND |
-| `io_pad_cp8d.cdl`, `core_iolib_cp8d.cdl` | CDL includes (raw PDK pad CDL, no patch) |
+| `io_pad_cp8d.cdl`, `core_iolib_cp8d.cdl` | CDL includes (the I/O reference includes the IPSH00 compensation) |
 | `morph_top_chip_extracted.cir` | KLayout-extracted netlist (LVS debug) |
-
-The old 4 mm frame plan was archived with the working 4×4 mm flow at
-`/home/gold/project morph_4x4_backup`.
