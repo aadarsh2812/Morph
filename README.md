@@ -2,7 +2,9 @@
 
 Two-lane signed multiply–accumulate coprocessor with a Mode 0 SPI slave. The V0 layout uses SCL CP8D 0.8 µm CMOS, 5 V I/O and a 3 × 3 mm padframe. The functional timing target is 10 MHz.
 
-![OS0001 die and pad assignments](doc/figures/die-pad-map.png)
+![Full-chip KLayout view of OS0001](pictures/morph_top_chip.png)
+
+Full-chip view from the project’s KLayout export. [Inspect the core](pictures/morph_top_chip_core_zoom.png) · [View the annotated pad map](doc/figures/die-pad-map.png)
 
 **V0 handoff** · [OS0001_MORPH_05122026_V0.gds](deliverables/gds/OS0001_MORPH_05122026_V0.gds) · [Archived manifest](deliverables/MANIFEST.txt) · [Evidence and open items](doc/V0-HANDOFF.md) · [Review checksums](doc/V0-SHA256SUMS)
 
