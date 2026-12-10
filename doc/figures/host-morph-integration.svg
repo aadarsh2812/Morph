@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="660" viewBox="0 0 1180 660" role="img" aria-labelledby="title desc">
+  <title id="title">MORPH microcontroller integration</title>
+  <desc id="desc">ESP32 or STM32 microcontroller accesses the MORPH two-lane multiply-accumulate ASIC through a level-compatible SPI Mode 0 connection. MORPH contains two signed 8-bit by 4-bit multipliers, a 13-bit partial-sum register and a 32-bit accumulator.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#344256"/>
+    </marker>
+    <style>
+      .title{font:700 25px Arial,Helvetica,sans-serif;fill:#182536}
+      .subtitle{font:15px Arial,Helvetica,sans-serif;fill:#526172}
+      .head{font:700 18px Arial,Helvetica,sans-serif;fill:#182536}
+      .body{font:15px Arial,Helvetica,sans-serif;fill:#263748}
+      .small{font:13px Arial,Helvetica,sans-serif;fill:#546273}
+      .micro{font:700 12px Arial,Helvetica,sans-serif;fill:#546273;letter-spacing:.8px}
+      .block{fill:#fff;stroke:#6b7888;stroke-width:1.5}
+      .soft{fill:#f4f6f9;stroke:#aab5c2;stroke-width:1.1}
+      .wire{fill:none;stroke:#344256;stroke-width:2.2;marker-end:url(#arrow)}
+      .intwire{fill:none;stroke:#66778a;stroke-width:1.7;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1180" height="660" fill="#fff"/>
+  <text x="50" y="62" class="title">MORPH | Host-system integration</text>
+  <text x="50" y="91" class="subtitle">SPI-controlled, two-lane fixed-point MAC coprocessor | conceptual hardware connection</text>
+  <line x1="50" y1="115" x2="1130" y2="115" stroke="#d3dae2" stroke-width="1.5"/>
+
+  <rect x="50" y="154" width="278" height="368" rx="5" class="block"/>
+  <rect x="50" y="154" width="278" height="51" rx="5" fill="#edf1f5"/>
+  <text x="70" y="185" class="head">Host microcontroller</text>
+  <text x="70" y="236" class="micro">ESP32 / STM32</text>
+  <rect x="79" y="254" width="218" height="82" rx="3" class="soft"/>
+  <text x="188" y="284" text-anchor="middle" class="head">SPI master</text>
+  <text x="188" y="308" text-anchor="middle" class="small">Mode 0, MSB first</text>
+  <line x1="70" y1="354" x2="308" y2="354" stroke="#d8dee5"/>
+  <text x="71" y="382" class="body">Firmware sequence</text>
+  <text x="71" y="410" class="small">1. Clear accumulator</text>
+  <text x="71" y="435" class="small">2. Write four operands</text>
+  <text x="71" y="460" class="small">3. START + completion clocks</text>
+  <text x="71" y="485" class="small">4. Read STATUS / RESULT</text>
+
+  <rect x="408" y="205" width="254" height="266" rx="5" class="block"/>
+  <rect x="408" y="205" width="254" height="51" rx="5" fill="#edf1f5"/>
+  <text x="427" y="236" class="head">I/O compatibility</text>
+  <rect x="428" y="269" width="214" height="65" rx="3" class="soft"/>
+  <text x="535" y="293" text-anchor="middle" class="body">Host-to-ASIC inputs</text>
+  <text x="535" y="316" text-anchor="middle" class="small">3.3 V to 5 V as required</text>
+  <rect x="428" y="357" width="214" height="65" rx="3" class="soft"/>
+  <text x="535" y="380" text-anchor="middle" class="body">ASIC-to-host output</text>
+  <text x="535" y="404" text-anchor="middle" class="small">5 V to 3.3 V for MISO</text>
+  <text x="535" y="450" text-anchor="middle" class="small">Shared ground and RESET_N</text>
+
+  <path d="M328 292 H408" class="wire"/>
+  <path d="M662 292 H745" class="wire"/>
+  <path d="M745 392 H662" class="wire"/>
+  <path d="M408 392 H328" class="wire"/>
+  <text x="367" y="279" text-anchor="middle" class="micro">TX</text>
+  <text x="703" y="279" text-anchor="middle" class="micro">TX</text>
+  <text x="703" y="377" text-anchor="middle" class="micro">RX</text>
+  <text x="368" y="377" text-anchor="middle" class="micro">RX</text>
+
+  <rect x="745" y="154" width="385" height="368" rx="5" class="block"/>
+  <rect x="745" y="154" width="385" height="51" rx="5" fill="#edf1f5"/>
+  <text x="764" y="185" class="head">MORPH ASIC</text>
+  <text x="765" y="232" class="small">SPI slave / registers / controller</text>
+  <rect x="764" y="252" width="163" height="68" rx="3" class="soft"/>
+  <rect x="947" y="252" width="163" height="68" rx="3" class="soft"/>
+  <text x="845" y="280" text-anchor="middle" class="body">MAC lane 0</text>
+  <text x="845" y="302" text-anchor="middle" class="small">signed 8 × 4</text>
+  <text x="1028" y="280" text-anchor="middle" class="body">MAC lane 1</text>
+  <text x="1028" y="302" text-anchor="middle" class="small">signed 8 × 4</text>
+  <path d="M845 321 V344 H936 V352" class="intwire"/>
+  <path d="M1028 321 V344 H938 V352" class="intwire"/>
+  <rect x="814" y="355" width="246" height="48" rx="3" class="soft"/>
+  <text x="937" y="374" text-anchor="middle" class="body">Stage 1 | signed sum</text>
+  <text x="937" y="392" text-anchor="middle" class="small">13-bit partial sum register</text>
+  <path d="M937 404 V424" class="intwire"/>
+  <rect x="814" y="428" width="246" height="64" rx="3" fill="#eaf0f6" stroke="#8293a6" stroke-width="1.4"/>
+  <text x="937" y="455" text-anchor="middle" class="head">Stage 2 | Accumulate</text>
+  <text x="937" y="478" text-anchor="middle" class="small">32-bit signed accumulator</text>
+
+  <line x1="50" y1="550" x2="1130" y2="550" stroke="#d3dae2" stroke-width="1.5"/>
+  <text x="50" y="578" class="micro">INTERFACE NOTES</text>
+  <text x="50" y="604" class="small">Host to MORPH: SCLK, MOSI, CS_N, RESET_N. MORPH to host: MISO (actively driven even while CS_N is high).</text>
+  <text x="50" y="629" class="small">START requires two additional SCLK rising edges to complete the MAC. Provide suitable level translation and check host SPI timing.</text>
+</svg>
