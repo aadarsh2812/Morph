@@ -17,6 +17,26 @@ Two-lane signed multiply–accumulate coprocessor with a Mode 0 SPI slave. The V
 | Final-file grid audit | [GDS identity mismatch](doc/V0-HANDOFF.md#physical-verification) | Archived stage-18 log identifies an earlier layout |
 | Antenna | [Generic global-route check](deliverables/reports/morph_top_antenna.rpt) | Foundry disposition open in the archived evidence |
 
+## Applications and use cases
+
+MORPH is a small SPI-controlled fixed-point MAC coprocessor. It can support host-managed weighted sums and dot products in embedded systems; it is not a complete signal-processing or neural-network accelerator.
+
+| Domain | Potential application |
+| --- | --- |
+| **Healthcare** | Small fixed-point ECG/EMG filtering and signal preprocessing |
+| **Automotive** | Sensor signal conditioning and weighted-sum calculations |
+| **Edge AI / TinyML** | INT8 × INT4 quantized dot-product arithmetic |
+| **Industrial automation** | Low-rate vibration, pressure and temperature sensor filtering |
+| **Robotics** | Weighted-sum arithmetic for embedded sensing and control |
+
+**FIR filtering example:** An eight-tap FIR filter needs eight coefficient–sample products. MORPH evaluates two products per START, so four sequential MAC operations calculate one output, with host-controlled SPI transactions and accumulator handling.
+
+![ESP32/STM32-to-MORPH SPI integration architecture](doc/figures/host-morph-integration.svg)
+
+The microcontroller manages input samples, coefficient loading and control; MORPH performs two signed products and accumulates their sum. The V0 design requires extra SCLK edges after START and 5 V-compatible interfaces. These are proposed uses, not application-level performance demonstrations.
+
+[Worked eight-tap FIR example, SPI transaction breakdown and integration notes](doc/APPLICATIONS.md)
+
 ## MAC and SPI interface
 
 Each START adds two signed products to a 32-bit accumulator. Stage 1 captures a 13-bit partial sum. Stage 2 sign-extends it and updates the accumulator. The host supplies two more rising SCLK edges after START. Pausing SCLK pauses the MAC.
