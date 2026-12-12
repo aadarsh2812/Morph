@@ -1,22 +1,30 @@
-# Documentation index
+# MORPH documentation
 
-| Document | Contents |
-|---|---|
-| `PLAN.md` | Implementation plan and measured record: 3 mm targets, directory layout, complete flow status, synthesis detail, physical flow, risks. |
-| `SPEC.md` | `morph_top` specification: ports, 3-byte SPI protocol, register map, MAC datapath, reset domains, clocking, verification results. |
-| `PADPLAN_3MM.md` | (see `../padframe/PADPLAN_3MM.md`) 3 mm / 28-slot pad plan: frame geometry, five-slot assignment, unused pads tied to `GROUND`, top-level wiring, generated artifacts. |
-| `DESIGN_DECISIONS.md` | The five design decisions (negedge clock, async resets, no memory pass, density 0.50, grounded unused pads) and the ABC multi-output correction. |
-| `TAPEOUT_AUDIT.md` | echiphub/SCL Section 3b/3III compliance audit: origin, grid, DRC/LVS (PASS, no waiver), Silicon-number naming and bottom-left placement, pad change. |
-| `Readme_0.8u_digital.txt` | PDK-supplied digital flow notes. |
-| `Reference Document for SCL's Digital Open Souce PDK (0.8um CMOS Process).pdf` | PDK reference manual. |
+[Project overview](../README.md) · [V0 handoff and open items](V0-HANDOFF.md) · [SPI bring-up](BRINGUP.md)
 
-The top-level `README.md` is the entry point (status, quick start, tool
-availability). `WORKLOG.md` at the project root is the chronological record of
-commands run and results obtained. The previous 4×4 mm flow is archived at
-`/home/gold/project morph_4x4_backup`.
+## Design and integration
 
-All docs reflect the **actual** measured 3 mm flow: 1,325 cells, 3,140.35
-Liberty units, 110 `DFCL11`, placement density 0.50 (49.12 % placed), 5 used
-signal pads, 19 unused signal pads tied to `GROUND` in the chip CDL. Planning
-assumptions of 100–300 cells, density 0.10, a 4 mm frame and
-`$HOME/my_dtech_cp8d` were corrected after measurement.
+| Task | Start here | Diagram |
+| --- | --- | --- |
+| Trace a multiply–accumulate operation | [MAC datapath](SPEC.md#4-mac-datapath) | [Two compute lanes](figures/mac-datapath.svg) |
+| Write an SPI driver | [Host protocol](SPEC.md#2-host-protocol) and [register map](SPEC.md#3-register-map) | [START timing](figures/spi-timing.svg) |
+| Review clock edges and reset behavior | [Reset domains](SPEC.md#5-reset-domains) and [clocking](SPEC.md#6-clocking-and-timing) | [Clock and reset distribution](figures/clock-reset.svg) |
+| Connect a microcontroller | [Eight-tap FIR example and SPI transfers](APPLICATIONS.md) | [MCU connections](figures/host-morph-integration.svg) |
+
+[Design decisions](DESIGN_DECISIONS.md) explains the arithmetic, clocking, pad and implementation choices.
+
+## Implementation and verification
+
+- [Implementation guide](IMPLEMENTATION.md) covers scripts, timing constraints and layout inspection.
+- [Verification status](SPEC.md#7-verification-status) summarizes the checks recorded in the specification.
+- [Pad plan](../padframe/PADPLAN_3MM.md) maps signals to the 3 mm frame. See the [pad map](figures/die-pad-map.png) and [annotated layout](figures/os0001-klayout-annotated.png).
+
+## V0 tapeout review
+
+Start with the [V0 handoff](V0-HANDOFF.md) for release-specific evidence. Check [reset release](V0-HANDOFF.md#reset-release) and [the grid audit’s layout identity](V0-HANDOFF.md#physical-verification) before relying on earlier signoff summaries.
+
+[Archived manifest](../deliverables/MANIFEST.txt) · [Review checksums](V0-SHA256SUMS) · [V0 GDS](../deliverables/gds/OS0001_MORPH_05122026_V0.gds)
+
+## Project history
+
+[Implementation plan and measurements](PLAN.md) · [Tapeout guideline audit](TAPEOUT_AUDIT.md) · [Chronological worklog](../WORKLOG.md)
