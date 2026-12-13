@@ -1,12 +1,23 @@
 # MORPH · OS0001
 
-MORPH is a two-lane signed multiply–accumulate coprocessor controlled over SPI. One START command adds two signed 8-bit activation × 4-bit weight products to a 32-bit accumulator. The V0 design targets the SCL CP8D 0.8 µm CMOS process, uses 5 V I/O, and fits a 3 × 3 mm padframe. The functional clock target is 10 MHz.
-
-[Architecture and register map](docs/01_architecture.md) · [SPI bring-up](docs/BRINGUP.md) · [Engineering documentation](docs/README.md) · [V0 handoff](docs/V0-HANDOFF.md)
+MORPH is a two-lane signed multiply–accumulate coprocessor controlled over SPI. One START command adds two signed 8-bit activation × 4-bit weight products to a 32-bit accumulator.
+| Process and I/O | Die | Arithmetic | Clock target |
+| --- | --- | --- | --- |
+| SCL CP8D · 0.8 µm · 5 V I/O | 3 × 3 mm | 2 × signed INT8 × INT4 → 32-bit accumulator | 10 MHz |
 
 ![Annotated KLayout export of the OS0001 die](docs/figures/os0001-klayout-annotated.png)
 
-[Original layout](docs/images/morph_top_chip.png) · [Core detail](docs/images/morph_top_chip_core_zoom.png) · [Pad map](docs/figures/die-pad-map.png)
+[Original layout](docs/images/morph_top_chip.png) · [Core detail](docs/images/morph_top_core.png) · [Pad map](docs/figures/die-pad-map.png)
+
+## Start here
+
+| I want to… | Open |
+| --- | --- |
+| Understand the chip | [Datapath and design decisions](#how-the-chip-works) · [Architecture and register map](docs/01_architecture.md) |
+| Connect a microcontroller | [Host integration](#using-morph-from-a-microcontroller) · [SPI bring-up](docs/BRINGUP.md) |
+| Review timing and physical verification | [Implementation results](#implementation-results) · [Run reports](reports/README.md) |
+| Inspect the tapeout package | [V0 tapeout package](#v0-tapeout-package) · [Handoff and open items](docs/V0-HANDOFF.md) |
+| Run the flow or find files | [Quick start](#reproduce-the-flow) · [Repository map](#repository-map) · [Documentation index](docs/README.md) |
 
 ## How the chip works
 
@@ -43,6 +54,8 @@ The latest documented local run, `20261212_155514_2e25de5`, passed all 16 planne
 | Reset release | Recovery and removal queries returned no paths at all three corners. Closure remains unverified. |
 | Antenna | The generic global-routing check ran. Foundry antenna signoff remains pending. |
 
+## V0 tapeout package
+
 The published V0 GDS is a separate submission snapshot. Its archived grid audit identifies an earlier GDS, so the final V0 grid audit remains open. The V0 handoff records the file identity, checksums, and scope of the archived results.
 
 [V0 GDS](deliverables/gds/OS0001_MORPH_05122026_V0.gds) · [V0 evidence and open items](docs/V0-HANDOFF.md) · [Latest run reports](reports/README.md)
@@ -64,6 +77,8 @@ make status RUN=<run_id>
 make qor RUN=<run_id>
 make compare BASE=<baseline_id> TARGET=<run_id>
 ```
+
+## Repository map
 
 | Path | Contents |
 | --- | --- |
