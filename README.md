@@ -1,98 +1,94 @@
-# MORPH ASIC implementation repository
+# MORPH — OS0001
 
-MORPH (`morph_top`) is a two-lane signed multiply-accumulate coprocessor with a register-based SPI host interface. The design targets the SCL CP8D 0.8 µm, 5 V digital process. The repository contains RTL, testbenches, constraints, flow scripts, documentation, selected layout images, and a protected copy of the previously submitted OS0001 release.
+Two-lane signed multiply–accumulate coprocessor with a Mode 0 SPI slave. The V0 layout uses SCL CP8D 0.8 µm CMOS, 5 V I/O and a 3 × 3 mm padframe. The functional timing target is 10 MHz.
 
-## Design at a glance
+**[Documentation index](docs/README.md)** · **[Design decisions](docs/DESIGN_DECISIONS.md)** · [Design specification](docs/SPEC.md) · [Register map](docs/SPEC.md#3-register-map) · [Verification](docs/SPEC.md#7-verification-status) · [V0 review](docs/V0-HANDOFF.md) · [Bring-up](docs/BRINGUP.md)
 
-- Two parallel signed 8-bit activation × 4-bit weight multipliers; a 13-bit ripple-carry adder combines their products.
-- Two-stage `IDLE → STAGE1 → STAGE2` MAC controller and a signed 32-bit accumulator.
-- Three-byte SPI Mode 0 transactions: `0x02` write and `0x03` read, MSB first. `SCLK` clocks both SPI and MAC logic; MISO launches on its falling edge.
-- Active-low asynchronous global reset and a compound asynchronous SPI parser reset derived from `RESET_N` and `CS_N`.
-- Default timing target recorded in the design constraints: 10 MHz (100 ns period). This is a target, not a measured maximum operating frequency.
+## Key design decisions
 
-See [architecture and register map](docs/01_architecture.md) for protocol details.
+The full rationale is in [doc/DESIGN_DECISIONS.md](docs/DESIGN_DECISIONS.md). The main decisions are surfaced here for quick review:
 
-## Implementation and signoff record
+| Decision | What it means |
+|---|---|
+| Two signed MAC lanes with a registered partial sum | One START accumulates two signed 8×4 products. The operation completes over two additional rising SCLK edges. |
+| Shared external SCLK and falling-edge MISO | The host clock pauses the MAC too. The SDC derives an inverted SCLK_N clock so STA sees the MISO launch edge. |
+| Separate SPI parser reset and compute reset | CS_N resets the SPI parser while operands and accumulator persist; asynchronous reset recovery/removal closure remains unverified. |
+| 3×3 mm frame and grounded unused signal pads | Five signals use functional pads and the 19 unused signal pad inputs are tied to ground. |
+| 50% target placement density | The 3×3 mm die contains a 2×2 mm core. The latest run placed at 49.12% utilization and completed routing. |
+| Exclude multi-output cells from ABC mapping | This avoids the CP8D mapping issue that caused an incorrect result in earlier gate simulation. |
 
-The protected submitted release `OS0001_MORPH_05122026_V0` is preserved separately from working runs. The latest full local run is `20261212_155514_2e25de5` (`final_regression`), which passed all 16 planned stages. It reports 1,325 mapped cells, 110 sequential `DFCL11` cells, 3,140.35 Liberty area units, 49.12% placement utilization, setup slack of +35.05 ns at MAX, and hold slack of +0.27 ns at MAX. Recovery/removal closure remains unverified, foundry antenna signoff is pending, and no release audit was run for this working run. These local results do not establish foundry acceptance. See the [verification](docs/03_verification.md), [timing](docs/06_timing_analysis.md), [physical verification](docs/07_physical_verification.md), and [tapeout](docs/08_tapeout.md) records.
+![Original OS0001 KLayout export annotated with die slots, signals, supplies and silicon ID](docs/figures/os0001-klayout-annotated.png)
 
-The historical tapeout audit records a 3 mm × 3 mm layout, local DRC/LVS results and release checksums. Foundry portal checks and the signed submission form were not verified by that local audit. Review [physical verification](docs/07_physical_verification.md), [timing](docs/06_timing_analysis.md), [tapeout evidence](docs/08_tapeout.md), and [known limitations](docs/09_known_limitations.md) before relying on those results.
+[Original KLayout export](docs/images/morph_top_chip.png) · [Inspect the core](docs/images/morph_top_chip_core_zoom.png) · [View the annotated pad map](docs/figures/die-pad-map.png)
 
-## Host integration and V0 evidence
+**V0 handoff** · [OS0001_MORPH_05122026_V0.gds](deliverables/gds/OS0001_MORPH_05122026_V0.gds) · [Archived manifest](deliverables/MANIFEST.txt) · [Evidence and open items](docs/V0-HANDOFF.md) · [Review checksums](docs/V0-SHA256SUMS)
 
-- [SPI bring-up](docs/BRINGUP.md) and [worked FIR example](docs/APPLICATIONS.md)
-- [Annotated KLayout layout](docs/figures/os0001-klayout-annotated.png) and [pad map](docs/figures/die-pad-map.png)
-- [V0 handoff and open items](docs/V0-HANDOFF.md) and [public V0 deliverables](deliverables/)
+| Check | Archived result | Scope |
+|---|---|---|
+| DRC | [0 violations](deliverables/logs/12_drc.log) | Local CP8D deck |
+| LVS | [Netlists match](deliverables/logs/13_lvs.log) | Assembled chip and compensated IPSH00 reference CDL |
+| Setup / hold | [35.05 ns setup slack at max](deliverables/reports/sta_wns_setup_max.rpt), [0.27 ns hold slack at max](deliverables/reports/sta_wns_hold_max.rpt) | 100 ns target. The STA script gates hold at min ([+0.57 ns](deliverables/reports/sta_wns_hold_min.rpt)); +0.27 ns is the lowest archived hold slack across the three corners. |
+| Reset release | [Coverage unverified at all three corners](docs/V0-HANDOFF.md#reset-release) | Recovery and removal queries returned zero paths |
+| Final-file grid audit | [GDS identity mismatch](docs/V0-HANDOFF.md#physical-verification) | Archived stage-18 log identifies an earlier layout |
+| Antenna | [Generic global-route check](deliverables/reports/morph_top_antenna.rpt) | Foundry disposition open in the archived evidence |
 
-## RTL-to-layout flow
+## Applications and use cases
 
-The intended sequence is RTL simulation → synthesis → gate simulation → floorplan → PDN → placement → CTS → routing → extraction → multi-corner STA → post-layout simulation → chip assembly → physical verification → release audit. Stage entry points are organized in `scripts/01_verification/` through `scripts/14_release/`; configuration is under `config/`, timing constraints under `constraints/`, and design sources under `rtl/` and `tb/`.
+MORPH is a small SPI-controlled fixed-point MAC coprocessor. It can support host-managed weighted sums and dot products in embedded systems; it is not a complete signal-processing or neural-network accelerator.
 
-The latest run completed RTL, synthesis, gate simulation, floorplan, PDN, placement, CTS, routing, antenna estimate, extraction, STA, post-layout simulation, GDS assembly, DRC, LVS, and layout previews. Icarus does not support SDF `INTERCONNECT` entries, so dynamic wire-delay coverage is partial. Recovery/removal closure and foundry antenna signoff remain pending. Start with `config/env.sh` and the stage wrapper’s current dependencies. Working outputs are isolated under `runs/`; the previously submitted GDS/CDL snapshot is preserved separately and must not be regenerated in place.
+| Domain | Potential application |
+| --- | --- |
+| **Healthcare** | Small fixed-point ECG/EMG filtering and signal preprocessing |
+| **Automotive** | Sensor signal conditioning and weighted-sum calculations |
+| **Edge AI / TinyML** | INT8 × INT4 quantized dot-product arithmetic |
+| **Industrial automation** | Low-rate vibration, pressure and temperature sensor filtering |
+| **Robotics** | Weighted-sum arithmetic for embedded sensing and control |
 
-## Quick start
+**FIR filtering example:** An eight-tap FIR filter needs eight coefficient–sample products. MORPH evaluates two products per START, so four sequential MAC operations calculate one output, with host-controlled SPI transactions and accumulator handling.
 
-Run from a POSIX shell (the flow uses Bash and EDA tools):
+![ESP32/STM32-to-MORPH SPI integration architecture](docs/figures/host-morph-integration.svg)
+
+The microcontroller manages input samples, coefficient loading and control; MORPH performs two signed products and accumulates their sum. The V0 design requires extra SCLK edges after START and 5 V-compatible interfaces. These are proposed uses, not application-level performance demonstrations.
+
+[Worked eight-tap FIR example, SPI transaction breakdown and integration notes](docs/APPLICATIONS.md)
+
+## MAC and SPI interface
+
+Each START adds two signed products to a 32-bit accumulator. Stage 1 captures a 13-bit partial sum. Stage 2 sign-extends it and updates the accumulator. The host supplies two more rising SCLK edges after START. Pausing SCLK pauses the MAC.
+
+![Two-lane MAC datapath](docs/figures/mac-datapath.svg)
+
+Transactions are three bytes, MSB first. MOSI is sampled on rising edges. MISO launches on falling edges and remains driven while CS_N is high. Account for the 5 V output when connecting a 3.3 V host. The SDC assumes a 10 ns MOSI hold at the default target.
+
+![Clock and reset distribution](docs/figures/clock-reset.svg)
+
+CS_N resets the SPI parser and transmit logic. Operand, accumulator and MAC state use RESET_N. The waveform shows the final edge of a START write, a pause, and both completion edges with CS_N high.
+
+![START transaction and MAC timing from RTL simulation](docs/figures/spi-timing.svg)
+
+[First-silicon SPI test](docs/BRINGUP.md) · [Design decisions](docs/DESIGN_DECISIONS.md) · [Pad plan and input routing](docs/history/PADPLAN_3MM.md) · [Implementation and flow commands](docs/IMPLEMENTATION.md) · [Historical worklog](docs/history/WORKLOG.md)
+
+
+## Latest local full-flow run
+
+Run `20261212_155514_2e25de5` (`final_regression`, 2026-12-12) passed all 16 planned stages, including synthesis, routing, extracted SPEF-based STA, post-layout simulation, GDS assembly, local DRC and full-chip LVS. The nine plain-text QoR summaries are in [reports](reports/README.md). This run reports setup slack +35.05 ns at MAX and hold slack +0.27 ns at MAX, with zero local DRC and LVS violations. Recovery/removal closure remains unverified, the generic global-route antenna check is not foundry signoff, and no release audit was run. These results are separate from the archived V0 deliverable and do not establish foundry acceptance.
+
+## Run the flow
+
+From a Linux or WSL shell with access to the SCL CP8D PDK and the required EDA tools:
 
 ```bash
-cd "/path/to/project morph"
 make help
 make check
+make run TAG=baseline
 ```
 
-The controller allocates a run before each wrapper loads `config/env.sh`. Set `CP8D_PDK_ROOT` only if the PDK is installed outside `technology/pdk/scl_cp8d/`. Review the preflight output before starting `make run`. `make run` creates working outputs; it does not create or publish a release. A release operation requires explicit `RUN=<run_id>` and `RELEASE_ID=<id>` arguments. Consult [flow and configuration notes](docs/README.md) and the Makefile help for supported targets. Availability of proprietary CP8D collateral, licenses, Docker and EDA tools is environment-dependent.
+Set `CP8D_PDK_ROOT` if your PDK is outside the default local path `technology/pdk/scl_cp8d/`. Each run writes its outputs under `runs/`. See the [engineering documentation](docs/README.md) and [report index](reports/README.md) for the flow, evidence, and open checks.
 
-## Repository map
-
-| Path | Purpose |
-|---|---|
-| `rtl/`, `tb/` | RTL and simulation testbenches |
-| `constraints/` | SDC scenarios |
-| `config/` | Environment and technology configuration |
-| `scripts/` | Stage-oriented flow wrappers and utilities |
-| `technology/` | Local technology discovery and restricted collateral; do not publish proprietary files |
-| `runs/` | Ignored run outputs and legacy unversioned artifacts |
-| `reports/` | Selected generated summaries and run comparisons |
-| `docs/` | Engineering documentation, reviewed layout images, preserved history |
-| `archive/` | Migration inventory and legacy material |
-| `releases/OS0001_MORPH_05122026_V0/` | Protected recovered submission evidence |
-
-## Layout images
-
-These images are existing previews, not regenerated signoff evidence.
-
-![Assembled MORPH chip](docs/images/morph_top_chip.png)
-
-![Core layout](docs/images/morph_top_core.png)
-
-## Documentation
-
-Start at the [engineering documentation index](docs/README.md). It links the architecture, design decisions, verification, synthesis, physical design, timing, physical verification, tapeout record and limitations. The chronological [historical worklog](docs/history/WORKLOG.md) and original [3 mm pad plan](docs/history/PADPLAN_3MM.md) are preserved as historical records.
-
-## Reproduction requirements
-
-A reproducible implementation run requires a POSIX environment with Bash, Python, Make, and the specific simulator, synthesis, OpenROAD/OpenSTA, KLayout and other tools used by the requested stages. It also requires a licensed/authorized CP8D PDK installation and its Liberty, LEF, GDS, extraction and verification resources. Configure the PDK through `CP8D_PDK_ROOT` or the ignored local installation; keep technology collateral out of Git. Historical results alone do not establish that a new run is reproducible or that foundry signoff is complete.
-
-
-## Working with runs
-
-| Command | Effect |
-|---|---|
-| `make run TAG=baseline` | Build through physical checks and layout images in a new run |
-| `make sta` | Build through STA, including prerequisites |
-| `make run FROM=placement TO=sta BASE=<id>` | Reuse verified upstream outputs in a new run |
-| `make status RUN=<id>` | Inspect stage results |
-| `make resume RUN=<id>` | Retry incomplete stages after validating inputs and checkpoints |
-| `make qor RUN=<id>` | Rebuild the dashboard and history |
-| `make compare BASE=<id> TARGET=<id>` | Compare runs with compatible conditions |
-| `make release RUN=<id> RELEASE_ID=<new_id>` | Create a local package using a new OS0001_MORPH_DDMMYYYY_Vn identifier |
-| `make audit RUN=<id> RELEASE_ID=<new_id>` | Verify the selected package and run the layout audit |
-| `make clean RUN=<id>` | Remove one managed run after preserving its summaries |
-
-Replace angle-bracket placeholders with actual IDs. Historical imports and independent simulation checks cannot seed a managed checkpoint or release. The local dashboards, raw logs and recovered foundry package remain outside Git. The history CSV and baseline are available in [reports](reports/README.md).
-
-The migration inventory, script map and rollback ZIP are local files in `archive/legacy_runs/`. Run `python3 -B scripts/common/validate_migration.py` in the original workspace to verify the imported files and protected GDS checksums. Use `python3 -B scripts/common/test_run.py` to exercise the controller with temporary fixtures.
-
-## Run retention
-
-The [nine consolidated reports](reports/README.md) follow the latest successful full run. Failed and partial attempts leave that run intact until the next successful full run. To inspect a failed attempt use `make status RUN=<id>`. Older runs keep a lightweight history for comparisons. The historical baseline and OS0001 release are protected separately.
+| Path | Contents |
+| --- | --- |
+| [rtl/](rtl/) and [tb/](tb/) | Verilog design and testbenches |
+| [config/](config/) and [constraints/](constraints/) | Flow configuration and timing constraints |
+| [scripts/](scripts/) | Stage scripts from simulation through release packaging |
+| [docs/](docs/) and [reports/](reports/) | Engineering guides, diagrams, and run summaries |
+| [deliverables/](deliverables/) | Published OS0001 V0 artifacts and evidence |
