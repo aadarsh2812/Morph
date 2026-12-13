@@ -9,11 +9,31 @@ MORPH is a two-lane signed multiply–accumulate coprocessor controlled over SPI
 
 [Original layout](docs/images/morph_top_chip.png) · [Core detail](docs/images/morph_top_core.png) · [Pad map](docs/figures/die-pad-map.png)
 
+## Results at a glance
+
+| Timing target | Setup slack | Hold slack | Local DRC | Full-chip LVS |
+| --- | --- | --- | --- | --- |
+| 10 MHz (100 ns) | +35.05 ns at MAX | +0.27 ns at MAX | 0 violations | Netlists match |
+
+Results are from the documented local implementation run. See [implementation results](#implementation-results) for reset release and antenna limitations.
+
+## Key design decisions
+
+| Design decision | Effect |
+| --- | --- |
+| Register the lane sum before accumulation | Splits the datapath into a product-and-sum stage and a 32-bit accumulation stage. |
+| Use the host SCLK for the SPI slave and MAC | The host supplies two rising edges after START. Pausing SCLK pauses the MAC. |
+| Launch MISO on the falling SCLK edge | The timing constraints define an inverted generated clock for the MISO register. MISO stays driven when CS_N is high. |
+| Reset the SPI parser on chip deselect | CS_N clears the SPI parser for the next transaction. The operand registers and accumulator persist until global reset or the applicable control command. |
+| Use Schmitt input pads for SCLK and RESET_N | Reduces sensitivity to slow or noisy transitions at the clock and reset inputs. |
+
+[Full design rationale](docs/DESIGN_DECISIONS.md)
+
 ## Start here
 
 | I want to… | Open |
 | --- | --- |
-| Understand the chip | [Datapath and design decisions](#how-the-chip-works) · [Architecture and register map](docs/01_architecture.md) |
+| Understand the chip | [Datapath](#how-the-chip-works) · [Key design decisions](#key-design-decisions) · [Architecture and register map](docs/01_architecture.md) |
 | Connect a microcontroller | [Host integration](#using-morph-from-a-microcontroller) · [SPI bring-up](docs/BRINGUP.md) |
 | Review timing and physical verification | [Implementation results](#implementation-results) · [Run reports](reports/README.md) |
 | Inspect the tapeout package | [V0 tapeout package](#v0-tapeout-package) · [Handoff and open items](docs/V0-HANDOFF.md) |
@@ -24,16 +44,6 @@ MORPH is a two-lane signed multiply–accumulate coprocessor controlled over SPI
 The host loads four operand registers and writes START over SPI Mode 0. The first rising SCLK edge after START captures the 13-bit sum of the two products. The second edge adds that sum to the accumulator and sets the done flag. The host then reads the result across four byte registers.
 
 ![Two-lane MORPH MAC datapath](docs/figures/mac-datapath.svg)
-
-| Design decision | Effect |
-| --- | --- |
-| Register the lane sum before accumulation | Splits the datapath into a product-and-sum stage and a 32-bit accumulation stage. |
-| Use the host SCLK for the SPI slave and MAC | The host supplies two rising edges after START. Pausing SCLK pauses the MAC. |
-| Launch MISO on the falling SCLK edge | The timing constraints define an inverted generated clock for the MISO register. MISO stays driven when CS_N is high. |
-| Reset the SPI parser on chip deselect | CS_N clears the SPI parser for the next transaction. The operand registers and accumulator persist until global reset or the applicable control command. |
-| Use Schmitt input pads for SCLK and RESET_N | Reduces sensitivity to slow or noisy transitions at the clock and reset inputs. |
-
-[Design rationale](docs/DESIGN_DECISIONS.md)
 
 <details>
 <summary>Clock and reset distribution</summary>
