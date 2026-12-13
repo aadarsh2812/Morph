@@ -1,23 +1,45 @@
-# Proprietary PDK and technology collateral
+# Restricted CP8D collateral and local technology installations
+technology/
 src/scl_cp8d/
 src/*.lef
 src/*.gds
-doc/Readme_0.8u_digital.txt
-doc/Reference Document for SCL*
-doc/*.pdf
+padframe/db/
+syn/libpatch/
+docs/reference/
 
-# Mentor handoff bundle
+# Protected recovered submission; keep locally and do not stage during migration
+releases/
+
+
+# Migration archive and legacy material
+archive/
 morph_top_mentor_package/
 morph_top_mentor_package.zip
 
-# Python / OS junk
+# Run outputs, generated reports, logs and temporary tool data
+runs/
+
+log/
+logs/
+work/
+reports/raw/
+*.log
+*.vvp
+*.vcd
+*.fst
+*.wlf
+*.fsdb
+*.odb
+*.def
+*.spef
+*.sdf
+*.tmp
+*.swp
+*.bak
+.cache/
+
+# Python and operating-system junk
 __pycache__/
-*.pyc
+*.py[cod]
 *:Zone.Identifier
 .DS_Store
-
-# PDK padframe database (proprietary)
-padframe/db/
-
-# Patched PDK libs
-syn/libpatch/

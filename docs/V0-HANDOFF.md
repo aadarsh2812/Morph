@@ -15,7 +15,7 @@ sha256sum -c doc/V0-SHA256SUMS
 | Check | Evidence | Scope and disposition |
 |---|---|---|
 | DRC | [Archived run](../deliverables/logs/12_drc.log) | 0 violations with the local CP8D deck. The historical audit leaves portal deck-version confirmation open. |
-| LVS | [Archived run](../deliverables/logs/13_lvs.log), [pad CDL](../deliverables/cdl/io_pad_cp8d.cdl), [compensation script](../tools/patch_pad_cdl.py) | Full-chip netlists match with the isolated-well diode compensation in the working IPSH00 reference. Retain the foundry response alongside this evidence when available. |
+| LVS | [Archived run](../deliverables/logs/13_lvs.log), [pad CDL](../deliverables/cdl/io_pad_cp8d.cdl), [compensation script](../scripts/11_chip_assembly/patch_pad_cdl.py) | Full-chip netlists match with the isolated-well diode compensation in the working IPSH00 reference. Retain the foundry response alongside this evidence when available. |
 | Antenna | [Global-route report](../deliverables/reports/morph_top_antenna.rpt) | Generic limits yielded zero reported violations. Foundry antenna disposition remains open in the archive. |
 | Grid and markings | [V0 audit log](../deliverables/logs/18_tapeout_audit.log) | This log names OS0001_MORPH_TOP_04122026_V0.gds, MD5 196407f75e1699931a01592d38a1704e. The final named GDS has MD5 5f87136da32256dfd25608a3606adb5e. The log’s grid counts apply to the earlier file. Archive a matching audit for the final GDS and record foundry disposition for inherited geometry. |
 | Post-layout simulation | [Minimum SDF](../deliverables/logs/10_postlayout_sdf_min.log), [maximum SDF](../deliverables/logs/10_postlayout_sdf_max.log) | Archived simulation evidence covers the testbench vectors and these timing annotations. |

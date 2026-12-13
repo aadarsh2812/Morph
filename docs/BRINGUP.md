@@ -19,4 +19,4 @@ Use SPI Mode 0, MSB first. Assert CS_N for each three-byte row below and release
 | Read RESULT2 | 03 22 00 | FF |
 | Read RESULT3 | 03 23 00 | FE |
 
-The four bytes reconstruct 0xFFFFFFFE: 3 × (−2) + 4 × 1 = −2. These values and the [waveform](figures/spi-timing.svg) were obtained in Icarus RTL simulation using the repository’s SPI transfer tasks. Waveform times are testbench stimulus times. Board timing assumptions are in the [SDC](../sdc/morph_top.sdc).
+The four bytes reconstruct 0xFFFFFFFE: 3 × (−2) + 4 × 1 = −2. These values and the [waveform](figures/spi-timing.svg) were obtained in Icarus RTL simulation using the repository’s SPI transfer tasks. Waveform times are testbench stimulus times. Board timing assumptions are in the [SDC](../constraints/morph_top.sdc).

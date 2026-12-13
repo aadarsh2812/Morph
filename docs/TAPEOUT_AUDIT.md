@@ -1,5 +1,7 @@
 ﻿# echiphub / SCL tapeout guideline audit
 
+> Historical record. Commands and paths in this page describe the [earlier repository layout](https://github.com/aadarsh2812/Morph/tree/57e2229427028cf9b6757c8d039012751e16c3ea). For the current flow, see the [repository README](../README.md).
+
 Date: 2026-12-05
 
 Scope: the pasted `PROCEDURE FOR TAPE OUT OF DESIGN IN SCL ... THROUGH

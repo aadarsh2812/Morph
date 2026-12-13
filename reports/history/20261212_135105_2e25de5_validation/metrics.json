@@ -1,0 +1,1184 @@
+{
+  "comparison": null,
+  "design": null,
+  "dirty": true,
+  "ended_utc": "2026-12-12T13:51:14.021180+00:00",
+  "git_sha": "2e25de500dbd7482e774913168c02cb84afd5388",
+  "metrics": {
+    "antenna.foundry": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "antenna",
+      "status": "PENDING",
+      "units": null,
+      "value": null
+    },
+    "antenna.generic_net_violations": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "antenna",
+      "status": "UNAVAILABLE",
+      "units": "violations",
+      "value": null
+    },
+    "antenna.generic_pin_violations": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "antenna",
+      "status": "UNAVAILABLE",
+      "units": "violations",
+      "value": null
+    },
+    "coverage.fsm_states": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "coverage",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "coverage.fsm_transitions": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "coverage",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "coverage.functional": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "coverage",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "coverage.line": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "coverage",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "coverage.toggle": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "coverage",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "cts.capacitance_violations": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "cts",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "cts.clock_buffers": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "cts",
+      "status": "UNAVAILABLE",
+      "units": "cells",
+      "value": null
+    },
+    "cts.clock_latency": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "cts",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "cts.clock_sinks": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "cts",
+      "status": "UNAVAILABLE",
+      "units": "pins",
+      "value": null
+    },
+    "cts.clock_skew": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "cts",
+      "status": "UNAVAILABLE",
+      "units": "ns",
+      "value": null
+    },
+    "cts.insertion_delay": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "cts",
+      "status": "UNAVAILABLE",
+      "units": "ns",
+      "value": null
+    },
+    "cts.transition_violations": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "cts",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "drc.database": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "drc",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "drc.signoff_violations": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "drc",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "extraction.annotation_coverage": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "extraction",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "extraction.spef": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "extraction",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "floorplan.core_area": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "floorplan",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "floorplan.core_aspect_ratio": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "floorplan",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "floorplan.core_dimensions": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "floorplan",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "floorplan.placement_rows": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "floorplan",
+      "status": "UNAVAILABLE",
+      "units": "rows",
+      "value": null
+    },
+    "floorplan.target_utilization": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "floorplan",
+      "status": "UNAVAILABLE",
+      "units": "%",
+      "value": null
+    },
+    "lvs.database": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "lvs",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "lvs.mismatches": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "lvs",
+      "status": "UNAVAILABLE",
+      "units": "violations",
+      "value": null
+    },
+    "lvs.top_level_comparison": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "lvs",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "pdn.configuration": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "pdn",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "pdn.ir_drop": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "pdn",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "pdn.power_ground_connectivity": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "pdn",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "physical_verification.padframe": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "physical_verification",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "physical_verification.unused_pad_configuration": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "physical_verification",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "placement.cell_displacement": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "placement",
+      "status": "UNAVAILABLE",
+      "units": "um",
+      "value": null
+    },
+    "placement.congestion": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "placement",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "placement.legalization": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "placement",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "placement.target_density": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "placement",
+      "status": "UNAVAILABLE",
+      "units": "ratio",
+      "value": null
+    },
+    "placement.utilization": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "placement",
+      "status": "UNAVAILABLE",
+      "units": "%",
+      "value": null
+    },
+    "power.activity_source": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "power",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "power.annotation_coverage": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "power",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "power.assumptions": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "power",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "power.internal": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "power",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "power.leakage": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "power",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "power.operating_corner": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "power",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "power.switching": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "power",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "power.total": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "power",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "power.voltage": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "power",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "release.assembled_gds": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "release",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "release.cdl_md5": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "release",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "release.cdl_sha256": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "release",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "release.die_bbox": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "release",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "release.final_cdl": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "release",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "release.final_gds": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "release",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "release.foundry_checks": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "release",
+      "status": "PENDING",
+      "units": null,
+      "value": null
+    },
+    "release.gds_md5": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "release",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "release.gds_sha256": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "release",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "release.layout_grid": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "release",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "release.naming": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "release",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "release.readiness": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "release",
+      "status": "PENDING",
+      "units": null,
+      "value": null
+    },
+    "release.runtime": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": "manifest.json",
+      "stage": "release",
+      "status": "AVAILABLE",
+      "units": "s",
+      "value": 8.903859
+    },
+    "release.silicon_number": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "release",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "release.top_cell": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "release",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "routing.drt_violations": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "routing",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "routing.layer_utilization": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "routing",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "routing.overflow": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "routing",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "routing.routed_nets": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "routing",
+      "status": "UNAVAILABLE",
+      "units": "nets",
+      "value": null
+    },
+    "routing.via_count": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "routing",
+      "status": "UNAVAILABLE",
+      "units": "vias",
+      "value": null
+    },
+    "routing.wirelength": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "routing",
+      "status": "UNAVAILABLE",
+      "units": "um",
+      "value": null
+    },
+    "sdf.max.annotation": {
+      "corner": "max",
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": "logs/raw/10_postlayout_sdf_max.log",
+      "stage": "sdf",
+      "status": "INCOMPLETE",
+      "units": null,
+      "value": "INTERCONNECT unsupported by simulator"
+    },
+    "sdf.max.observed_clock_to_out": {
+      "corner": "max",
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": "logs/raw/10_postlayout_sdf_max.log",
+      "stage": "sdf",
+      "status": "AVAILABLE",
+      "units": "ps",
+      "value": 15000
+    },
+    "sdf.min.annotation": {
+      "corner": "min",
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": "logs/raw/10_postlayout_sdf_min.log",
+      "stage": "sdf",
+      "status": "INCOMPLETE",
+      "units": null,
+      "value": "INTERCONNECT unsupported by simulator"
+    },
+    "sdf.min.observed_clock_to_out": {
+      "corner": "min",
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": "logs/raw/10_postlayout_sdf_min.log",
+      "stage": "sdf",
+      "status": "AVAILABLE",
+      "units": "ps",
+      "value": 6000
+    },
+    "sim.00_rtl_sim": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": "logs/raw/00_rtl_sim.log",
+      "stage": "sim",
+      "status": "PASS",
+      "units": "failed test messages",
+      "value": 0
+    },
+    "sim.00_rtl_sim.vectors": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": "logs/raw/00_rtl_sim.log",
+      "stage": "sim",
+      "status": "AVAILABLE",
+      "units": "vectors",
+      "value": 14
+    },
+    "sim.02_gate_sim": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": "logs/raw/02_gate_sim.log",
+      "stage": "sim",
+      "status": "PASS",
+      "units": "failed test messages",
+      "value": 0
+    },
+    "sim.02_gate_sim.vectors": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": "logs/raw/02_gate_sim.log",
+      "stage": "sim",
+      "status": "AVAILABLE",
+      "units": "vectors",
+      "value": 14
+    },
+    "sim.10_postlayout_sdf_max": {
+      "corner": "max",
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": "logs/raw/10_postlayout_sdf_max.log",
+      "stage": "sim",
+      "status": "PASS",
+      "units": "failed test messages",
+      "value": 0
+    },
+    "sim.10_postlayout_sdf_max.vectors": {
+      "corner": "max",
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": "logs/raw/10_postlayout_sdf_max.log",
+      "stage": "sim",
+      "status": "AVAILABLE",
+      "units": "vectors",
+      "value": 14
+    },
+    "sim.10_postlayout_sdf_min": {
+      "corner": "min",
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": "logs/raw/10_postlayout_sdf_min.log",
+      "stage": "sim",
+      "status": "PASS",
+      "units": "failed test messages",
+      "value": 0
+    },
+    "sim.10_postlayout_sdf_min.vectors": {
+      "corner": "min",
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": "logs/raw/10_postlayout_sdf_min.log",
+      "stage": "sim",
+      "status": "AVAILABLE",
+      "units": "vectors",
+      "value": 14
+    },
+    "sim.10_postlayout_sim": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": "logs/raw/10_postlayout_sim.log",
+      "stage": "sim",
+      "status": "PASS",
+      "units": "failed test messages",
+      "value": 0
+    },
+    "sim.10_postlayout_sim.vectors": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": "logs/raw/10_postlayout_sim.log",
+      "stage": "sim",
+      "status": "AVAILABLE",
+      "units": "vectors",
+      "value": 14
+    },
+    "synthesis.buffer_count": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "synthesis",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "synthesis.cell_area": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "synthesis",
+      "status": "UNAVAILABLE",
+      "units": "Liberty area units",
+      "value": null
+    },
+    "synthesis.cell_count": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "synthesis",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "synthesis.combinational_cell_count": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "synthesis",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "synthesis.flip_flop_count": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "synthesis",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "synthesis.inferred_structures": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "synthesis",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "synthesis.inverter_count": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "synthesis",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "synthesis.sequential_cell_count": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "synthesis",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "timing.clock_period": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "timing",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "timing.clock_port": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "timing",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "timing.corner_configuration": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "timing",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "timing.exceptions": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "timing",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "timing.hold_path.max": {
+      "corner": "max",
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "timing",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "timing.hold_path.min": {
+      "corner": "min",
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "timing",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "timing.hold_path.typ": {
+      "corner": "typ",
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "timing",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "timing.hold_tns.max": {
+      "corner": "max",
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "timing",
+      "status": "UNAVAILABLE",
+      "units": "ns",
+      "value": null
+    },
+    "timing.hold_tns.min": {
+      "corner": "min",
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "timing",
+      "status": "UNAVAILABLE",
+      "units": "ns",
+      "value": null
+    },
+    "timing.hold_tns.typ": {
+      "corner": "typ",
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "timing",
+      "status": "UNAVAILABLE",
+      "units": "ns",
+      "value": null
+    },
+    "timing.hold_wns.max": {
+      "corner": "max",
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "timing",
+      "status": "UNAVAILABLE",
+      "units": "ns",
+      "value": null
+    },
+    "timing.hold_wns.min": {
+      "corner": "min",
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "timing",
+      "status": "UNAVAILABLE",
+      "units": "ns",
+      "value": null
+    },
+    "timing.hold_wns.typ": {
+      "corner": "typ",
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "timing",
+      "status": "UNAVAILABLE",
+      "units": "ns",
+      "value": null
+    },
+    "timing.hold_worst_slack.max": {
+      "corner": "max",
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "timing",
+      "status": "UNAVAILABLE",
+      "units": "ns",
+      "value": null
+    },
+    "timing.hold_worst_slack.min": {
+      "corner": "min",
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "timing",
+      "status": "UNAVAILABLE",
+      "units": "ns",
+      "value": null
+    },
+    "timing.hold_worst_slack.typ": {
+      "corner": "typ",
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "timing",
+      "status": "UNAVAILABLE",
+      "units": "ns",
+      "value": null
+    },
+    "timing.recovery_path.max": {
+      "corner": "max",
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "timing",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "timing.recovery_path.min": {
+      "corner": "min",
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "timing",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "timing.recovery_path.typ": {
+      "corner": "typ",
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "timing",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "timing.removal_path.max": {
+      "corner": "max",
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "timing",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "timing.removal_path.min": {
+      "corner": "min",
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "timing",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "timing.removal_path.typ": {
+      "corner": "typ",
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "timing",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "timing.sdc": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "timing",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "timing.setup_path.max": {
+      "corner": "max",
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "timing",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "timing.setup_path.min": {
+      "corner": "min",
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "timing",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "timing.setup_path.typ": {
+      "corner": "typ",
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "timing",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "timing.setup_tns.max": {
+      "corner": "max",
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "timing",
+      "status": "UNAVAILABLE",
+      "units": "ns",
+      "value": null
+    },
+    "timing.setup_tns.min": {
+      "corner": "min",
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "timing",
+      "status": "UNAVAILABLE",
+      "units": "ns",
+      "value": null
+    },
+    "timing.setup_tns.typ": {
+      "corner": "typ",
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "timing",
+      "status": "UNAVAILABLE",
+      "units": "ns",
+      "value": null
+    },
+    "timing.setup_wns.max": {
+      "corner": "max",
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "timing",
+      "status": "UNAVAILABLE",
+      "units": "ns",
+      "value": null
+    },
+    "timing.setup_wns.min": {
+      "corner": "min",
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "timing",
+      "status": "UNAVAILABLE",
+      "units": "ns",
+      "value": null
+    },
+    "timing.setup_wns.typ": {
+      "corner": "typ",
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "timing",
+      "status": "UNAVAILABLE",
+      "units": "ns",
+      "value": null
+    },
+    "timing.setup_worst_slack.max": {
+      "corner": "max",
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "timing",
+      "status": "UNAVAILABLE",
+      "units": "ns",
+      "value": null
+    },
+    "timing.setup_worst_slack.min": {
+      "corner": "min",
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "timing",
+      "status": "UNAVAILABLE",
+      "units": "ns",
+      "value": null
+    },
+    "timing.setup_worst_slack.typ": {
+      "corner": "typ",
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "timing",
+      "status": "UNAVAILABLE",
+      "units": "ns",
+      "value": null
+    },
+    "timing.target_frequency": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "timing",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "timing.violating_endpoints": {
+      "corner": null,
+      "run_id": "20261212_135105_2e25de5_validation",
+      "source": null,
+      "stage": "timing",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    }
+  },
+  "plan": null,
+  "raw_reports": [],
+  "run_id": "20261212_135105_2e25de5_validation",
+  "schema_version": 1,
+  "stages": {
+    "00_rtl_sim": {
+      "exit_code": 0,
+      "seconds": 1.05,
+      "status": "PASS"
+    },
+    "02_gate_sim": {
+      "exit_code": 0,
+      "seconds": 1.16,
+      "status": "PASS"
+    },
+    "10_postlayout_sdf_max": {
+      "annotation": "partial",
+      "exit_code": 0,
+      "seconds": 2.03,
+      "status": "PASS",
+      "unsupported_interconnect": 3165
+    },
+    "10_postlayout_sdf_min": {
+      "annotation": "partial",
+      "exit_code": 0,
+      "seconds": 1.75,
+      "status": "PASS",
+      "unsupported_interconnect": 3165
+    },
+    "10_postlayout_sim": {
+      "exit_code": 0,
+      "seconds": 1.5,
+      "status": "PASS"
+    }
+  },
+  "started_utc": "2026-12-12T13:51:05.117321+00:00",
+  "status": "INCOMPLETE",
+  "tag": "Independent simulation using imported inputs, no new synthesis or routing",
+  "tools": {
+    "iverilog": "Icarus Verilog version 12.0 (devel) (s20150603-1539-g2693dd32b)"
+  }
+}

@@ -1,0 +1,1800 @@
+{
+  "comparison": {
+    "constraints": "ff1aa38aa1a8a2f482650cbe55a1702948d084b1042dd006d9c5545abe94b27f",
+    "corners": "min,typ,max",
+    "library_units": "Liberty",
+    "pdk": "d8d98f9b97fc796d14a00612b9f169e55c68d3ef86065db7dd7ea3a7045fb9e4",
+    "power_assumptions": "unavailable"
+  },
+  "design": {
+    "clock_period_ns": "100",
+    "clock_port": "SCLK",
+    "silicon": "OS0001",
+    "technology": "SCL CP8D",
+    "top": "morph_top"
+  },
+  "dirty": true,
+  "ended_utc": "2026-12-12T14:26:49+00:00",
+  "git_sha": "2e25de500dbd7482e774913168c02cb84afd5388",
+  "metrics": {
+    "antenna.foundry": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": "reports/raw/signoff/morph_top_antenna.rpt",
+      "stage": "antenna",
+      "status": "PENDING",
+      "units": null,
+      "value": null
+    },
+    "antenna.generic_net_violations": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": "reports/raw/signoff/morph_top_antenna.rpt",
+      "stage": "antenna",
+      "status": "AVAILABLE",
+      "units": "violations",
+      "value": 0
+    },
+    "antenna.generic_pin_violations": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": "reports/raw/signoff/morph_top_antenna.rpt",
+      "stage": "antenna",
+      "status": "AVAILABLE",
+      "units": "violations",
+      "value": 0
+    },
+    "assembly.top_cell": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": "logs/raw/11_gds.log",
+      "stage": "assembly",
+      "status": "AVAILABLE",
+      "units": null,
+      "value": "OS0001"
+    },
+    "coverage.fsm_states": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": null,
+      "stage": "coverage",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "coverage.fsm_transitions": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": null,
+      "stage": "coverage",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "coverage.functional": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": null,
+      "stage": "coverage",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "coverage.line": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": null,
+      "stage": "coverage",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "coverage.toggle": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": null,
+      "stage": "coverage",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "cts.capacitance_violations": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": null,
+      "stage": "cts",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "cts.clock_buffers": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": "logs/raw/06_cts.log",
+      "stage": "cts",
+      "status": "AVAILABLE",
+      "units": "cells",
+      "value": 9
+    },
+    "cts.clock_latency": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": null,
+      "stage": "cts",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "cts.clock_sinks": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": "logs/raw/06_cts.log",
+      "stage": "cts",
+      "status": "AVAILABLE",
+      "units": "pins",
+      "value": 110
+    },
+    "cts.clock_skew": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": "logs/raw/06_cts.log",
+      "stage": "cts",
+      "status": "UNAVAILABLE",
+      "units": "ns",
+      "value": null
+    },
+    "cts.insertion_delay": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": "logs/raw/06_cts.log",
+      "stage": "cts",
+      "status": "UNAVAILABLE",
+      "units": "ns",
+      "value": null
+    },
+    "cts.transition_violations": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": null,
+      "stage": "cts",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "drc.database": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": "reports/raw/signoff/morph_top_drc.lyrdb",
+      "stage": "drc",
+      "status": "AVAILABLE",
+      "units": null,
+      "value": "morph_top_drc.lyrdb"
+    },
+    "drc.signoff_violations": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": "reports/raw/signoff/morph_top_drc.lyrdb",
+      "stage": "drc",
+      "status": "PASS",
+      "units": "database items",
+      "value": 0
+    },
+    "extraction.annotation_coverage": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": null,
+      "stage": "extraction",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "extraction.nets": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": "logs/raw/08_rcx.log",
+      "stage": "extraction",
+      "status": "AVAILABLE",
+      "units": "nets",
+      "value": 1517
+    },
+    "extraction.spef": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": "pnr/08_extraction/morph_top.spef",
+      "stage": "extraction",
+      "status": "AVAILABLE",
+      "units": null,
+      "value": "morph_top.spef"
+    },
+    "floorplan.core_area": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": "logs/raw/03_floorplan.log",
+      "stage": "floorplan",
+      "status": "AVAILABLE",
+      "units": "um^2",
+      "value": 4000000.0
+    },
+    "floorplan.core_aspect_ratio": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": "logs/raw/03_floorplan.log",
+      "stage": "floorplan",
+      "status": "AVAILABLE",
+      "units": null,
+      "value": 1.0
+    },
+    "floorplan.core_dimensions": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": "logs/raw/03_floorplan.log",
+      "stage": "floorplan",
+      "status": "AVAILABLE",
+      "units": "um",
+      "value": [
+        2000.0,
+        2000.0
+      ]
+    },
+    "floorplan.die_area": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": "logs/raw/03_floorplan.log",
+      "stage": "floorplan",
+      "status": "AVAILABLE",
+      "units": "um^2",
+      "value": 9000000.0
+    },
+    "floorplan.die_dimensions": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": "logs/raw/03_floorplan.log",
+      "stage": "floorplan",
+      "status": "AVAILABLE",
+      "units": "um",
+      "value": [
+        3000.0,
+        3000.0
+      ]
+    },
+    "floorplan.placement_rows": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": "logs/raw/03_floorplan.log",
+      "stage": "floorplan",
+      "status": "AVAILABLE",
+      "units": "rows",
+      "value": 39
+    },
+    "floorplan.target_utilization": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": "logs/raw/03_floorplan.log",
+      "stage": "floorplan",
+      "status": "UNAVAILABLE",
+      "units": "%",
+      "value": null
+    },
+    "lvs.database": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": "reports/raw/signoff/morph_top_lvs.lvsdb",
+      "stage": "lvs",
+      "status": "AVAILABLE",
+      "units": null,
+      "value": "morph_top_lvs.lvsdb"
+    },
+    "lvs.mismatches": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": "reports/raw/signoff/morph_top_lvs.lvsdb",
+      "stage": "lvs",
+      "status": "PASS",
+      "units": "violations",
+      "value": 0
+    },
+    "lvs.top_level_comparison": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": "logs/raw/13_lvs.log",
+      "stage": "lvs",
+      "status": "PASS",
+      "units": null,
+      "value": null
+    },
+    "pdn.configuration": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": null,
+      "stage": "pdn",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "pdn.grid": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": "logs/raw/04_pdn.log",
+      "stage": "pdn",
+      "status": "AVAILABLE",
+      "units": null,
+      "value": "Core_1"
+    },
+    "pdn.ir_drop": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": null,
+      "stage": "pdn",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "pdn.power_ground_connectivity": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": null,
+      "stage": "pdn",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "pdn.supply_nets": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": "pnr/04_pdn/morph_top_pdn.def",
+      "stage": "pdn",
+      "status": "AVAILABLE",
+      "units": null,
+      "value": "GROUND, VDD"
+    },
+    "physical_verification.padframe": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": "logs/raw/11_gds.log",
+      "stage": "physical_verification",
+      "status": "AVAILABLE",
+      "units": null,
+      "value": "PASS"
+    },
+    "physical_verification.power_pads": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": "logs/raw/11_gds.log",
+      "stage": "physical_verification",
+      "status": "AVAILABLE",
+      "units": "pads",
+      "value": 4
+    },
+    "physical_verification.unused_pad_configuration": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": "signoff/11_chip_assembly/padframe/unused_pad_ties.txt",
+      "stage": "physical_verification",
+      "status": "AVAILABLE",
+      "units": null,
+      "value": "unused_pad_ties.txt"
+    },
+    "physical_verification.unused_pads": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": "logs/raw/11_gds.log",
+      "stage": "physical_verification",
+      "status": "AVAILABLE",
+      "units": "pads",
+      "value": 19
+    },
+    "physical_verification.used_pads": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": "logs/raw/11_gds.log",
+      "stage": "physical_verification",
+      "status": "AVAILABLE",
+      "units": "pads",
+      "value": 5
+    },
+    "placement.cell_displacement": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": "logs/raw/05_placement.log",
+      "stage": "placement",
+      "status": "AVAILABLE",
+      "units": "um",
+      "value": 74711.9
+    },
+    "placement.congestion": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": null,
+      "stage": "placement",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "placement.legalization": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": null,
+      "stage": "placement",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "placement.max_displacement": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": "logs/raw/05_placement.log",
+      "stage": "placement",
+      "status": "AVAILABLE",
+      "units": "um",
+      "value": 839.3
+    },
+    "placement.target_density": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": "logs/raw/05_placement.log",
+      "stage": "placement",
+      "status": "AVAILABLE",
+      "units": "ratio",
+      "value": 0.5
+    },
+    "placement.utilization": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": "logs/raw/05_placement.log",
+      "stage": "placement",
+      "status": "AVAILABLE",
+      "units": "%",
+      "value": 49.12
+    },
+    "power.activity_source": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": null,
+      "stage": "power",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "power.annotation_coverage": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": null,
+      "stage": "power",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "power.assumptions": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": null,
+      "stage": "power",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "power.internal": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": null,
+      "stage": "power",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "power.leakage": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": null,
+      "stage": "power",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "power.operating_corner": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": null,
+      "stage": "power",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "power.switching": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": null,
+      "stage": "power",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "power.total": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": null,
+      "stage": "power",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "power.voltage": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": null,
+      "stage": "power",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "release.assembled_gds": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": "signoff/11_chip_assembly/gds/morph_top_chip.gds",
+      "stage": "release",
+      "status": "AVAILABLE",
+      "units": null,
+      "value": "morph_top_chip.gds"
+    },
+    "release.cdl_md5": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": "signoff/11_chip_assembly/cdl/morph_top_chip.cdl",
+      "stage": "release",
+      "status": "AVAILABLE",
+      "units": null,
+      "value": "cc56c3f02b84e8ba6ee392055769bfec"
+    },
+    "release.cdl_sha256": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": "signoff/11_chip_assembly/cdl/morph_top_chip.cdl",
+      "stage": "release",
+      "status": "AVAILABLE",
+      "units": null,
+      "value": "189e34d161f56a7b909c29c6c113d34acaf277d071fba40e3a817da2e80a76dd"
+    },
+    "release.die_bbox": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": null,
+      "stage": "release",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "release.final_cdl": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": "signoff/11_chip_assembly/cdl/morph_top_chip.cdl",
+      "stage": "release",
+      "status": "AVAILABLE",
+      "units": null,
+      "value": "morph_top_chip.cdl"
+    },
+    "release.final_gds": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": null,
+      "stage": "release",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "release.foundry_checks": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": null,
+      "stage": "release",
+      "status": "PENDING",
+      "units": null,
+      "value": null
+    },
+    "release.gds_md5": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": null,
+      "stage": "release",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "release.gds_sha256": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": null,
+      "stage": "release",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "release.layout_grid": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": null,
+      "stage": "release",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "release.naming": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": null,
+      "stage": "release",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "release.readiness": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": null,
+      "stage": "release",
+      "status": "PENDING",
+      "units": null,
+      "value": null
+    },
+    "release.runtime": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": "manifest.json",
+      "stage": "release",
+      "status": "AVAILABLE",
+      "units": "s",
+      "value": 139.0
+    },
+    "release.silicon_number": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": "manifest.json",
+      "stage": "release",
+      "status": "AVAILABLE",
+      "units": null,
+      "value": "OS0001"
+    },
+    "release.top_cell": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": null,
+      "stage": "release",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "routing.drt_report": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": "reports/raw/physical_design/morph_top_drt_drc.rpt",
+      "stage": "routing",
+      "status": "AVAILABLE",
+      "units": null,
+      "value": "morph_top_drt_drc.rpt"
+    },
+    "routing.drt_violations": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": "logs/raw/07_routing.log",
+      "stage": "routing",
+      "status": "AVAILABLE",
+      "units": "violations",
+      "value": 0
+    },
+    "routing.layer_utilization": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": null,
+      "stage": "routing",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "routing.overflow": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": null,
+      "stage": "routing",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "routing.routed_nets": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": "logs/raw/07_routing.log",
+      "stage": "routing",
+      "status": "AVAILABLE",
+      "units": "nets",
+      "value": 1354
+    },
+    "routing.via_count": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": "logs/raw/07_routing.log",
+      "stage": "routing",
+      "status": "AVAILABLE",
+      "units": "vias",
+      "value": 4554
+    },
+    "routing.wirelength": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": "logs/raw/07_routing.log",
+      "stage": "routing",
+      "status": "AVAILABLE",
+      "units": "um",
+      "value": 450167.0
+    },
+    "sdf.max.annotation": {
+      "corner": "max",
+      "run_id": "20261212_142430_2e25de5",
+      "source": "logs/raw/10_postlayout_sdf_max.log",
+      "stage": "sdf",
+      "status": "INCOMPLETE",
+      "units": null,
+      "value": "INTERCONNECT unsupported by simulator"
+    },
+    "sdf.max.observed_clock_to_out": {
+      "corner": "max",
+      "run_id": "20261212_142430_2e25de5",
+      "source": "logs/raw/10_postlayout_sdf_max.log",
+      "stage": "sdf",
+      "status": "AVAILABLE",
+      "units": "ps",
+      "value": 15000
+    },
+    "sdf.min.annotation": {
+      "corner": "min",
+      "run_id": "20261212_142430_2e25de5",
+      "source": "logs/raw/10_postlayout_sdf_min.log",
+      "stage": "sdf",
+      "status": "INCOMPLETE",
+      "units": null,
+      "value": "INTERCONNECT unsupported by simulator"
+    },
+    "sdf.min.observed_clock_to_out": {
+      "corner": "min",
+      "run_id": "20261212_142430_2e25de5",
+      "source": "logs/raw/10_postlayout_sdf_min.log",
+      "stage": "sdf",
+      "status": "AVAILABLE",
+      "units": "ps",
+      "value": 6000
+    },
+    "sim.00_rtl_sim": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": "logs/raw/00_rtl_sim.log",
+      "stage": "sim",
+      "status": "PASS",
+      "units": "failed test messages",
+      "value": 0
+    },
+    "sim.00_rtl_sim.vectors": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": "logs/raw/00_rtl_sim.log",
+      "stage": "sim",
+      "status": "AVAILABLE",
+      "units": "vectors",
+      "value": 14
+    },
+    "sim.02_gate_sim": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": "logs/raw/02_gate_sim.log",
+      "stage": "sim",
+      "status": "PASS",
+      "units": "failed test messages",
+      "value": 0
+    },
+    "sim.02_gate_sim.vectors": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": "logs/raw/02_gate_sim.log",
+      "stage": "sim",
+      "status": "AVAILABLE",
+      "units": "vectors",
+      "value": 14
+    },
+    "sim.10_postlayout_sdf_max": {
+      "corner": "max",
+      "run_id": "20261212_142430_2e25de5",
+      "source": "logs/raw/10_postlayout_sdf_max.log",
+      "stage": "sim",
+      "status": "PASS",
+      "units": "failed test messages",
+      "value": 0
+    },
+    "sim.10_postlayout_sdf_max.vectors": {
+      "corner": "max",
+      "run_id": "20261212_142430_2e25de5",
+      "source": "logs/raw/10_postlayout_sdf_max.log",
+      "stage": "sim",
+      "status": "AVAILABLE",
+      "units": "vectors",
+      "value": 14
+    },
+    "sim.10_postlayout_sdf_min": {
+      "corner": "min",
+      "run_id": "20261212_142430_2e25de5",
+      "source": "logs/raw/10_postlayout_sdf_min.log",
+      "stage": "sim",
+      "status": "PASS",
+      "units": "failed test messages",
+      "value": 0
+    },
+    "sim.10_postlayout_sdf_min.vectors": {
+      "corner": "min",
+      "run_id": "20261212_142430_2e25de5",
+      "source": "logs/raw/10_postlayout_sdf_min.log",
+      "stage": "sim",
+      "status": "AVAILABLE",
+      "units": "vectors",
+      "value": 14
+    },
+    "sim.10_postlayout_sim": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": "logs/raw/10_postlayout_sim.log",
+      "stage": "sim",
+      "status": "PASS",
+      "units": "failed test messages",
+      "value": 0
+    },
+    "sim.10_postlayout_sim.vectors": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": "logs/raw/10_postlayout_sim.log",
+      "stage": "sim",
+      "status": "AVAILABLE",
+      "units": "vectors",
+      "value": 14
+    },
+    "synthesis.buffer_count": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": "logs/raw/01_synthesis.log",
+      "stage": "synthesis",
+      "status": "AVAILABLE",
+      "units": "cells",
+      "value": 1
+    },
+    "synthesis.cell_area": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": "logs/raw/01_synthesis.log",
+      "stage": "synthesis",
+      "status": "AVAILABLE",
+      "units": "Liberty area units",
+      "value": 3140.35
+    },
+    "synthesis.cell_count": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": "logs/raw/01_synthesis.log",
+      "stage": "synthesis",
+      "status": "AVAILABLE",
+      "units": "cells",
+      "value": 1325
+    },
+    "synthesis.cell_distribution": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": "logs/raw/01_synthesis.log",
+      "stage": "synthesis",
+      "status": "AVAILABLE",
+      "units": null,
+      "value": {
+        "ADNR00": 78,
+        "AND200": 62,
+        "AND300": 28,
+        "AND400": 16,
+        "AOI400": 44,
+        "BUFF00": 1,
+        "DFCL11": 110,
+        "INVR00": 102,
+        "MX2100": 46,
+        "NND200": 233,
+        "NND300": 12,
+        "NND400": 1,
+        "NOR200": 206,
+        "NOR300": 41,
+        "NOR400": 5,
+        "OAI400": 7,
+        "OR2100": 67,
+        "OR3100": 28,
+        "OR4100": 1,
+        "ORND00": 117,
+        "XNR200": 92,
+        "XOR200": 28
+      }
+    },
+    "synthesis.combinational_cell_count": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": "logs/raw/01_synthesis.log",
+      "stage": "synthesis",
+      "status": "AVAILABLE",
+      "units": "cells (includes ties)",
+      "value": 1215
+    },
+    "synthesis.flip_flop_count": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": "logs/raw/01_synthesis.log",
+      "stage": "synthesis",
+      "status": "AVAILABLE",
+      "units": "cells",
+      "value": 110
+    },
+    "synthesis.inferred_structures": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": "logs/raw/01_synthesis.log",
+      "stage": "synthesis",
+      "status": "AVAILABLE",
+      "units": null,
+      "value": {
+        "register_creation_records": 18
+      }
+    },
+    "synthesis.inverter_count": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": "logs/raw/01_synthesis.log",
+      "stage": "synthesis",
+      "status": "AVAILABLE",
+      "units": "cells",
+      "value": 102
+    },
+    "synthesis.sequential_cell_count": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": "logs/raw/01_synthesis.log",
+      "stage": "synthesis",
+      "status": "AVAILABLE",
+      "units": "cells",
+      "value": 110
+    },
+    "synthesis.warning_count": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": "logs/raw/01_synthesis.log",
+      "stage": "synthesis",
+      "status": "AVAILABLE",
+      "units": "log messages",
+      "value": 0
+    },
+    "synthesis.yosys_version": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": "logs/raw/01_synthesis.log",
+      "stage": "synthesis",
+      "status": "AVAILABLE",
+      "units": null,
+      "value": "Yosys 0.33 (git sha1 2584903a060)"
+    },
+    "timing.annotation_coverage.max": {
+      "corner": "max",
+      "run_id": "20261212_142430_2e25de5",
+      "source": "logs/raw/09_sta_max.log",
+      "stage": "timing",
+      "status": "UNAVAILABLE",
+      "units": "%",
+      "value": null
+    },
+    "timing.annotation_coverage.min": {
+      "corner": "min",
+      "run_id": "20261212_142430_2e25de5",
+      "source": "logs/raw/09_sta_min.log",
+      "stage": "timing",
+      "status": "UNAVAILABLE",
+      "units": "%",
+      "value": null
+    },
+    "timing.annotation_coverage.typ": {
+      "corner": "typ",
+      "run_id": "20261212_142430_2e25de5",
+      "source": "logs/raw/09_sta_typ.log",
+      "stage": "timing",
+      "status": "UNAVAILABLE",
+      "units": "%",
+      "value": null
+    },
+    "timing.clock_period": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": "manifest.json",
+      "stage": "timing",
+      "status": "AVAILABLE",
+      "units": "ns",
+      "value": 100.0
+    },
+    "timing.clock_port": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": "manifest.json",
+      "stage": "timing",
+      "status": "AVAILABLE",
+      "units": null,
+      "value": "SCLK"
+    },
+    "timing.corner_configuration": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": "manifest.json",
+      "stage": "timing",
+      "status": "AVAILABLE",
+      "units": null,
+      "value": "min,typ,max"
+    },
+    "timing.exceptions": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": null,
+      "stage": "timing",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    },
+    "timing.hold_path.max": {
+      "corner": "max",
+      "run_id": "20261212_142430_2e25de5",
+      "source": "reports/raw/timing/max/sta_hold_max.rpt",
+      "stage": "timing",
+      "status": "PASS",
+      "units": "ns",
+      "value": {
+        "endpoint": "_2566_ (rising edge-triggered flip-flop clocked by SCLK)",
+        "slack_ns": 0.27,
+        "startpoint": "MOSI (input port clocked by SCLK)"
+      }
+    },
+    "timing.hold_path.min": {
+      "corner": "min",
+      "run_id": "20261212_142430_2e25de5",
+      "source": "reports/raw/timing/min/sta_hold_min.rpt",
+      "stage": "timing",
+      "status": "PASS",
+      "units": "ns",
+      "value": {
+        "endpoint": "_2611_ (rising edge-triggered flip-flop clocked by SCLK)",
+        "slack_ns": 0.57,
+        "startpoint": "CS_N (input port clocked by SCLK)"
+      }
+    },
+    "timing.hold_path.typ": {
+      "corner": "typ",
+      "run_id": "20261212_142430_2e25de5",
+      "source": "reports/raw/timing/typ/sta_hold_typ.rpt",
+      "stage": "timing",
+      "status": "PASS",
+      "units": "ns",
+      "value": {
+        "endpoint": "_2611_ (rising edge-triggered flip-flop clocked by SCLK)",
+        "slack_ns": 0.58,
+        "startpoint": "CS_N (input port clocked by SCLK)"
+      }
+    },
+    "timing.hold_tns.max": {
+      "corner": "max",
+      "run_id": "20261212_142430_2e25de5",
+      "source": "reports/raw/timing/max/sta_tns_hold_max.rpt",
+      "stage": "timing",
+      "status": "AVAILABLE",
+      "units": "ns",
+      "value": 0.0
+    },
+    "timing.hold_tns.min": {
+      "corner": "min",
+      "run_id": "20261212_142430_2e25de5",
+      "source": "reports/raw/timing/min/sta_tns_hold_min.rpt",
+      "stage": "timing",
+      "status": "AVAILABLE",
+      "units": "ns",
+      "value": 0.0
+    },
+    "timing.hold_tns.typ": {
+      "corner": "typ",
+      "run_id": "20261212_142430_2e25de5",
+      "source": "reports/raw/timing/typ/sta_tns_hold_typ.rpt",
+      "stage": "timing",
+      "status": "AVAILABLE",
+      "units": "ns",
+      "value": 0.0
+    },
+    "timing.hold_wns.max": {
+      "corner": "max",
+      "run_id": "20261212_142430_2e25de5",
+      "source": "reports/raw/timing/max/sta_wns_hold_max.rpt",
+      "stage": "timing",
+      "status": "AVAILABLE",
+      "units": "ns",
+      "value": 0.0
+    },
+    "timing.hold_wns.min": {
+      "corner": "min",
+      "run_id": "20261212_142430_2e25de5",
+      "source": "reports/raw/timing/min/sta_wns_hold_min.rpt",
+      "stage": "timing",
+      "status": "AVAILABLE",
+      "units": "ns",
+      "value": 0.0
+    },
+    "timing.hold_wns.typ": {
+      "corner": "typ",
+      "run_id": "20261212_142430_2e25de5",
+      "source": "reports/raw/timing/typ/sta_wns_hold_typ.rpt",
+      "stage": "timing",
+      "status": "AVAILABLE",
+      "units": "ns",
+      "value": 0.0
+    },
+    "timing.hold_worst_slack.max": {
+      "corner": "max",
+      "run_id": "20261212_142430_2e25de5",
+      "source": "reports/raw/timing/max/sta_wns_hold_max.rpt",
+      "stage": "timing",
+      "status": "AVAILABLE",
+      "units": "ns",
+      "value": 0.27
+    },
+    "timing.hold_worst_slack.min": {
+      "corner": "min",
+      "run_id": "20261212_142430_2e25de5",
+      "source": "reports/raw/timing/min/sta_wns_hold_min.rpt",
+      "stage": "timing",
+      "status": "AVAILABLE",
+      "units": "ns",
+      "value": 0.57
+    },
+    "timing.hold_worst_slack.typ": {
+      "corner": "typ",
+      "run_id": "20261212_142430_2e25de5",
+      "source": "reports/raw/timing/typ/sta_wns_hold_typ.rpt",
+      "stage": "timing",
+      "status": "AVAILABLE",
+      "units": "ns",
+      "value": 0.58
+    },
+    "timing.recovery_path.max": {
+      "corner": "max",
+      "run_id": "20261212_142430_2e25de5",
+      "source": "reports/raw/timing/max/sta_recovery_max.rpt",
+      "stage": "timing",
+      "status": "NO_PATHS",
+      "units": null,
+      "value": null
+    },
+    "timing.recovery_path.min": {
+      "corner": "min",
+      "run_id": "20261212_142430_2e25de5",
+      "source": "reports/raw/timing/min/sta_recovery_min.rpt",
+      "stage": "timing",
+      "status": "NO_PATHS",
+      "units": null,
+      "value": null
+    },
+    "timing.recovery_path.typ": {
+      "corner": "typ",
+      "run_id": "20261212_142430_2e25de5",
+      "source": "reports/raw/timing/typ/sta_recovery_typ.rpt",
+      "stage": "timing",
+      "status": "NO_PATHS",
+      "units": null,
+      "value": null
+    },
+    "timing.removal_path.max": {
+      "corner": "max",
+      "run_id": "20261212_142430_2e25de5",
+      "source": "reports/raw/timing/max/sta_removal_max.rpt",
+      "stage": "timing",
+      "status": "NO_PATHS",
+      "units": null,
+      "value": null
+    },
+    "timing.removal_path.min": {
+      "corner": "min",
+      "run_id": "20261212_142430_2e25de5",
+      "source": "reports/raw/timing/min/sta_removal_min.rpt",
+      "stage": "timing",
+      "status": "NO_PATHS",
+      "units": null,
+      "value": null
+    },
+    "timing.removal_path.typ": {
+      "corner": "typ",
+      "run_id": "20261212_142430_2e25de5",
+      "source": "reports/raw/timing/typ/sta_removal_typ.rpt",
+      "stage": "timing",
+      "status": "NO_PATHS",
+      "units": null,
+      "value": null
+    },
+    "timing.scenario.max": {
+      "corner": "max",
+      "run_id": "20261212_142430_2e25de5",
+      "source": "logs/raw/09_sta_max.log",
+      "stage": "timing",
+      "status": "AVAILABLE",
+      "units": null,
+      "value": "Post-layout routed"
+    },
+    "timing.scenario.min": {
+      "corner": "min",
+      "run_id": "20261212_142430_2e25de5",
+      "source": "logs/raw/09_sta_min.log",
+      "stage": "timing",
+      "status": "AVAILABLE",
+      "units": null,
+      "value": "Post-layout routed"
+    },
+    "timing.scenario.typ": {
+      "corner": "typ",
+      "run_id": "20261212_142430_2e25de5",
+      "source": "logs/raw/09_sta_typ.log",
+      "stage": "timing",
+      "status": "AVAILABLE",
+      "units": null,
+      "value": "Post-layout routed"
+    },
+    "timing.sdc": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": "logs/raw/09_sta_max.log",
+      "stage": "timing",
+      "status": "AVAILABLE",
+      "units": null,
+      "value": "morph_top.sdc"
+    },
+    "timing.setup_path.max": {
+      "corner": "max",
+      "run_id": "20261212_142430_2e25de5",
+      "source": "reports/raw/timing/max/sta_setup_max.rpt",
+      "stage": "timing",
+      "status": "PASS",
+      "units": "ns",
+      "value": {
+        "endpoint": "_2556_ (rising edge-triggered flip-flop clocked by SCLK)",
+        "slack_ns": 35.05,
+        "startpoint": "_2590_ (rising edge-triggered flip-flop clocked by SCLK)"
+      }
+    },
+    "timing.setup_path.min": {
+      "corner": "min",
+      "run_id": "20261212_142430_2e25de5",
+      "source": "reports/raw/timing/min/sta_setup_min.rpt",
+      "stage": "timing",
+      "status": "PASS",
+      "units": "ns",
+      "value": {
+        "endpoint": "_2646_ (rising edge-triggered flip-flop clocked by SCLK_N)",
+        "slack_ns": 47.16,
+        "startpoint": "_2544_ (rising edge-triggered flip-flop clocked by SCLK)"
+      }
+    },
+    "timing.setup_path.typ": {
+      "corner": "typ",
+      "run_id": "20261212_142430_2e25de5",
+      "source": "reports/raw/timing/typ/sta_setup_typ.rpt",
+      "stage": "timing",
+      "status": "PASS",
+      "units": "ns",
+      "value": {
+        "endpoint": "_2646_ (rising edge-triggered flip-flop clocked by SCLK_N)",
+        "slack_ns": 45.61,
+        "startpoint": "_2544_ (rising edge-triggered flip-flop clocked by SCLK)"
+      }
+    },
+    "timing.setup_tns.max": {
+      "corner": "max",
+      "run_id": "20261212_142430_2e25de5",
+      "source": "reports/raw/timing/max/sta_tns_setup_max.rpt",
+      "stage": "timing",
+      "status": "AVAILABLE",
+      "units": "ns",
+      "value": 0.0
+    },
+    "timing.setup_tns.min": {
+      "corner": "min",
+      "run_id": "20261212_142430_2e25de5",
+      "source": "reports/raw/timing/min/sta_tns_setup_min.rpt",
+      "stage": "timing",
+      "status": "AVAILABLE",
+      "units": "ns",
+      "value": 0.0
+    },
+    "timing.setup_tns.typ": {
+      "corner": "typ",
+      "run_id": "20261212_142430_2e25de5",
+      "source": "reports/raw/timing/typ/sta_tns_setup_typ.rpt",
+      "stage": "timing",
+      "status": "AVAILABLE",
+      "units": "ns",
+      "value": 0.0
+    },
+    "timing.setup_wns.max": {
+      "corner": "max",
+      "run_id": "20261212_142430_2e25de5",
+      "source": "reports/raw/timing/max/sta_wns_setup_max.rpt",
+      "stage": "timing",
+      "status": "AVAILABLE",
+      "units": "ns",
+      "value": 0.0
+    },
+    "timing.setup_wns.min": {
+      "corner": "min",
+      "run_id": "20261212_142430_2e25de5",
+      "source": "reports/raw/timing/min/sta_wns_setup_min.rpt",
+      "stage": "timing",
+      "status": "AVAILABLE",
+      "units": "ns",
+      "value": 0.0
+    },
+    "timing.setup_wns.typ": {
+      "corner": "typ",
+      "run_id": "20261212_142430_2e25de5",
+      "source": "reports/raw/timing/typ/sta_wns_setup_typ.rpt",
+      "stage": "timing",
+      "status": "AVAILABLE",
+      "units": "ns",
+      "value": 0.0
+    },
+    "timing.setup_worst_slack.max": {
+      "corner": "max",
+      "run_id": "20261212_142430_2e25de5",
+      "source": "reports/raw/timing/max/sta_wns_setup_max.rpt",
+      "stage": "timing",
+      "status": "AVAILABLE",
+      "units": "ns",
+      "value": 35.05
+    },
+    "timing.setup_worst_slack.min": {
+      "corner": "min",
+      "run_id": "20261212_142430_2e25de5",
+      "source": "reports/raw/timing/min/sta_wns_setup_min.rpt",
+      "stage": "timing",
+      "status": "AVAILABLE",
+      "units": "ns",
+      "value": 47.16
+    },
+    "timing.setup_worst_slack.typ": {
+      "corner": "typ",
+      "run_id": "20261212_142430_2e25de5",
+      "source": "reports/raw/timing/typ/sta_wns_setup_typ.rpt",
+      "stage": "timing",
+      "status": "AVAILABLE",
+      "units": "ns",
+      "value": 45.61
+    },
+    "timing.spef_read.max": {
+      "corner": "max",
+      "run_id": "20261212_142430_2e25de5",
+      "source": "logs/raw/09_sta_max.log",
+      "stage": "timing",
+      "status": "PASS",
+      "units": null,
+      "value": null
+    },
+    "timing.spef_read.min": {
+      "corner": "min",
+      "run_id": "20261212_142430_2e25de5",
+      "source": "logs/raw/09_sta_min.log",
+      "stage": "timing",
+      "status": "PASS",
+      "units": null,
+      "value": null
+    },
+    "timing.spef_read.typ": {
+      "corner": "typ",
+      "run_id": "20261212_142430_2e25de5",
+      "source": "logs/raw/09_sta_typ.log",
+      "stage": "timing",
+      "status": "PASS",
+      "units": null,
+      "value": null
+    },
+    "timing.target_frequency": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": "manifest.json",
+      "stage": "timing",
+      "status": "AVAILABLE",
+      "units": "MHz",
+      "value": 10.0
+    },
+    "timing.unconstrained_endpoints.max": {
+      "corner": "max",
+      "run_id": "20261212_142430_2e25de5",
+      "source": "logs/raw/09_sta_max.log",
+      "stage": "timing",
+      "status": "UNAVAILABLE",
+      "units": "endpoints",
+      "value": null
+    },
+    "timing.unconstrained_endpoints.min": {
+      "corner": "min",
+      "run_id": "20261212_142430_2e25de5",
+      "source": "logs/raw/09_sta_min.log",
+      "stage": "timing",
+      "status": "UNAVAILABLE",
+      "units": "endpoints",
+      "value": null
+    },
+    "timing.unconstrained_endpoints.typ": {
+      "corner": "typ",
+      "run_id": "20261212_142430_2e25de5",
+      "source": "logs/raw/09_sta_typ.log",
+      "stage": "timing",
+      "status": "UNAVAILABLE",
+      "units": "endpoints",
+      "value": null
+    },
+    "timing.violating_endpoints": {
+      "corner": null,
+      "run_id": "20261212_142430_2e25de5",
+      "source": null,
+      "stage": "timing",
+      "status": "UNAVAILABLE",
+      "units": null,
+      "value": null
+    }
+  },
+  "plan": [
+    "rtl",
+    "syn",
+    "gls",
+    "floorplan",
+    "pdn",
+    "placement",
+    "cts",
+    "routing",
+    "antenna",
+    "rcx",
+    "sta",
+    "postlayout",
+    "gds",
+    "drc",
+    "lvs",
+    "pictures"
+  ],
+  "raw_reports": [
+    "reports/raw/physical_design/morph_top_drt_drc.rpt",
+    "reports/raw/signoff/morph_top_antenna.rpt",
+    "reports/raw/signoff/morph_top_drc.lyrdb",
+    "reports/raw/signoff/morph_top_lvs.lvsdb",
+    "reports/raw/signoff/morph_top_lvs_status.txt",
+    "reports/raw/timing/max/sta_hold_max.rpt",
+    "reports/raw/timing/max/sta_hold_summary_max.rpt",
+    "reports/raw/timing/max/sta_recovery_max.rpt",
+    "reports/raw/timing/max/sta_recovery_summary_max.rpt",
+    "reports/raw/timing/max/sta_removal_max.rpt",
+    "reports/raw/timing/max/sta_removal_summary_max.rpt",
+    "reports/raw/timing/max/sta_setup_max.rpt",
+    "reports/raw/timing/max/sta_setup_summary_max.rpt",
+    "reports/raw/timing/max/sta_tns_hold_max.rpt",
+    "reports/raw/timing/max/sta_tns_setup_max.rpt",
+    "reports/raw/timing/max/sta_wns_hold_max.rpt",
+    "reports/raw/timing/max/sta_wns_setup_max.rpt",
+    "reports/raw/timing/min/sta_hold_min.rpt",
+    "reports/raw/timing/min/sta_hold_summary_min.rpt",
+    "reports/raw/timing/min/sta_recovery_min.rpt",
+    "reports/raw/timing/min/sta_recovery_summary_min.rpt",
+    "reports/raw/timing/min/sta_removal_min.rpt",
+    "reports/raw/timing/min/sta_removal_summary_min.rpt",
+    "reports/raw/timing/min/sta_setup_min.rpt",
+    "reports/raw/timing/min/sta_setup_summary_min.rpt",
+    "reports/raw/timing/min/sta_tns_hold_min.rpt",
+    "reports/raw/timing/min/sta_tns_setup_min.rpt",
+    "reports/raw/timing/min/sta_wns_hold_min.rpt",
+    "reports/raw/timing/min/sta_wns_setup_min.rpt",
+    "reports/raw/timing/typ/sta_hold_summary_typ.rpt",
+    "reports/raw/timing/typ/sta_hold_typ.rpt",
+    "reports/raw/timing/typ/sta_recovery_summary_typ.rpt",
+    "reports/raw/timing/typ/sta_recovery_typ.rpt",
+    "reports/raw/timing/typ/sta_removal_summary_typ.rpt",
+    "reports/raw/timing/typ/sta_removal_typ.rpt",
+    "reports/raw/timing/typ/sta_setup_summary_typ.rpt",
+    "reports/raw/timing/typ/sta_setup_typ.rpt",
+    "reports/raw/timing/typ/sta_tns_hold_typ.rpt",
+    "reports/raw/timing/typ/sta_tns_setup_typ.rpt",
+    "reports/raw/timing/typ/sta_wns_hold_typ.rpt",
+    "reports/raw/timing/typ/sta_wns_setup_typ.rpt"
+  ],
+  "run_id": "20261212_142430_2e25de5",
+  "schema_version": 1,
+  "stages": {
+    "00_rtl_sim": {
+      "command": "bash scripts/01_verification/00_rtl_sim.sh",
+      "ended_utc": "2026-12-12T14:24:31+00:00",
+      "exit_code": 0,
+      "outputs": {
+        "runs/20261212_142430_2e25de5/logs/raw/00_rtl_sim.log": "4611f50df7886d0bf4a3ab46e44f32f7e624a573fc86cda630e1686ffb40343d",
+        "runs/20261212_142430_2e25de5/sim/rtl/00_rtl_sim.vvp": "0d9601a63718b2c7a5610423d0e17fa412513cdc245cd2dfd672b508950ce019"
+      },
+      "seconds": 0.101,
+      "started_utc": "2026-12-12T14:24:30+00:00",
+      "status": "PASS"
+    },
+    "01_synthesis": {
+      "command": "bash scripts/02_synthesis/01_synthesis.sh",
+      "ended_utc": "2026-12-12T14:24:32+00:00",
+      "exit_code": 0,
+      "outputs": {
+        "runs/20261212_142430_2e25de5/logs/raw/01_synthesis.log": "39e796168d393502144324cacb119ddaaa637060de8e462048883df69786a5f1",
+        "runs/20261212_142430_2e25de5/syn/intermediate/cp8d_core_abc.lib": "90ed676b7fc73d199dab4ba9df03241efb50c02dec59cd688e2567ca440a341d",
+        "runs/20261212_142430_2e25de5/syn/intermediate/cp8d_core_typ_patched.lib": "dd4c2fa5ead921bdc3d7bc0a9d09a8bf9ad7f92eacbf6fa9da712de631f4ff0d",
+        "runs/20261212_142430_2e25de5/syn/intermediate/morph_top.v": "77a634eead11ec133468bb44c97ccf5ecf89bcce77c2dec014f8c242b5228884",
+        "runs/20261212_142430_2e25de5/syn/netlist/morph_top_native.v": "a6501a9deb832e2501430f13299877c812b905e677a7062e6f6833106039a057"
+      },
+      "seconds": 1.729,
+      "started_utc": "2026-12-12T14:24:31+00:00",
+      "status": "PASS"
+    },
+    "02_gate_sim": {
+      "command": "bash scripts/01_verification/02_gate_sim.sh",
+      "ended_utc": "2026-12-12T14:24:33+00:00",
+      "exit_code": 0,
+      "outputs": {
+        "runs/20261212_142430_2e25de5/logs/raw/02_gate_sim.log": "7b9625fae1d17efe9c09ed6d11fa02ebe53e0f34e5c789e595dc44057c7fabe7",
+        "runs/20261212_142430_2e25de5/sim/gate/02_gate_sim.vvp": "7c53f868a596282a329304783a7455bc69b55a862c973004a9277ac7bc78e5b0"
+      },
+      "seconds": 0.269,
+      "started_utc": "2026-12-12T14:24:32+00:00",
+      "status": "PASS"
+    },
+    "03_floorplan": {
+      "command": "bash scripts/03_floorplan/03_floorplan.sh",
+      "ended_utc": "2026-12-12T14:24:34+00:00",
+      "exit_code": 0,
+      "outputs": {
+        "runs/20261212_142430_2e25de5/logs/raw/03_floorplan.log": "9501d0e0b390b04d84e2853907f447e7525f1ef186e61bfd2760b9f47b5a8583",
+        "runs/20261212_142430_2e25de5/pnr/03_floorplan/morph_top_floorplan.def": "8b9ff01280b543611394bdbcba25225e3b8864d2d5c5bb331c811ffc4ae3bdab",
+        "runs/20261212_142430_2e25de5/pnr/03_floorplan/morph_top_floorplan.odb": "6b08bd1563a1d56de726f8032ef5a940a349acdae1e703861dcff3ad2c24251c"
+      },
+      "seconds": 1.222,
+      "started_utc": "2026-12-12T14:24:33+00:00",
+      "status": "PASS"
+    },
+    "04_pdn": {
+      "command": "bash scripts/04_pdn/04_pdn.sh",
+      "ended_utc": "2026-12-12T14:24:35+00:00",
+      "exit_code": 0,
+      "outputs": {
+        "runs/20261212_142430_2e25de5/logs/raw/04_pdn.log": "0aee43f8c013fc2bf789566b460826aa6a61f27c27fe0fe2a65f4b9b5495d5b6",
+        "runs/20261212_142430_2e25de5/pnr/04_pdn/morph_top_pdn.def": "441d85fc5e186f7cc066c674723ce8207b98311cf35347516347d1a5fa15c9e5",
+        "runs/20261212_142430_2e25de5/pnr/04_pdn/morph_top_pdn.odb": "910bda133aa2ba6c42fa35a83de6d2261ead5beea132098c5627482ded877870"
+      },
+      "seconds": 0.901,
+      "started_utc": "2026-12-12T14:24:34+00:00",
+      "status": "PASS"
+    },
+    "05_placement": {
+      "command": "bash scripts/05_placement/05_placement.sh",
+      "ended_utc": "2026-12-12T14:24:36+00:00",
+      "exit_code": 0,
+      "outputs": {
+        "runs/20261212_142430_2e25de5/logs/raw/05_placement.log": "29b56c4ce4c27d2835bd7d80bd6c0888c865436bc1980880a65542865290fc7c",
+        "runs/20261212_142430_2e25de5/pnr/04_pdn/morph_top_pdn_blocked.def": "0c7fc486307c64f36283ca7f18125276a536f320c65bd9c34683060dee8eafa4",
+        "runs/20261212_142430_2e25de5/pnr/05_placement/morph_top_placed.def": "2c0dd5b80e7e12fdecdc771bf4ad3c27929b2a092a14d74b640dfdded4c2d9fd",
+        "runs/20261212_142430_2e25de5/pnr/05_placement/morph_top_placed.odb": "ad1e86a4f5220ff3c63bb96ad8e62f099b601e07b76c95f9124963319d36717b"
+      },
+      "seconds": 1.494,
+      "started_utc": "2026-12-12T14:24:35+00:00",
+      "status": "PASS"
+    },
+    "06_cts": {
+      "command": "bash scripts/06_cts/06_cts.sh",
+      "ended_utc": "2026-12-12T14:24:39+00:00",
+      "exit_code": 0,
+      "outputs": {
+        "runs/20261212_142430_2e25de5/logs/raw/06_cts.log": "4bf7e2fa78d6b7ca6b008d9aec1d068f6f73caddd2291c28712267dbe22b30b4",
+        "runs/20261212_142430_2e25de5/pnr/06_cts/morph_top_cts.def": "e962f5e6ce9dafc4403e218bb040aabb58ddcc3ecae3c9605be0e43d42346cf6",
+        "runs/20261212_142430_2e25de5/pnr/06_cts/morph_top_cts.odb": "97c1282e6767ee0afbea913916365885e08a72f71fc204805fa924dbf3d2072d"
+      },
+      "seconds": 3.16,
+      "started_utc": "2026-12-12T14:24:36+00:00",
+      "status": "PASS"
+    },
+    "07_antenna": {
+      "command": "bash scripts/07_routing/07_antenna.sh",
+      "ended_utc": "2026-12-12T14:26:04+00:00",
+      "exit_code": 0,
+      "outputs": {
+        "runs/20261212_142430_2e25de5/logs/raw/07_antenna.log": "6fe8f1c41ef804880f34b77b2be900ad9de8a91c35e41ca37d6c01dbbbdcb7d2",
+        "runs/20261212_142430_2e25de5/reports/raw/signoff/morph_top_antenna.rpt": "8d17fad19484634fdcc95b75208f52d00b36057f529688307bfc9a40daeeb010",
+        "runs/20261212_142430_2e25de5/signoff/12_physical_verification/antenna/morph_top_antenna.rpt": "8d17fad19484634fdcc95b75208f52d00b36057f529688307bfc9a40daeeb010"
+      },
+      "seconds": 1.543,
+      "started_utc": "2026-12-12T14:26:02+00:00",
+      "status": "PASS"
+    },
+    "07_routing": {
+      "command": "bash scripts/07_routing/07_routing.sh",
+      "ended_utc": "2026-12-12T14:26:02+00:00",
+      "exit_code": 0,
+      "outputs": {
+        "runs/20261212_142430_2e25de5/logs/raw/07_routing.log": "b83a1b5f77680372aa48695aaf8d38f9d9a7ad58bd68d0b446007ee3207c4d1d",
+        "runs/20261212_142430_2e25de5/pnr/07_routing/morph_top_routed.def": "815cf63d5f9437e362311d9db6a9051288c2fad09c4c9a61c72fdf70987bd51a",
+        "runs/20261212_142430_2e25de5/pnr/07_routing/morph_top_routed.odb": "9e3bd059a173e30e4002336d659c8091e3ac254592d9fff13e568cfaf0542639",
+        "runs/20261212_142430_2e25de5/pnr/07_routing/morph_top_routed.v": "16a777e60c4db79af312350d5180b9d3a5298d99672be49737aa2259e0ce43d6",
+        "runs/20261212_142430_2e25de5/pnr/07_routing/morph_top_routed_pwr.v": "ceaff0ac566b7cbff27ae05e986de346637753ef5d0a74ae9de7232e30c27d2c",
+        "runs/20261212_142430_2e25de5/pnr/07_routing/morph_top_routed_sim.v": "a22c425fbbaef58513f4b142c02f7acc189bfb5bfcdd1ca5de1ab605af3c2c25",
+        "runs/20261212_142430_2e25de5/reports/raw/physical_design/morph_top_drt_drc.rpt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "seconds": 72.972,
+      "started_utc": "2026-12-12T14:24:39+00:00",
+      "status": "PASS"
+    },
+    "08_rcx": {
+      "command": "bash scripts/08_extraction/08_rcx.sh",
+      "ended_utc": "2026-12-12T14:26:05+00:00",
+      "exit_code": 0,
+      "outputs": {
+        "runs/20261212_142430_2e25de5/logs/raw/08_rcx.log": "4e7c83398efe738ca4d7c4abd1e39d6354b4edbbb7c05d982037c83d931d2a29",
+        "runs/20261212_142430_2e25de5/pnr/08_extraction/morph_top.sdf": "5070dca590125ce823acaf075dbfb84eaa68ce53a1ed8eb961f05a74c06ebc49",
+        "runs/20261212_142430_2e25de5/pnr/08_extraction/morph_top.spef": "2e95244568aac56ec695d3d14e8e9781085e57de6c15d3d9c333d6fae679591a"
+      },
+      "seconds": 1.4,
+      "started_utc": "2026-12-12T14:26:04+00:00",
+      "status": "PASS"
+    },
+    "09_sta": {
+      "command": "bash scripts/09_sta/09_sta.sh",
+      "ended_utc": "2026-12-12T14:26:06+00:00",
+      "exit_code": 0,
+      "outputs": {
+        "runs/20261212_142430_2e25de5/logs/raw/09_sta.log": "80047d7e55625a4f99a32dc804e41e886e79daceab5a09f4a7bf92b77883cc3c",
+        "runs/20261212_142430_2e25de5/logs/raw/09_sta_max.log": "02d77db70699237f6d079409ee5dc5d73d719e3704f6e761bc7f3162133b4569",
+        "runs/20261212_142430_2e25de5/logs/raw/09_sta_min.log": "2353488be9b714c31b14acfc7ba0eb716e126cdb292d476567116ac1387c0095",
+        "runs/20261212_142430_2e25de5/logs/raw/09_sta_typ.log": "c594ea66e126678730e0427835cefe408e8a13b6c44c68bb786bdb41c111298c",
+        "runs/20261212_142430_2e25de5/reports/raw/timing/max/sta_hold_max.rpt": "dbafce390fcd5704344105ba4111f4f2c87b8381e6d9f8d7ddb7620e103d3afd",
+        "runs/20261212_142430_2e25de5/reports/raw/timing/max/sta_hold_summary_max.rpt": "31608c04ee28594cd80dd7ebb5a1ae0c564af2c4beff1391af69f4218f45eee3",
+        "runs/20261212_142430_2e25de5/reports/raw/timing/max/sta_recovery_max.rpt": "f5a05b71b72236dfdea1b7eefa9c4944bfc9eb457ec43e2f4c03f52f84f4050d",
+        "runs/20261212_142430_2e25de5/reports/raw/timing/max/sta_recovery_summary_max.rpt": "49934e5d2afda1dce9daac74a733b6cfc9b377c88af0d7f63c6f1d0db0bfe8c1",
+        "runs/20261212_142430_2e25de5/reports/raw/timing/max/sta_removal_max.rpt": "f5a05b71b72236dfdea1b7eefa9c4944bfc9eb457ec43e2f4c03f52f84f4050d",
+        "runs/20261212_142430_2e25de5/reports/raw/timing/max/sta_removal_summary_max.rpt": "49934e5d2afda1dce9daac74a733b6cfc9b377c88af0d7f63c6f1d0db0bfe8c1",
+        "runs/20261212_142430_2e25de5/reports/raw/timing/max/sta_setup_max.rpt": "9d8161d73911e04f9f3c152e5d4bd685436ff09b59fb4d2e22e714c754099ac1",
+        "runs/20261212_142430_2e25de5/reports/raw/timing/max/sta_setup_summary_max.rpt": "cee0330cc8cf4df855f43a9ae00394a2d423cf7fe76ffc5fa5031976c1e0d9d3",
+        "runs/20261212_142430_2e25de5/reports/raw/timing/max/sta_tns_hold_max.rpt": "20a56977ae2f06c381680691c74ba2c5ca322cd188f007aefeac59a2fbbbdcde",
+        "runs/20261212_142430_2e25de5/reports/raw/timing/max/sta_tns_setup_max.rpt": "be768cdb158f7fc45f7dd292d09f803ffef45611d7d105c8f2a940d87fc6b385",
+        "runs/20261212_142430_2e25de5/reports/raw/timing/max/sta_wns_hold_max.rpt": "8518c49c1afe69324bda13a996b85b94a48f29e6f41b3e7e60e3e94abc1e22ae",
+        "runs/20261212_142430_2e25de5/reports/raw/timing/max/sta_wns_setup_max.rpt": "b399384d724fe659f97aada674af540dcfd449cb2c8b607bc4dd5f971f9bc727",
+        "runs/20261212_142430_2e25de5/reports/raw/timing/min/sta_hold_min.rpt": "21551c6772986f8c8a63737b41f8060a2b2cf29a697815d9e1a763b58d27111c",
+        "runs/20261212_142430_2e25de5/reports/raw/timing/min/sta_hold_summary_min.rpt": "f4f3e6b7da55270b14e640830c60dab202904a81ccefcabab5d2683afc0f5271",
+        "runs/20261212_142430_2e25de5/reports/raw/timing/min/sta_recovery_min.rpt": "f5a05b71b72236dfdea1b7eefa9c4944bfc9eb457ec43e2f4c03f52f84f4050d",
+        "runs/20261212_142430_2e25de5/reports/raw/timing/min/sta_recovery_summary_min.rpt": "49934e5d2afda1dce9daac74a733b6cfc9b377c88af0d7f63c6f1d0db0bfe8c1",
+        "runs/20261212_142430_2e25de5/reports/raw/timing/min/sta_removal_min.rpt": "f5a05b71b72236dfdea1b7eefa9c4944bfc9eb457ec43e2f4c03f52f84f4050d",
+        "runs/20261212_142430_2e25de5/reports/raw/timing/min/sta_removal_summary_min.rpt": "49934e5d2afda1dce9daac74a733b6cfc9b377c88af0d7f63c6f1d0db0bfe8c1",
+        "runs/20261212_142430_2e25de5/reports/raw/timing/min/sta_setup_min.rpt": "849d62f3297e22de22f0797b448a8d4999e82b5764658d140bca9c4a969547c1",
+        "runs/20261212_142430_2e25de5/reports/raw/timing/min/sta_setup_summary_min.rpt": "2275be25024998e46c095b2a5bf840f46c93bb0b64b559bf1eb198f24fd99d3d",
+        "runs/20261212_142430_2e25de5/reports/raw/timing/min/sta_tns_hold_min.rpt": "20a56977ae2f06c381680691c74ba2c5ca322cd188f007aefeac59a2fbbbdcde",
+        "runs/20261212_142430_2e25de5/reports/raw/timing/min/sta_tns_setup_min.rpt": "be768cdb158f7fc45f7dd292d09f803ffef45611d7d105c8f2a940d87fc6b385",
+        "runs/20261212_142430_2e25de5/reports/raw/timing/min/sta_wns_hold_min.rpt": "48928e1311a11af385816149888017f0607fde2c8bf9f268e90d0184b01ea85c",
+        "runs/20261212_142430_2e25de5/reports/raw/timing/min/sta_wns_setup_min.rpt": "fad0e736194efd6e25d31f5dd967caced223bc292b912db1af944dd3c82f182e",
+        "runs/20261212_142430_2e25de5/reports/raw/timing/typ/sta_hold_summary_typ.rpt": "d2e19e48eeb1e46eaed8eef5f0165f52e2650d46a8b34d6a21f3c248730f9ee5",
+        "runs/20261212_142430_2e25de5/reports/raw/timing/typ/sta_hold_typ.rpt": "42a96365875a53e1693cbe24c4fac38623754772b25b801d133420f6540d6901",
+        "runs/20261212_142430_2e25de5/reports/raw/timing/typ/sta_recovery_summary_typ.rpt": "49934e5d2afda1dce9daac74a733b6cfc9b377c88af0d7f63c6f1d0db0bfe8c1",
+        "runs/20261212_142430_2e25de5/reports/raw/timing/typ/sta_recovery_typ.rpt": "f5a05b71b72236dfdea1b7eefa9c4944bfc9eb457ec43e2f4c03f52f84f4050d",
+        "runs/20261212_142430_2e25de5/reports/raw/timing/typ/sta_removal_summary_typ.rpt": "49934e5d2afda1dce9daac74a733b6cfc9b377c88af0d7f63c6f1d0db0bfe8c1",
+        "runs/20261212_142430_2e25de5/reports/raw/timing/typ/sta_removal_typ.rpt": "f5a05b71b72236dfdea1b7eefa9c4944bfc9eb457ec43e2f4c03f52f84f4050d",
+        "runs/20261212_142430_2e25de5/reports/raw/timing/typ/sta_setup_summary_typ.rpt": "8fbbe889de8c97bb180594dd4f7a725b673735f4e2b3cafc8c89930f28971664",
+        "runs/20261212_142430_2e25de5/reports/raw/timing/typ/sta_setup_typ.rpt": "48524313cd203f0f93b0adc16a9a31c85032d727569ad9b051288aa68a53c623",
+        "runs/20261212_142430_2e25de5/reports/raw/timing/typ/sta_tns_hold_typ.rpt": "20a56977ae2f06c381680691c74ba2c5ca322cd188f007aefeac59a2fbbbdcde",
+        "runs/20261212_142430_2e25de5/reports/raw/timing/typ/sta_tns_setup_typ.rpt": "be768cdb158f7fc45f7dd292d09f803ffef45611d7d105c8f2a940d87fc6b385",
+        "runs/20261212_142430_2e25de5/reports/raw/timing/typ/sta_wns_hold_typ.rpt": "7247503360b4e8de0ccf2154d534a6920209fc048afdc287560398bd76d38f46",
+        "runs/20261212_142430_2e25de5/reports/raw/timing/typ/sta_wns_setup_typ.rpt": "75dca33c7959a6a3bf897d4412cfd5ecac8bc5e88a795f5dcb67d60f37460590",
+        "runs/20261212_142430_2e25de5/signoff/09_sta/max/morph_top_max.sdf": "aaa44f7c52b003b881f1a3daf294ebe0aaf1a3877c99bc6c519a363524b0e317",
+        "runs/20261212_142430_2e25de5/signoff/09_sta/min/morph_top_min.sdf": "2c83c453e077705e58084f94c5d91c2ae3987771e731a5b1679835b84ba615ce",
+        "runs/20261212_142430_2e25de5/signoff/09_sta/typ/morph_top_typ.sdf": "ceccba1a090cad767d091e8c3bf9b18fc207de2962010433e72651c3db349985"
+      },
+      "seconds": 1.092,
+      "started_utc": "2026-12-12T14:26:05+00:00",
+      "status": "PASS"
+    },
+    "10_postlayout_sim": {
+      "command": "bash scripts/10_postlayout/10_postlayout_sim.sh",
+      "ended_utc": "2026-12-12T14:26:09+00:00",
+      "exit_code": 0,
+      "outputs": {
+        "runs/20261212_142430_2e25de5/logs/raw/10_postlayout_sdf_max.log": "40501552dba9d5a7966c40f6e3c35289fbcfa7f90199745ae1e894692caaf500",
+        "runs/20261212_142430_2e25de5/logs/raw/10_postlayout_sdf_min.log": "bc53766659de0d1ee91c45590fd7bb7bfbbd92114acbffdcf208a439bbb64e47",
+        "runs/20261212_142430_2e25de5/logs/raw/10_postlayout_sim.log": "74cd8187c0b1bde50e43c0438e9276259d6568bbcc9538ab6e7fcc4d0a2378c3",
+        "runs/20261212_142430_2e25de5/signoff/10_postlayout/simulation_status.txt": "bb573317496e039c351eaed0639aec71423abcbe622f85b736f024d2ad2ceeff",
+        "runs/20261212_142430_2e25de5/sim/postlayout/10_postlayout_sdf_max.vvp": "a68796354cbdf50de8d4d0592ec3938e54481367998f54b790b60b6d6bfacf21",
+        "runs/20261212_142430_2e25de5/sim/postlayout/10_postlayout_sdf_min.vvp": "b301c479caa02fbef48c9fa612a1003e8f0064165e04c77fd72ed77acda4072b",
+        "runs/20261212_142430_2e25de5/sim/postlayout/10_postlayout_sim.vvp": "aefbc1209319c9b70af05b3853a830d260eacd51c6d0b615f25f0aab02ccbd10"
+      },
+      "seconds": 2.314,
+      "started_utc": "2026-12-12T14:26:06+00:00",
+      "status": "PASS"
+    },
+    "11_gds": {
+      "command": "bash scripts/11_chip_assembly/11_gds.sh",
+      "ended_utc": "2026-12-12T14:26:15+00:00",
+      "exit_code": 0,
+      "outputs": {
+        "runs/20261212_142430_2e25de5/logs/raw/11_gds.log": "61309532fe4b471dcca237c5f64ba0a89bd4b4af3ec63f2fa356b53c9b6b7a1b",
+        "runs/20261212_142430_2e25de5/signoff/11_chip_assembly/cdl/core_iolib_cp8d.cdl": "3830ad9ee17621b2794605114b3dee8b16788b4931331a365f108f9419fc813e",
+        "runs/20261212_142430_2e25de5/signoff/11_chip_assembly/cdl/io_pad_cp8d.cdl": "de24c399458b18c48cf1ff598d5a184ad9be021068e93856b7ace5b5e581a324",
+        "runs/20261212_142430_2e25de5/signoff/11_chip_assembly/cdl/morph_top_chip.cdl": "189e34d161f56a7b909c29c6c113d34acaf277d071fba40e3a817da2e80a76dd",
+        "runs/20261212_142430_2e25de5/signoff/11_chip_assembly/cdl/morph_top_core.cdl": "cbab41d0589850f152f85793e28e99c93a9b41a83e396c4c3bddc28789a9542c",
+        "runs/20261212_142430_2e25de5/signoff/11_chip_assembly/gds/morph_top_chip.gds": "11f2918f4562049e363474dd70c09eaad9c08e9970c0c4be58d1b4cde5b9e7ee",
+        "runs/20261212_142430_2e25de5/signoff/11_chip_assembly/gds/morph_top_core.gds": "235bc91d1e1e0b49b5892207bb01671ae91c3b9a3ce30e98ade3aefb3b84eeb1",
+        "runs/20261212_142430_2e25de5/signoff/11_chip_assembly/padframe/morph_top_chip_manifest.txt": "64dc4758f1038d78f2af22b5e7348aebbd608776175418f4e579f732a22df252",
+        "runs/20261212_142430_2e25de5/signoff/11_chip_assembly/padframe/morph_top_padmap.csv": "62656c8a460b52e26d449a0d4a8fbe9448bc9b36fde73dbc154f1073f45a6659",
+        "runs/20261212_142430_2e25de5/signoff/11_chip_assembly/padframe/unused_pad_ties.txt": "70d29f6d6f513cedc43a01cd4991098eaf7592b2c1afaa5fc5d96325d27c3f8e"
+      },
+      "seconds": 5.939,
+      "started_utc": "2026-12-12T14:26:09+00:00",
+      "status": "PASS"
+    },
+    "12_drc": {
+      "command": "bash scripts/12_physical_verification/12_drc.sh",
+      "ended_utc": "2026-12-12T14:26:32+00:00",
+      "exit_code": 0,
+      "outputs": {
+        "runs/20261212_142430_2e25de5/logs/raw/12_drc.log": "ae27be0a19d607d73740ff9f431181a176545f6475b9ab877e1ffcbb2900edb8",
+        "runs/20261212_142430_2e25de5/reports/raw/signoff/morph_top_drc.lyrdb": "4130ef9e1d45e0996dd9a9a42cd26446cef6faaa7c29a5035cec2abe53731f1c",
+        "runs/20261212_142430_2e25de5/signoff/12_physical_verification/drc/morph_top_drc.lyrdb": "4130ef9e1d45e0996dd9a9a42cd26446cef6faaa7c29a5035cec2abe53731f1c"
+      },
+      "seconds": 14.145,
+      "started_utc": "2026-12-12T14:26:15+00:00",
+      "status": "PASS"
+    },
+    "13_lvs": {
+      "command": "bash scripts/12_physical_verification/13_lvs.sh",
+      "ended_utc": "2026-12-12T14:26:37+00:00",
+      "exit_code": 0,
+      "outputs": {
+        "runs/20261212_142430_2e25de5/logs/raw/13_lvs.log": "41eea6e6990e5fa25b4eba74af33d8c10ce730a5970b5462a2bc4235ffdedc2a",
+        "runs/20261212_142430_2e25de5/reports/raw/signoff/morph_top_lvs.lvsdb": "806480d5dec7790c46fcdd03007b31b1efa658d937f619b3854d858f6d845f93",
+        "runs/20261212_142430_2e25de5/reports/raw/signoff/morph_top_lvs_status.txt": "c26de83abdc9496cd1301470918ec39ecca1cf389ef0ae1c6504da1800d1c431",
+        "runs/20261212_142430_2e25de5/signoff/11_chip_assembly/gds/OS0001_extracted.cir": "139f1543e1c737eba52d71b5c4d08442536b57da67c9870e79f32f2ebf63bfa9",
+        "runs/20261212_142430_2e25de5/signoff/12_physical_verification/lvs/morph_top_lvs.lvsdb": "806480d5dec7790c46fcdd03007b31b1efa658d937f619b3854d858f6d845f93"
+      },
+      "seconds": 4.812,
+      "started_utc": "2026-12-12T14:26:32+00:00",
+      "status": "PASS"
+    },
+    "16_pictures": {
+      "command": "bash scripts/13_reporting/16_pictures.sh",
+      "ended_utc": "2026-12-12T14:26:49+00:00",
+      "exit_code": 0,
+      "outputs": {
+        "runs/20261212_142430_2e25de5/logs/raw/16_pictures_chip_png.log": "3d0f5d20c9db40c7a325adc2406dd8c62e0d945df04a84ca7f9941e6166fee76",
+        "runs/20261212_142430_2e25de5/logs/raw/16_pictures_core_png.log": "aa91ccba4fdb1ba9a17bc5c82a0af73216259a30967e813e0ce9137a5f3b5803",
+        "runs/20261212_142430_2e25de5/logs/raw/16_pictures_id_png.log": "5b0a06e33d21977dbdb0b2a6d083adba5f801263a6d0f30a1f4d378407b82aa6",
+        "runs/20261212_142430_2e25de5/logs/raw/16_pictures_logo_png.log": "de168d16140c8752da922d6dd010ae6cb028d1c3cf1f47f416379f7a4087b726",
+        "runs/20261212_142430_2e25de5/logs/raw/16_pictures_marks_placement_png.log": "93ab9984caf2e629f357163932949ee0eaaeeb5be1e40584ff5ed8635e3da541",
+        "runs/20261212_142430_2e25de5/logs/raw/16_pictures_silicon_png.log": "7040a7707bdfb8fb38ad108ba82a1b796d05a18ff722b75161cecd89271a1a89",
+        "runs/20261212_142430_2e25de5/logs/raw/16_pictures_zoom_png.log": "a3768aa4a2b6659d6e27ea6ed945c982c4d419d2e2722a35a5e85a5035b7f558",
+        "runs/20261212_142430_2e25de5/reports/pictures/morph_top_chip.png": "fa18c939d422e2768b702819003434670ed6989557bc2b9045e30174d5517574",
+        "runs/20261212_142430_2e25de5/reports/pictures/morph_top_chip_core_zoom.png": "4175ed18362c17c591fc15dfaab44a7d2474c246bd29c238569ccf2fb1910ea9",
+        "runs/20261212_142430_2e25de5/reports/pictures/morph_top_core.png": "d0536fbc65b6ca3e23198184c64e663f7dfdd32ea2f7dac9b297d505ff92c2f4",
+        "runs/20261212_142430_2e25de5/reports/pictures/morph_top_id_zoom.png": "498771ba48d3e98f1d9e890cc8e058b4e6c261f6bd66cfdaf2f7507a3a6211ed",
+        "runs/20261212_142430_2e25de5/reports/pictures/morph_top_logo_zoom.png": "e51ba4567d7093db08178376008bb1132c179804ba0898b7de75a26c4a261f79",
+        "runs/20261212_142430_2e25de5/reports/pictures/morph_top_marks_placement.png": "febfe88e9f3902fcfb05bfd6c7b951e291fa2bd2a01b25cdedace5374b02469f",
+        "runs/20261212_142430_2e25de5/reports/pictures/morph_top_silicon_zoom.png": "b29dd089dfbfe36b954c4aa9de37a3b32843dc054beef5c9a41a165059105b3f"
+      },
+      "seconds": 11.724,
+      "started_utc": "2026-12-12T14:26:37+00:00",
+      "status": "PASS"
+    }
+  },
+  "started_utc": "2026-12-12T14:24:30+00:00",
+  "status": "PASS",
+  "tag": "lvs_path_fix",
+  "tools": {
+    "OpenROAD image": "ghcr.io/the-openroad-project/openlane:ff5509f65b17bfa4068d5336495ab1718987ff69-amd64",
+    "bash": "GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu)",
+    "docker": "Docker version 29.2.1, build a5c7197",
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "klayout": "KLayout 0.28.16",
+    "make": "GNU Make 4.3",
+    "sta": "3.1.0",
+    "vvp": "Icarus Verilog runtime version 12.0 (stable) ()",
+    "yosys": "Yosys 0.33 (git sha1 2584903a060)"
+  }
+}

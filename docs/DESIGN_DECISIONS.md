@@ -21,7 +21,7 @@ This record covers the OS0001 V0 implementation in SCL CP8D 0.8 µm CMOS. The di
 | Sample MOSI on the rising edge and launch MISO on the falling edge. | The master samples returned data on the next rising edge. Timing analysis must account for opposite-edge paths. At the default 10 MHz target, the documented external MOSI hold assumption is 10 ns. MISO remains driven during deselection, which affects shared-bus wiring. |
 | Reset the SPI parser with `RESET_N & ~CS_N` and retain global reset for the compute state. | Raising CS_N resets the parser at the transaction boundary. It leaves the operand registers and accumulator intact. Both asynchronous reset sources matter when reviewing reset release. All six archived recovery/removal queries returned “No paths found.” See the [corner-by-corner evidence](V0-HANDOFF.md#reset-release). |
 
-[RTL](../rtl/morph_top.v) · [Timing constraints](../sdc/morph_top.sdc) · [Archived recovery report](../deliverables/reports/sta_recovery_max.rpt)
+[RTL](../rtl/morph_top.v) · [Timing constraints](../constraints/morph_top.sdc) · [Archived recovery report](../deliverables/reports/sta_recovery_max.rpt)
 
 ## Die, pads and implementation flow
 
@@ -32,11 +32,11 @@ This record covers the OS0001 V0 implementation in SCL CP8D 0.8 µm CMOS. The di
 | Physically terminate unused pad inputs. | V0 keeps the original SPAD00 and ASPAD00 pad masters. The assembly adds a top-level M2 strap from PADIN to ground at each unused signal slot. The SPAD00 buffer output OUT1 remains open so the ground strap does not short the output driver. |
 | Exclude XOR300 during ABC mapping. | The worklog traces this exclusion to detailed-router pin-access failures in the two-metal CP8D flow. Keeping this restriction in the synthesis flow prevents remapping into the troublesome cell on a rebuild. |
 
-[Frame conversion and routing history](../WORKLOG.md) · [Chip assembly](../tools/build_chip.py) · [Synthesis library preparation](../tools/make_abc_lib.py)
+[Frame conversion and routing history](history/WORKLOG.md) · [Chip assembly](../scripts/11_chip_assembly/build_chip.py) · [Synthesis library preparation](../scripts/02_synthesis/make_abc_lib.py)
 
 ## Scope of tapeout evidence
 
-The workspace applies a diode compensation to a copy of the IPSH00 pad CDL. The archived full-chip LVS run reports matching netlists with that reference. The project records SCL confirmation of the pad view as an outstanding item. [CDL patch](../tools/patch_pad_cdl.py) · [Archived LVS result](../deliverables/logs/13_lvs.log)
+The workspace applies a diode compensation to a copy of the IPSH00 pad CDL. The archived full-chip LVS run reports matching netlists with that reference. The project records SCL confirmation of the pad view as an outstanding item. [CDL patch](../scripts/11_chip_assembly/patch_pad_cdl.py) · [Archived LVS result](../deliverables/logs/13_lvs.log)
 
 The antenna check used generic limits on global routing because the technology LEF supplied no foundry antenna rules. The archived report documents that scope and the request for SCL disposition. [Archived antenna report](../deliverables/reports/morph_top_antenna.rpt)
 

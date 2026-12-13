@@ -1,0 +1,28 @@
+# Prepared and invoked by 01_synthesis.sh from the run workspace.
+read_liberty -lib cp8d_core_typ_patched.lib
+
+read_verilog morph_top.v
+
+hierarchy -top morph_top
+proc
+opt
+flatten
+share -aggressive
+techmap
+opt
+
+# Sequential mapping uses the full patched Liberty.
+dfflibmap -liberty cp8d_core_typ_patched.lib
+
+# Combinational mapping uses the ABC-safe Liberty, which excludes cells that
+# do not route cleanly on this 2-metal process (XOR300 et al.).
+abc -liberty cp8d_core_abc.lib
+
+opt
+clean
+setundef -zero
+hilomap -hicell VDDCON TIEHI -locell VSSCON TIELO
+opt_clean
+
+stat -liberty cp8d_core_typ_patched.lib
+write_verilog -noattr morph_top_native.v

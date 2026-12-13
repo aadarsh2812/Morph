@@ -1,6 +1,8 @@
 ﻿# morph_top â€” Implementation Plan and Record
 
-> Historical planning snapshot from 30 November 2026. For V0 evidence, use the [handoff record](V0-HANDOFF.md). For the current reset constraints and pad termination, see the [SPI specification](SPEC.md#6-clocking-and-timing) and [pad plan](../padframe/PADPLAN_3MM.md#unused-and-power-pads).
+> Historical record. Commands and paths in this page describe the [earlier repository layout](https://github.com/aadarsh2812/Morph/tree/57e2229427028cf9b6757c8d039012751e16c3ea). For the current flow, see the [repository README](../README.md).
+
+> Historical planning snapshot from 30 November 2026. For V0 evidence, use the [handoff record](V0-HANDOFF.md). For the current reset constraints and pad termination, see the [SPI specification](SPEC.md#6-clocking-and-timing) and [pad plan](history/PADPLAN_3MM.md#unused-and-power-pads).
 
 Status: 2026-11-30. The flow has been migrated from the audited `cp8d_bridge`
 workspace into `/home/gold/project morph` and converted from the 4 mm frame to

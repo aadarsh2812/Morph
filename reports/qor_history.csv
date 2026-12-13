@@ -1,0 +1,7 @@
+run_id,timestamp,git_sha,engineering_change,cell_count,sequential_cell_count,cell_area,core_area,die_area,utilization,buffer_count,clock_skew,setup_worst_slack,hold_worst_slack,setup_wns,hold_wns,setup_tns,hold_tns,total_power,wirelength,via_count,drc_violations,lvs_mismatches,antenna_violations,runtime,overall_status
+legacy_unversioned,,,"Imported working tree, mixed execution dates",1325,110,3140.35,,9000000.0,,1,,35.05,0.57,0.0,0.0,0.0,0.0,,,,,,0,,INCOMPLETE
+20261212_135105_2e25de5_validation,2026-12-12T13:51:05.117321+00:00,2e25de500dbd7482e774913168c02cb84afd5388,"Independent simulation using imported inputs, no new synthesis or routing",,,,,,,,,,,,,,,,,,,,,8.903859,INCOMPLETE
+20261212_141545_2e25de5,2026-12-12T14:15:45+00:00,2e25de500dbd7482e774913168c02cb84afd5388,post_restructure_regression,1325,110,3140.35,4000000.0,9000000.0,,1,,35.05,0.57,0.0,0.0,0.0,0.0,,450167.0,4554,0,,0,133.0,FAIL
+20261212_142430_2e25de5,2026-12-12T14:24:30+00:00,2e25de500dbd7482e774913168c02cb84afd5388,lvs_path_fix,1325,110,3140.35,4000000.0,9000000.0,49.12,1,,35.05,0.57,0.0,0.0,0.0,0.0,,450167.0,4554,0,0,0,139.0,PASS
+20261212_150915_2e25de5,2026-12-12T15:09:15+00:00,2e25de500dbd7482e774913168c02cb84afd5388,final_regression,1325,110,3140.35,4000000.0,9000000.0,49.12,1,,35.05,0.57,0.0,0.0,0.0,0.0,,450167.0,4554,0,0,0,124.0,PASS
+20261212_155514_2e25de5,2026-12-12T15:55:14+00:00,2e25de500dbd7482e774913168c02cb84afd5388,final_regression,1325,110,3140.35,4000000.0,9000000.0,49.12,1,,35.05,0.57,0.0,0.0,0.0,0.0,,450167.0,4554,0,0,0,156.0,PASS

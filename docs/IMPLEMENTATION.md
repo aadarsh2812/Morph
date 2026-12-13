@@ -1,5 +1,7 @@
 # Implementation and flow reference
 
+> Historical record. Commands and paths in this page describe the [earlier repository layout](https://github.com/aadarsh2812/Morph/tree/57e2229427028cf9b6757c8d039012751e16c3ea). For the current flow, see the [repository README](../README.md).
+
 Paths in shell commands are relative to the repository root.
 
 ## Viewing the final layout and ID marks
@@ -115,7 +117,7 @@ Docker-based OpenROAD stages mount the project and PDK at the same absolute path
 - **Input pad fix (tapeout review)**: SCLK and RESET_N use `IPSH00` (Schmitt trigger) instead of `SPAD00` to prevent double-clocking on slow/noisy edges. **Do not revert to SPAD00.** See the [V0 evidence record](V0-HANDOFF.md).
 - **Antenna check**: `07_antenna.sh` runs OpenROAD `check_antennas` on an in-memory **global route** with **generic limits**. The CP8D tech LEF has **no foundry ANTENNA rules**. This is **NOT a foundry signoff check**. Reported as "not checked" pending SCL confirmation/rule deck. See the [V0 evidence record](V0-HANDOFF.md).
 - **3 mm chip wiring**: Bottom pads wired by `tools/build_chip.py` with pad-specific OUT1 x positions (SPAD00 ~169.65 µm, IPSH00 ~224.15 µm from origin). MISO bridge crosses M1 PDN rail at y=1583.65 µm.
-- **Unused pads**: The chip-level M2 straps connect PADIN to GROUND. Unused SPAD00 outputs each have an isolated CDL net. See the [pad plan](../padframe/PADPLAN_3MM.md).
+- **Unused pads**: The chip-level M2 straps connect PADIN to GROUND. Unused SPAD00 outputs each have an isolated CDL net. See the [pad plan](history/PADPLAN_3MM.md).
 - **Padframe script order**: `17_padframe.sh` produces a frame-only GDS/CDL and overwrites `padframe/morph_top_chip.{gds,cdl}`. Use it only for pre-P&R sanity; run `11_gds.sh` afterwards for the final chip.
 
 ## Board-level notes
