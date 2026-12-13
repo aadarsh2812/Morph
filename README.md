@@ -88,7 +88,23 @@ The published V0 GDS is a separate submission snapshot. Its archived grid audit 
 
 ## Reproduce the flow
 
-Use a Linux or WSL shell with the required EDA tools and an authorized CP8D PDK installation. Set `CP8D_PDK_ROOT` if your PDK is outside `technology/pdk/scl_cp8d/`.
+### Get the SCL CP8D PDK
+
+Download the **SCL 0.8 µm CP8D Digital PDK** through the [eChipHub portal](https://echiphub.in/). Sign in and follow the portal's PDK access steps. The kit is installed separately from this repository. Use `technology/pdk/scl_cp8d/` as the local install path or set `CP8D_PDK_ROOT` to the directory where you extracted it.
+
+### Tools used
+
+| Stage | Tool |
+| --- | --- |
+| RTL, gate-level, and post-layout simulation | Icarus Verilog and `vvp` |
+| Logic synthesis and technology mapping | Yosys and ABC |
+| Floorplanning, placement, CTS, routing, and parasitic extraction | OpenROAD |
+| Static timing analysis | OpenSTA |
+| Layout inspection, DRC, and LVS | KLayout |
+
+The flow uses Bash, Python, and Make on Linux or WSL. Docker runs the configured OpenROAD environment.
+
+### Quick start
 
 ```bash
 make help
