@@ -2,7 +2,20 @@
 
 Two-lane signed multiply–accumulate coprocessor with a Mode 0 SPI slave. The V0 layout uses SCL CP8D 0.8 µm CMOS, 5 V I/O and a 3 × 3 mm padframe. The functional timing target is 10 MHz.
 
-**[Documentation index](doc/README.md)** · [Design specification](doc/SPEC.md) · [Register map](doc/SPEC.md#3-register-map) · [Verification](doc/SPEC.md#7-verification-status) · [V0 review](doc/V0-HANDOFF.md) · [Bring-up](doc/BRINGUP.md)
+**[Documentation index](doc/README.md)** · **[Design decisions](doc/DESIGN_DECISIONS.md)** · [Design specification](doc/SPEC.md) · [Register map](doc/SPEC.md#3-register-map) · [Verification](doc/SPEC.md#7-verification-status) · [V0 review](doc/V0-HANDOFF.md) · [Bring-up](doc/BRINGUP.md)
+
+## Key design decisions
+
+The full rationale is in [doc/DESIGN_DECISIONS.md](doc/DESIGN_DECISIONS.md). The main decisions are surfaced here for quick review:
+
+| Decision | What it means |
+|---|---|
+| Two signed MAC lanes with a registered partial sum | One START accumulates two signed 8×4 products. The operation completes over two additional rising SCLK edges. |
+| Shared external SCLK and falling-edge MISO | The host clock pauses the MAC too. The SDC derives an inverted SCLK_N clock so STA sees the MISO launch edge. |
+| Separate SPI parser reset and compute reset | CS_N resets the SPI parser while operands and accumulator persist; asynchronous reset recovery/removal closure remains unverified. |
+| 3×3 mm frame and grounded unused signal pads | Five signals use functional pads and the other 19 signal pads are tied to ground in the assembled chip data. |
+| 50% target placement density | The 3×3 mm die contains a 2×2 mm core. The latest run placed at 49.12% utilization and completed routing. |
+| Exclude multi-output cells from ABC mapping | This avoids the CP8D mapping issue that caused an incorrect result in earlier gate simulation. |
 
 ![Original OS0001 KLayout export annotated with die slots, signals, supplies and silicon ID](doc/figures/os0001-klayout-annotated.png)
 
