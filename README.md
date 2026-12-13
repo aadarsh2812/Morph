@@ -33,15 +33,31 @@ The host loads four operand registers and writes START over SPI Mode 0. The firs
 | Reset the SPI parser on chip deselect | CS_N clears the SPI parser for the next transaction. The operand registers and accumulator persist until global reset or the applicable control command. |
 | Use Schmitt input pads for SCLK and RESET_N | Reduces sensitivity to slow or noisy transitions at the clock and reset inputs. |
 
-[Design rationale](docs/DESIGN_DECISIONS.md) · [Clock and reset diagram](docs/figures/clock-reset.svg) · [START transaction waveform](docs/figures/spi-timing.svg)
+[Design rationale](docs/DESIGN_DECISIONS.md)
+
+<details>
+<summary>Clock and reset distribution</summary>
+
+![MORPH clock and reset distribution](docs/figures/clock-reset.svg)
+
+</details>
+
+<details>
+<summary>SPI START transaction and MAC completion waveform</summary>
+
+![SPI START transaction followed by the two MAC completion edges](docs/figures/spi-timing.svg)
+
+</details>
 
 ## Using MORPH from a microcontroller
+
+![Host interface between an ESP32 or STM32 and MORPH over SPI](docs/figures/host-morph-integration.svg)
 
 MORPH can compute short fixed-point weighted sums for workloads such as sensor filtering and quantized dot products. An eight-tap FIR needs four START operations per output. The host loads samples and coefficients, provides the completion clocks, and reads the accumulated result. The worked example includes the SPI transfer count so you can assess the host overhead.
 
 Use compatible levels for the 5 V interface. With a 3.3 V MCU, pay particular attention to the MISO return. Use a dedicated MISO line or external isolation when sharing the bus.
 
-[Worked FIR example](docs/APPLICATIONS.md) · [MCU integration diagram](docs/figures/host-morph-integration.svg) · [Expected SPI bring-up transactions](docs/BRINGUP.md)
+[Worked FIR example](docs/APPLICATIONS.md) · [Expected SPI bring-up transactions](docs/BRINGUP.md)
 
 ## Implementation results
 
