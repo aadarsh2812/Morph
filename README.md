@@ -54,3 +54,8 @@ CS_N resets the SPI parser and transmit logic. Operand, accumulator and MAC stat
 ![START transaction and MAC timing from RTL simulation](doc/figures/spi-timing.svg)
 
 [First-silicon SPI test](doc/BRINGUP.md) · [Design decisions](doc/DESIGN_DECISIONS.md) · [Pad plan and input routing](padframe/PADPLAN_3MM.md) · [Implementation and flow commands](doc/IMPLEMENTATION.md) · [Historical worklog](WORKLOG.md)
+
+
+## Latest local full-flow run
+
+Run `20261212_155514_2e25de5` (`final_regression`, 2026-12-12) passed all 16 planned stages, including synthesis, routing, extracted SPEF-based STA, post-layout simulation, GDS assembly, local DRC and full-chip LVS. The nine plain-text QoR summaries are in [reports](reports/README.md). This run reports setup slack +35.05 ns at MAX and hold slack +0.27 ns at MAX, with zero local DRC and LVS violations. Recovery/removal closure remains unverified, the generic global-route antenna check is not foundry signoff, and no release audit was run. These results are separate from the archived V0 deliverable and do not establish foundry acceptance.

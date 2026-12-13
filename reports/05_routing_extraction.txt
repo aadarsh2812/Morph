@@ -1,0 +1,14 @@
+MORPH  /  05  Routing and parasitic extraction    |    20261212_155514_2e25de5
+
+07_routing                   PASS         80.308 s
+08_rcx                       PASS         1.513 s
+
+SDC  morph_top.sdc   |   SCLK  100 ns   |   SCLK_N  inverted
+Clock uncertainty  0.3 ns    Clock transition  2 ns
+
+Global route nets                  1,354 nets
+Total wire length                  450,167 um
+Vias                               4,554 vias
+Detailed routing violations        0 violations
+Extracted nets                     1,517 nets
+Parasitics file                    morph_top.spef

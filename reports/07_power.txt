@@ -1,0 +1,8 @@
+MORPH  /  07  Power delivery    |    20261212_155514_2e25de5
+
+04_pdn                       PASS         1.038 s
+
+Grid                               Core_1
+Power and ground nets              GROUND, VDD
+
+Power consumption and voltage drop were not analyzed in this run.

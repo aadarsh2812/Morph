@@ -1,0 +1,32 @@
+MORPH  /  06  Static timing analysis    |    20261212_155514_2e25de5
+
+09_sta                       PASS         1.177 s
+
+Target frequency                   10 MHz
+SDC  morph_top.sdc   |   SCLK  100 ns   |   SCLK_N  inverted
+Clock uncertainty  0.3 ns    Clock transition  2 ns
+
+Port        Direction   Reference       Min (ns)    Max (ns)
+MOSI        input       SCLK                  10           5
+CS_N        input       SCLK                   1           5
+RESET_N     input       SCLK                   1           5
+MISO        output      SCLK_N                 1           5
+
+Min and max are separate hold and setup constraints, in that order.
+False paths in SDC  None
+
+Signed slack and total negative slack (ns)
+------------------------------------------
+Corner       Setup slack      Setup TNS     Hold slack       Hold TNS
+min                47.16           0.00           0.57           0.00
+typ                45.61           0.00           0.58           0.00
+max                35.05           0.00           0.27           0.00
+
+Lowest slack path for each corner and check
+-------------------------------------------
+min   setup    47.16 ns   _2544_ -> _2646_
+min   hold      0.57 ns   CS_N -> _2611_
+typ   setup    45.61 ns   _2544_ -> _2646_
+typ   hold      0.58 ns   CS_N -> _2611_
+max   setup    35.05 ns   _2590_ -> _2556_
+max   hold      0.27 ns   MOSI -> _2566_

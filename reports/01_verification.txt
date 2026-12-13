@@ -1,0 +1,14 @@
+MORPH  /  01  Functional verification    |    20261212_155514_2e25de5
+
+00_rtl_sim                   PASS         0.106 s
+02_gate_sim                  PASS         0.353 s
+10_postlayout_sim            PASS         2.104 s
+
+Test                       Result         Vectors      Max MISO delay
+RTL                        PASS                14                   -
+Gate level                 PASS                14                   -
+Post-layout                PASS                14                   -
+Post-layout / min          PASS                14             6000 ps
+Post-layout / max          PASS                14            15000 ps
+
+SDF coverage is partial. Icarus did not model INTERCONNECT delays.

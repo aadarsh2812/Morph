@@ -1,0 +1,12 @@
+MORPH  /  08  Physical verification    |    20261212_155514_2e25de5
+
+12_drc                       PASS         16.653 s
+13_lvs                       PASS         5.36 s
+
+KLayout DRC violations             0 database items
+Full-chip LVS                      PASS
+LVS mismatches                     0 violations
+Padframe structure                 PASS
+Used signal pads                   5 pads
+Unused signal pads                 19 pads
+Power pads                         4 pads

@@ -1,0 +1,14 @@
+MORPH  /  03  Floorplan and PDN    |    20261212_155514_2e25de5
+
+03_floorplan                 PASS         1.841 s
+04_pdn                       PASS         1.038 s
+
+SDC  morph_top.sdc   |   SCLK  100 ns   |   SCLK_N  inverted
+Clock uncertainty  0.3 ns    Clock transition  2 ns
+
+Die dimensions                     3000 x 3000 um
+Die area                           9,000,000 um^2
+Core dimensions                    2000 x 2000 um
+Core area                          4,000,000 um^2
+Placement rows                     39 rows
+Inserted grid                      Core_1

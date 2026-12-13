@@ -1,0 +1,14 @@
+MORPH  /  04  Placement and clock tree    |    20261212_155514_2e25de5
+
+05_placement                 PASS         1.593 s
+06_cts                       PASS         3.514 s
+
+SDC  morph_top.sdc   |   SCLK  100 ns   |   SCLK_N  inverted
+Clock uncertainty  0.3 ns    Clock transition  2 ns
+
+Target density                     50 %
+Placed utilization                 49.12 %
+Total cell displacement            74,711.9 um
+Maximum displacement               839.3 um
+Clock sinks                        110 pins
+Clock buffers inserted             9 cells

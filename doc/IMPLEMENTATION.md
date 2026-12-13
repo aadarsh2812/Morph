@@ -125,3 +125,23 @@ Docker-based OpenROAD stages mount the project and PDK at the same absolute path
 - **MAC timing**: MAC operation requires **2 extra SCLK edges after START**.
 - **RESET_N**: No on-chip pull-up; drive RESET_N on the board (or add external pull-up).
 - **MOSI hold**: SPI master must hold MOSI stable for **>= 10 ns** after SCLK rising edge (see SDC policy).
+
+
+## Latest full-flow run and SDC summary
+
+The latest local run is `20261212_155514_2e25de5`. Its selected nominal SDC is `sdc/morph_top.sdc` in the flow workspace. The constraints shown in the timing summary are:
+
+| Constraint | Value |
+|---|---:|
+| Primary clock | SCLK, 100 ns (10 MHz target) |
+| Inverted generated clock | SCLK_N for MISO launch |
+| Clock uncertainty | 0.3 ns |
+| Clock transition | 2 ns |
+| MOSI input delay | 10 ns minimum, 5 ns maximum |
+| CS_N and RESET_N input delay | 1 ns minimum, 5 ns maximum |
+| MISO output delay | 1 ns minimum, 5 ns maximum, referenced to SCLK_N |
+| Reset false paths | None in the nominal SDC |
+
+Min and max input delays are separate hold and setup assumptions. OpenSTA used extracted SPEF for static timing. Icarus 12.0 does not support SDF `INTERCONNECT` entries, so dynamic post-layout wire-delay coverage is partial.
+
+The consolidated plain-text report snapshot is in [reports/06_timing.txt](../reports/06_timing.txt). All nine reports and their scope notes are indexed in [reports/README.md](../reports/README.md).

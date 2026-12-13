@@ -31,3 +31,10 @@ All six archived recovery/removal reports say “No paths found.” Zero reporte
 | Maximum | [35.05](../deliverables/reports/sta_wns_setup_max.rpt) | [0.27](../deliverables/reports/sta_wns_hold_max.rpt) | [0 recovery](../deliverables/reports/sta_recovery_max.rpt) / [0 removal](../deliverables/reports/sta_removal_max.rpt) |
 
 To close reset release, identify the asynchronous clear endpoints driven by RESET_N and spi_reset_n, check the recovery/removal arcs in the Liberty views used by STA, and trace which edges and constraints reach each endpoint. Archive the timed endpoint counts, worst slack, and any reviewed exclusions at each corner.
+
+
+## Later local full-flow run
+
+On 2026-12-12, run `20261212_155514_2e25de5` completed all 16 planned local stages. Its generated GDS passed local KLayout DRC with zero database violations and full-chip LVS with matching netlists. OpenSTA used the routed netlist and extracted SPEF and reported setup slack of +35.05 ns at MAX and hold slack of +0.27 ns at MAX. This later working run is separate from the archived V0 GDS reviewed above and does not change its identity or checksums.
+
+Open items for the later run remain: recovery/removal closure is unverified because no paths were reported; antenna was checked only with generic OpenROAD limits on global-route data; and no release audit was run for this implementation. The SDF simulations passed functionally, but Icarus ignored SDF `INTERCONNECT` delays. See the [latest timing summary](../reports/06_timing.txt), [physical verification summary](../reports/08_physical_verification.txt), and [tapeout readiness summary](../reports/09_tapeout_readiness.txt). The summaries are snapshots; raw tool logs and native DRC/LVS databases remain in the local run directory and are not included in this repository update.

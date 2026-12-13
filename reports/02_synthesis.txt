@@ -1,0 +1,21 @@
+MORPH  /  02  Synthesis    |    20261212_155514_2e25de5
+
+01_synthesis                 PASS         2.375 s
+
+Tool                               Yosys 0.33 (git sha1 2584903a060)
+Total mapped cells                 1,325 cells
+Sequential                         110 cells
+Combinational                      1,215 cells (includes ties)
+Mapped area                        3,140.35 Liberty area units
+Warnings                           0 log messages
+
+Mapped cell counts
+------------------
+ADNR00         78      AND200         62      AND300         28
+AND400         16      AOI400         44      BUFF00          1
+DFCL11        110      INVR00        102      MX2100         46
+NND200        233      NND300         12      NND400          1
+NOR200        206      NOR300         41      NOR400          5
+OAI400          7      OR2100         67      OR3100         28
+OR4100          1      ORND00        117      XNR200         92
+XOR200         28

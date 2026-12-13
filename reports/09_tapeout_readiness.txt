@@ -1,0 +1,17 @@
+MORPH  /  09  Tapeout readiness    |    20261212_155514_2e25de5
+
+11_gds                       PASS         6.836 s
+
+Flow result                       PASS
+Release readiness                 PENDING
+Runtime                            156 s
+Chip top cell                      OS0001
+Assembled layout                   morph_top_chip.gds
+Chip netlist                       morph_top_chip.cdl
+
+Scope of verification
+---------------------
+Recovery had no reported paths at min, typ, max. Closure is unverified.
+Removal had no reported paths at min, typ, max. Closure is unverified.
+Foundry antenna signoff is pending. The generic routing check cannot certify it.
+Release audit was not run for this implementation.
