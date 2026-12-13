@@ -1,81 +1,55 @@
-# MORPH — OS0001
+# MORPH · OS0001
 
-Two-lane signed multiply–accumulate coprocessor with a Mode 0 SPI slave. The V0 layout uses SCL CP8D 0.8 µm CMOS, 5 V I/O and a 3 × 3 mm padframe. The functional timing target is 10 MHz.
+MORPH is a two-lane signed multiply–accumulate coprocessor controlled over SPI. One START command adds two signed 8-bit activation × 4-bit weight products to a 32-bit accumulator. The V0 design targets the SCL CP8D 0.8 µm CMOS process, uses 5 V I/O, and fits a 3 × 3 mm padframe. The functional clock target is 10 MHz.
 
-**[Documentation index](docs/README.md)** · **[Design decisions](docs/DESIGN_DECISIONS.md)** · [Design specification](docs/SPEC.md) · [Register map](docs/SPEC.md#3-register-map) · [Verification](docs/SPEC.md#7-verification-status) · [V0 review](docs/V0-HANDOFF.md) · [Bring-up](docs/BRINGUP.md)
+[Architecture and register map](docs/01_architecture.md) · [SPI bring-up](docs/BRINGUP.md) · [Engineering documentation](docs/README.md) · [V0 handoff](docs/V0-HANDOFF.md)
 
-## Key design decisions
+![Annotated KLayout export of the OS0001 die](docs/figures/os0001-klayout-annotated.png)
 
-The full rationale is in [doc/DESIGN_DECISIONS.md](docs/DESIGN_DECISIONS.md). The main decisions are surfaced here for quick review:
+[Original layout](docs/images/morph_top_chip.png) · [Core detail](docs/images/morph_top_chip_core_zoom.png) · [Pad map](docs/figures/die-pad-map.png)
 
-| Decision | What it means |
-|---|---|
-| Two signed MAC lanes with a registered partial sum | One START accumulates two signed 8×4 products. The operation completes over two additional rising SCLK edges. |
-| Shared external SCLK and falling-edge MISO | The host clock pauses the MAC too. The SDC derives an inverted SCLK_N clock so STA sees the MISO launch edge. |
-| Separate SPI parser reset and compute reset | CS_N resets the SPI parser while operands and accumulator persist; asynchronous reset recovery/removal closure remains unverified. |
-| 3×3 mm frame and grounded unused signal pads | Five signals use functional pads and the 19 unused signal pad inputs are tied to ground. |
-| 50% target placement density | The 3×3 mm die contains a 2×2 mm core. The latest run placed at 49.12% utilization and completed routing. |
-| Exclude multi-output cells from ABC mapping | This avoids the CP8D mapping issue that caused an incorrect result in earlier gate simulation. |
+## How the chip works
 
-![Original OS0001 KLayout export annotated with die slots, signals, supplies and silicon ID](docs/figures/os0001-klayout-annotated.png)
+The host loads four operand registers and writes START over SPI Mode 0. The first rising SCLK edge after START captures the 13-bit sum of the two products. The second edge adds that sum to the accumulator and sets the done flag. The host then reads the result across four byte registers.
 
-[Original KLayout export](docs/images/morph_top_chip.png) · [Inspect the core](docs/images/morph_top_chip_core_zoom.png) · [View the annotated pad map](docs/figures/die-pad-map.png)
+![Two-lane MORPH MAC datapath](docs/figures/mac-datapath.svg)
 
-**V0 handoff** · [OS0001_MORPH_05122026_V0.gds](deliverables/gds/OS0001_MORPH_05122026_V0.gds) · [Archived manifest](deliverables/MANIFEST.txt) · [Evidence and open items](docs/V0-HANDOFF.md) · [Review checksums](docs/V0-SHA256SUMS)
-
-| Check | Archived result | Scope |
-|---|---|---|
-| DRC | [0 violations](deliverables/logs/12_drc.log) | Local CP8D deck |
-| LVS | [Netlists match](deliverables/logs/13_lvs.log) | Assembled chip and compensated IPSH00 reference CDL |
-| Setup / hold | [35.05 ns setup slack at max](deliverables/reports/sta_wns_setup_max.rpt), [0.27 ns hold slack at max](deliverables/reports/sta_wns_hold_max.rpt) | 100 ns target. The STA script gates hold at min ([+0.57 ns](deliverables/reports/sta_wns_hold_min.rpt)); +0.27 ns is the lowest archived hold slack across the three corners. |
-| Reset release | [Coverage unverified at all three corners](docs/V0-HANDOFF.md#reset-release) | Recovery and removal queries returned zero paths |
-| Final-file grid audit | [GDS identity mismatch](docs/V0-HANDOFF.md#physical-verification) | Archived stage-18 log identifies an earlier layout |
-| Antenna | [Generic global-route check](deliverables/reports/morph_top_antenna.rpt) | Foundry disposition open in the archived evidence |
-
-## Applications and use cases
-
-MORPH is a small SPI-controlled fixed-point MAC coprocessor. It can support host-managed weighted sums and dot products in embedded systems; it is not a complete signal-processing or neural-network accelerator.
-
-| Domain | Potential application |
+| Design decision | Effect |
 | --- | --- |
-| **Healthcare** | Small fixed-point ECG/EMG filtering and signal preprocessing |
-| **Automotive** | Sensor signal conditioning and weighted-sum calculations |
-| **Edge AI / TinyML** | INT8 × INT4 quantized dot-product arithmetic |
-| **Industrial automation** | Low-rate vibration, pressure and temperature sensor filtering |
-| **Robotics** | Weighted-sum arithmetic for embedded sensing and control |
+| Register the lane sum before accumulation | Splits the datapath into a product-and-sum stage and a 32-bit accumulation stage. |
+| Use the host SCLK for the SPI slave and MAC | The host supplies two rising edges after START. Pausing SCLK pauses the MAC. |
+| Launch MISO on the falling SCLK edge | The timing constraints define an inverted generated clock for the MISO register. MISO stays driven when CS_N is high. |
+| Reset the SPI parser on chip deselect | CS_N clears the SPI parser for the next transaction. The operand registers and accumulator persist until global reset or the applicable control command. |
+| Use Schmitt input pads for SCLK and RESET_N | Reduces sensitivity to slow or noisy transitions at the clock and reset inputs. |
 
-**FIR filtering example:** An eight-tap FIR filter needs eight coefficient–sample products. MORPH evaluates two products per START, so four sequential MAC operations calculate one output, with host-controlled SPI transactions and accumulator handling.
+[Design rationale](docs/DESIGN_DECISIONS.md) · [Clock and reset diagram](docs/figures/clock-reset.svg) · [START transaction waveform](docs/figures/spi-timing.svg)
 
-![ESP32/STM32-to-MORPH SPI integration architecture](docs/figures/host-morph-integration.svg)
+## Using MORPH from a microcontroller
 
-The microcontroller manages input samples, coefficient loading and control; MORPH performs two signed products and accumulates their sum. The V0 design requires extra SCLK edges after START and 5 V-compatible interfaces. These are proposed uses, not application-level performance demonstrations.
+MORPH can compute short fixed-point weighted sums for workloads such as sensor filtering and quantized dot products. An eight-tap FIR needs four START operations per output. The host loads samples and coefficients, provides the completion clocks, and reads the accumulated result. The worked example includes the SPI transfer count so you can assess the host overhead.
 
-[Worked eight-tap FIR example, SPI transaction breakdown and integration notes](docs/APPLICATIONS.md)
+Use compatible levels for the 5 V interface. With a 3.3 V MCU, pay particular attention to the MISO return. Use a dedicated MISO line or external isolation when sharing the bus.
 
-## MAC and SPI interface
+[Worked FIR example](docs/APPLICATIONS.md) · [MCU integration diagram](docs/figures/host-morph-integration.svg) · [Expected SPI bring-up transactions](docs/BRINGUP.md)
 
-Each START adds two signed products to a 32-bit accumulator. Stage 1 captures a 13-bit partial sum. Stage 2 sign-extends it and updates the accumulator. The host supplies two more rising SCLK edges after START. Pausing SCLK pauses the MAC.
+## Implementation results
 
-![Two-lane MAC datapath](docs/figures/mac-datapath.svg)
+The latest documented local run, `20261212_155514_2e25de5`, passed all 16 planned flow stages. It mapped 1,325 cells, including 110 asynchronous-clear flip-flops, and reported 49.12% placement utilization.
 
-Transactions are three bytes, MSB first. MOSI is sampled on rising edges. MISO launches on falling edges and remains driven while CS_N is high. Account for the 5 V output when connecting a 3.3 V host. The SDC assumes a 10 ns MOSI hold at the default target.
+| Check | Recorded result |
+| --- | --- |
+| Extracted timing at the 100 ns target | Worst setup slack **+35.05 ns** and worst hold slack **+0.27 ns**, both at MAX. [Timing report](reports/06_timing.txt) |
+| Local physical verification | **0 DRC violations** and matching full-chip LVS for the documented run. [Physical verification report](reports/08_physical_verification.txt) |
+| Reset release | Recovery and removal queries returned no paths at all three corners. Closure remains unverified. |
+| Antenna | The generic global-routing check ran. Foundry antenna signoff remains pending. |
 
-![Clock and reset distribution](docs/figures/clock-reset.svg)
+The published V0 GDS is a separate submission snapshot. Its archived grid audit identifies an earlier GDS, so the final V0 grid audit remains open. The V0 handoff records the file identity, checksums, and scope of the archived results.
 
-CS_N resets the SPI parser and transmit logic. Operand, accumulator and MAC state use RESET_N. The waveform shows the final edge of a START write, a pause, and both completion edges with CS_N high.
+[V0 GDS](deliverables/gds/OS0001_MORPH_05122026_V0.gds) · [V0 evidence and open items](docs/V0-HANDOFF.md) · [Latest run reports](reports/README.md)
 
-![START transaction and MAC timing from RTL simulation](docs/figures/spi-timing.svg)
+## Reproduce the flow
 
-[First-silicon SPI test](docs/BRINGUP.md) · [Design decisions](docs/DESIGN_DECISIONS.md) · [Pad plan and input routing](docs/history/PADPLAN_3MM.md) · [Implementation and flow commands](docs/IMPLEMENTATION.md) · [Historical worklog](docs/history/WORKLOG.md)
-
-
-## Latest local full-flow run
-
-Run `20261212_155514_2e25de5` (`final_regression`, 2026-12-12) passed all 16 planned stages, including synthesis, routing, extracted SPEF-based STA, post-layout simulation, GDS assembly, local DRC and full-chip LVS. The nine plain-text QoR summaries are in [reports](reports/README.md). This run reports setup slack +35.05 ns at MAX and hold slack +0.27 ns at MAX, with zero local DRC and LVS violations. Recovery/removal closure remains unverified, the generic global-route antenna check is not foundry signoff, and no release audit was run. These results are separate from the archived V0 deliverable and do not establish foundry acceptance.
-
-## Run the flow
-
-From a Linux or WSL shell with access to the SCL CP8D PDK and the required EDA tools:
+Use a Linux or WSL shell with the required EDA tools and an authorized CP8D PDK installation. Set `CP8D_PDK_ROOT` if your PDK is outside `technology/pdk/scl_cp8d/`.
 
 ```bash
 make help
@@ -83,12 +57,18 @@ make check
 make run TAG=baseline
 ```
 
-Set `CP8D_PDK_ROOT` if your PDK is outside the default local path `technology/pdk/scl_cp8d/`. Each run writes its outputs under `runs/`. See the [engineering documentation](docs/README.md) and [report index](reports/README.md) for the flow, evidence, and open checks.
+The Makefile runs simulation, synthesis, physical design, extracted timing, post-layout simulation, and physical verification. Working outputs go under `runs/`. To inspect or compare existing runs:
+
+```bash
+make status RUN=<run_id>
+make qor RUN=<run_id>
+make compare BASE=<baseline_id> TARGET=<run_id>
+```
 
 | Path | Contents |
 | --- | --- |
-| [rtl/](rtl/) and [tb/](tb/) | Verilog design and testbenches |
-| [config/](config/) and [constraints/](constraints/) | Flow configuration and timing constraints |
-| [scripts/](scripts/) | Stage scripts from simulation through release packaging |
-| [docs/](docs/) and [reports/](reports/) | Engineering guides, diagrams, and run summaries |
-| [deliverables/](deliverables/) | Published OS0001 V0 artifacts and evidence |
+| [rtl/](rtl/), [tb/](tb/) | Verilog design and simulation testbenches |
+| [config/](config/), [constraints/](constraints/) | Flow configuration and timing scenarios |
+| [scripts/](scripts/) | Stage scripts, reporting, and release utilities |
+| [docs/](docs/), [reports/](reports/) | Engineering guides, diagrams, and run summaries |
+| [deliverables/](deliverables/) | Published V0 layout, reports, and evidence |
